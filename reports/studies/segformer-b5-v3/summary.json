@@ -1,0 +1,74 @@
+{
+  "study": "segformer-b5-v3",
+  "eval_meta": {
+    "val_mode": "full998",
+    "eval_count": 998,
+    "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+    "arch_label": "SegFormer-B5 Native-HD (84.6M)",
+    "model_source": "nvidia/segformer-b5-finetuned-cityscapes-1024-1024"
+  },
+  "checkpoints": {
+    "Control-869 (BDD100K GT)": "D:\\VisualCode\\m33-bdd100k-v3\\checkpoints\\studies\\segformer-b5-v3\\control_869\\phase2_704x1280\\best",
+    "Pilot-869 (Mask HV v6)": "D:\\VisualCode\\m33-bdd100k-v3\\checkpoints\\studies\\segformer-b5-v3\\pilot_869\\phase2_704x1280\\best",
+    "Pilot-1245 (Full v6)": "D:\\VisualCode\\m33-bdd100k-v3\\checkpoints\\studies\\segformer-b5-v3\\pilot_1245\\phase2_704x1280\\best"
+  },
+  "scores": {
+    "Baseline": {
+      "miou_19": 0.5615615093264162,
+      "miou_18": 0.5918426613871636,
+      "fw_iou": 0.8501707724402,
+      "pixel_accuracy": 0.9143833785359788,
+      "boundary_f1": 0.5051167957254092,
+      "canonical_798_miou": 0.5666618262905422
+    },
+    "Control-869 (BDD100K GT)": {
+      "miou_19": 0.6457094881036032,
+      "miou_18": 0.6815741192981754,
+      "fw_iou": 0.8886698934389307,
+      "pixel_accuracy": 0.9379244533296287,
+      "boundary_f1": 0.5920738820346267,
+      "canonical_798_miou": 0.6467225323410989
+    },
+    "Control-869 (BDD100K GT) + Adaptive MS-TTA": {
+      "miou_19": 0.6535531246615985,
+      "miou_18": 0.6894000061774995,
+      "fw_iou": 0.890861166433151,
+      "pixel_accuracy": 0.939394425332322,
+      "boundary_f1": 0.6105731765169692,
+      "canonical_798_miou": 0.6550692464228266
+    },
+    "Pilot-869 (Mask HV v6)": {
+      "miou_19": 0.6369496144233595,
+      "miou_18": 0.6723357041135462,
+      "fw_iou": 0.8872749435668775,
+      "pixel_accuracy": 0.9368405459011764,
+      "boundary_f1": 0.5834344354692769,
+      "canonical_798_miou": 0.6421639954303293
+    },
+    "Pilot-869 (Mask HV v6) + Adaptive MS-TTA": {
+      "miou_19": 0.645356836453138,
+      "miou_18": 0.681209994033868,
+      "fw_iou": 0.8891083986357299,
+      "pixel_accuracy": 0.938107611420557,
+      "boundary_f1": 0.5997392961704868,
+      "canonical_798_miou": 0.6494307325379512
+    },
+    "Pilot-1245 (Full v6)": {
+      "miou_19": 0.647743793290383,
+      "miou_18": 0.682256681168377,
+      "fw_iou": 0.8888263639026635,
+      "pixel_accuracy": 0.9378300131473518,
+      "boundary_f1": 0.6036216938417125,
+      "canonical_798_miou": 0.652472087335882
+    },
+    "Pilot-1245 (Full v6) + Adaptive MS-TTA": {
+      "miou_19": 0.6566158153700263,
+      "miou_18": 0.6898712326616606,
+      "fw_iou": 0.8908202239673844,
+      "pixel_accuracy": 0.9391531352882472,
+      "boundary_f1": 0.6183017201919313,
+      "canonical_798_miou": 0.6602591147153499
+    }
+  },
+  "report_md": "D:/VisualCode/m33-bdd100k-v3/reports/studies/segformer-b5-v3/study_report.md"
+}

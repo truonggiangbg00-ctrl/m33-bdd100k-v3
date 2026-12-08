@@ -1,0 +1,16 @@
+{
+  "source": "nvidia\\segformer-b5-finetuned-cityscapes-1024-1024",
+  "onnx_path": "D:/VisualCode/m33-bdd100k-v3/exports/baseline_segformer_b5_512x896.onnx",
+  "size_mb": 324.31,
+  "input_size": [
+    512,
+    896
+  ],
+  "opset": 17,
+  "ort_verified": true,
+  "ort_provider": "CPUExecutionProvider",
+  "max_abs_diff": 2.9e-05,
+  "argmax_agreement_pct": 100.0,
+  "ort_ms_per_image": 3021.6,
+  "ort_fps": 0.33
+}

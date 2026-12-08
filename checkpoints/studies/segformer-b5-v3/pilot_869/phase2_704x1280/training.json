@@ -1,0 +1,69 @@
+{
+  "label": "Pilot-869 (Mask HV v6) · Pha 2 Native-HD (704×1280)",
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "init_checkpoint": "D:\\VisualCode\\m33-bdd100k-v3\\checkpoints\\studies\\segformer-b5-v3\\pilot_869\\phase1_512x896\\best",
+  "best_epoch": 6,
+  "best_source": "raw",
+  "best_dev_miou": 0.7569548432519345,
+  "total_seconds": 6154.28,
+  "model": {
+    "arch_label": "SegFormer-B5 Native-HD (84.6M)",
+    "source": "nvidia/segformer-b5-finetuned-cityscapes-1024-1024",
+    "revision": null,
+    "input_size": [
+      704,
+      1280
+    ],
+    "device": "auto"
+  },
+  "training": {
+    "epochs": 12,
+    "patience": 5,
+    "batch_size": 2,
+    "grad_accum_steps": 4,
+    "learning_rate": 1.5e-05,
+    "decode_head_lr_mult": 2.5,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "label_smoothing": 0.01,
+    "ohem_weight": 0.35,
+    "ohem_keep_ratio": 0.25,
+    "dice_weight": 0.3,
+    "boundary_ignore_px": 0,
+    "class_weight_power": 0.0,
+    "class_weight_bounds": [
+      0.65,
+      2.2
+    ],
+    "repeat_factor_threshold": 0.0,
+    "repeat_factor_max": 1.0,
+    "ema_decay": 0.985,
+    "gradient_checkpointing": true,
+    "amp": true,
+    "amp_dtype": "bfloat16",
+    "num_workers": 2,
+    "augmentations": {
+      "horizontal_flip": true,
+      "scale_range": [
+        0.88,
+        1.15
+      ],
+      "color_jitter": 0.12,
+      "night_darken_prob": 0.1,
+      "rain_glare_prob": 0.08,
+      "snow_haze_prob": 0.05,
+      "iso_noise_prob": 0.05,
+      "copy_paste_prob": 0.0
+    }
+  },
+  "splits": {
+    "train_count": 782,
+    "dev_count": 87,
+    "eval_count": 998,
+    "train_fingerprint": "44371ae673fdaf11aca9eef87a6790f99659c6c3c634ae34f24c42e69ed4feed",
+    "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf"
+  },
+  "best_checkpoint": "D:/VisualCode/m33-bdd100k-v3/checkpoints/studies/segformer-b5-v3/pilot_869/phase2_704x1280/best"
+}

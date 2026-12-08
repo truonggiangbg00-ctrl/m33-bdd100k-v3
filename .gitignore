@@ -1,0 +1,36 @@
+# Python / Virtualenv / Cache
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.pytest_cache/
+.vscode/*.log
+*.tmp
+*.log
+logs/
+
+# Raw BDD100K dataset (download separately to data/bdd100k/)
+data/bdd100k/
+
+# Heavy model weights & HuggingFace caches (>100 MB GitHub limit)
+checkpoints/.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Duplicate imported PNG masks generated during EDA/training runs
+reports/eda/student_vs_bdd100k/imported_masks/
+reports/studies/*/imported_student_masks/
+reports/mask_audit*/
+
+# Build, packaging & runtime outputs
+dist/
+release/
+build_staging/
+build_pyinstaller/
+exports/*.onnx
+outputs/
+*.spec

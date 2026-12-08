@@ -1,0 +1,18 @@
+# M33 BDD100K Semantic Segmentation v3 — Verified Dependencies
+# Compatible with D:\VisualCode\.venv (Python 3.10 + PyTorch 2.5.1+cu121, RTX 3060 12 GB)
+# Note: transformers<5.0.0 keeps compatibility with torch 2.5.x; safetensors avoids CVE-2025-32434.
+
+torch>=2.5.0
+transformers>=4.44.0,<5.0.0
+safetensors>=0.4.3
+huggingface-hub>=0.34.0,<1.0.0
+numpy>=1.26.0
+pillow>=10.3.0
+opencv-python>=4.9.0
+matplotlib>=3.8.0
+customtkinter>=5.2.2
+darkdetect>=0.8.0
+tqdm>=4.66.0
+onnx>=1.16.0
+onnxruntime>=1.18.0
+pyinstaller>=6.10.0

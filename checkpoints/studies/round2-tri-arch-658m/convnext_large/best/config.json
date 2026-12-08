@@ -1,0 +1,113 @@
+{
+  "architectures": [
+    "UperNetForSemanticSegmentation"
+  ],
+  "auxiliary_channels": 256,
+  "auxiliary_concat_input": false,
+  "auxiliary_in_channels": 768,
+  "auxiliary_loss_weight": 0.4,
+  "auxiliary_num_convs": 1,
+  "backbone": null,
+  "backbone_config": {
+    "depths": [
+      3,
+      3,
+      27,
+      3
+    ],
+    "drop_path_rate": 0.0,
+    "dtype": "float32",
+    "hidden_act": "gelu",
+    "hidden_sizes": [
+      192,
+      384,
+      768,
+      1536
+    ],
+    "image_size": 224,
+    "initializer_range": 0.02,
+    "layer_norm_eps": 1e-12,
+    "layer_scale_init_value": 1e-06,
+    "model_type": "convnext",
+    "num_channels": 3,
+    "num_stages": 4,
+    "out_features": [
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4"
+    ],
+    "out_indices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "patch_size": 4,
+    "stage_names": [
+      "stem",
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4"
+    ]
+  },
+  "backbone_kwargs": null,
+  "dtype": "float32",
+  "hidden_size": 512,
+  "id2label": {
+    "0": "road",
+    "1": "sidewalk",
+    "2": "building",
+    "3": "wall",
+    "4": "fence",
+    "5": "pole",
+    "6": "traffic light",
+    "7": "traffic sign",
+    "8": "vegetation",
+    "9": "terrain",
+    "10": "sky",
+    "11": "person",
+    "12": "rider",
+    "13": "car",
+    "14": "truck",
+    "15": "bus",
+    "16": "train",
+    "17": "motorcycle",
+    "18": "bicycle"
+  },
+  "initializer_range": 0.02,
+  "label2id": {
+    "bicycle": 18,
+    "building": 2,
+    "bus": 15,
+    "car": 13,
+    "fence": 4,
+    "motorcycle": 17,
+    "person": 11,
+    "pole": 5,
+    "rider": 12,
+    "road": 0,
+    "sidewalk": 1,
+    "sky": 10,
+    "terrain": 9,
+    "traffic light": 6,
+    "traffic sign": 7,
+    "train": 16,
+    "truck": 14,
+    "vegetation": 8,
+    "wall": 3
+  },
+  "loss_ignore_index": 255,
+  "model_type": "upernet",
+  "pool_scales": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "transformers_version": "4.57.6",
+  "use_auxiliary_head": true,
+  "use_pretrained_backbone": false,
+  "use_timm_backbone": false
+}

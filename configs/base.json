@@ -1,0 +1,31 @@
+{
+  "project": "M33 BDD100K Semantic Segmentation v3",
+  "version": "3.0.0-stage0-2",
+  "hardware": {
+    "target_gpu": "NVIDIA GeForce RTX 3060 (12 GB VRAM)",
+    "device": "auto"
+  },
+  "data": {
+    "bdd10k_root": "data/bdd100k",
+    "tags_csv": "data/metadata/val10k_tags.csv",
+    "student_masks_source": "data/student_masks/student_masks/student_curated_v6_1250_cvat",
+    "student_extra_images": "data/student_masks/student_masks/v6_extra_images",
+    "student_masks_dir": "data/student_masks",
+    "locked_val_split": "data/splits/bdd10k_val_locked.json",
+    "clip_safe_val_split": "data/splits/bdd10k_val_clip_safe.json",
+    "dev_fraction": 0.2,
+    "seed": 33,
+    "excluded_val_ids": [
+      "80a9e37d-e4548ac1",
+      "9342e334-33d167eb"
+    ],
+    "enforce_clip_disjoint_train_eval": true
+  },
+  "eda": {
+    "reports_dir": "reports/eda",
+    "reference_audit_dir": "reports/mask_audit_ref100",
+    "expected_image_size": [1280, 720],
+    "boundary_tolerance_px": 4,
+    "preview_count": 8
+  }
+}

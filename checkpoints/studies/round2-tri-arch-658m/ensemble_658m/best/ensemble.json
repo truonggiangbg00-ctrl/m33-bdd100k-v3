@@ -1,0 +1,40 @@
+{
+  "kind": "ensemble",
+  "base_input_size": [
+    704,
+    1280
+  ],
+  "dev_optimized_miou": 0.733301,
+  "members": [
+    {
+      "key": "segformer_b5",
+      "arch": "SegFormer-B5 Native-HD (84.6M)",
+      "path": "checkpoints/studies/segformer-b5-v3/pilot_1245/phase2_704x1280/best",
+      "input_size": [
+        704,
+        1280
+      ],
+      "weight": 0.4
+    },
+    {
+      "key": "dinov2_large",
+      "arch": "DINOv2-Large UPerNet (338.7M)",
+      "path": "checkpoints/studies/round2-tri-arch-658m/dinov2_large/best",
+      "input_size": [
+        700,
+        1260
+      ],
+      "weight": 0.5
+    },
+    {
+      "key": "convnext_large",
+      "arch": "ConvNeXt-Large UPerNet (234.0M)",
+      "path": "checkpoints/studies/round2-tri-arch-658m/convnext_large/best",
+      "input_size": [
+        640,
+        1152
+      ],
+      "weight": 0.1
+    }
+  ]
+}

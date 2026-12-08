@@ -1,0 +1,707 @@
+{
+  "dataset": "BDD100K 10K (sem_seg)",
+  "expected_image_size_wh": [
+    1280,
+    720
+  ],
+  "splits": {
+    "train": {
+      "split": "train",
+      "image_count": 7000,
+      "mask_count": 7000,
+      "unmatched_images": [],
+      "unmatched_masks": [],
+      "corrupted_files": [],
+      "size_anomalies": [
+        {
+          "id": "3d581db5-2564fb7e",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "52e3fd10-c205dec2",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "781756b0-61e0a182",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "78ac84ba-07bd30c2",
+          "size_wh": [
+            720,
+            1280
+          ]
+        }
+      ],
+      "exif_orientation_anomalies": [],
+      "mask_size_mismatches": [
+        "3d581db5-2564fb7e",
+        "52e3fd10-c205dec2",
+        "781756b0-61e0a182",
+        "78ac84ba-07bd30c2"
+      ],
+      "invalid_label_id_masks": [],
+      "unique_clips": 6100,
+      "multi_frame_clips": 479,
+      "max_frames_per_clip": 179,
+      "lighting_profile": {
+        "mean_luma": 102.6,
+        "p10_luma": 77.29,
+        "p50_luma": 103.2,
+        "p90_luma": 131.83,
+        "dark_like_lt65_count": 365,
+        "twilight_65_95_count": 2048,
+        "daylight_ge95_count": 4587,
+        "low_sat_bright_count": 306
+      },
+      "ignore_profile": {
+        "mean_ignore_pct": 18.72,
+        "median_ignore_pct": 16.15,
+        "p95_ignore_pct": 46.84,
+        "images_gt30pct_ignore": 1310
+      },
+      "total_labeled_pixels": 5243295746,
+      "imbalance_ratio_max_min": 1566.4,
+      "group_pixel_pct": {
+        "head": 90.28,
+        "medium": 8.95,
+        "tail": 0.77
+      },
+      "classes": {
+        "road": {
+          "id": 0,
+          "name_vi": "Mặt đường",
+          "pixels": 1387754299,
+          "pixel_pct": 26.4672,
+          "image_count": 6877,
+          "image_pct": 98.24
+        },
+        "sidewalk": {
+          "id": 1,
+          "name_vi": "Vỉa hè",
+          "pixels": 131127719,
+          "pixel_pct": 2.5009,
+          "image_count": 4667,
+          "image_pct": 66.67
+        },
+        "building": {
+          "id": 2,
+          "name_vi": "Công trình",
+          "pixels": 855134596,
+          "pixel_pct": 16.3091,
+          "image_count": 6189,
+          "image_pct": 88.41
+        },
+        "wall": {
+          "id": 3,
+          "name_vi": "Tường",
+          "pixels": 30884532,
+          "pixel_pct": 0.589,
+          "image_count": 1077,
+          "image_pct": 15.39
+        },
+        "fence": {
+          "id": 4,
+          "name_vi": "Hàng rào",
+          "pixels": 66422776,
+          "pixel_pct": 1.2668,
+          "image_count": 2140,
+          "image_pct": 30.57
+        },
+        "pole": {
+          "id": 5,
+          "name_vi": "Cột",
+          "pixels": 59560677,
+          "pixel_pct": 1.1359,
+          "image_count": 6648,
+          "image_pct": 94.97
+        },
+        "traffic light": {
+          "id": 6,
+          "name_vi": "Đèn giao thông",
+          "pixels": 11600411,
+          "pixel_pct": 0.2212,
+          "image_count": 3294,
+          "image_pct": 47.06
+        },
+        "traffic sign": {
+          "id": 7,
+          "name_vi": "Biển báo",
+          "pixels": 21894673,
+          "pixel_pct": 0.4176,
+          "image_count": 5271,
+          "image_pct": 75.3
+        },
+        "vegetation": {
+          "id": 8,
+          "name_vi": "Cây cối",
+          "pixels": 851352465,
+          "pixel_pct": 16.237,
+          "image_count": 6421,
+          "image_pct": 91.73
+        },
+        "terrain": {
+          "id": 9,
+          "name_vi": "Địa hình",
+          "pixels": 66477856,
+          "pixel_pct": 1.2679,
+          "image_count": 2563,
+          "image_pct": 36.61
+        },
+        "sky": {
+          "id": 10,
+          "name_vi": "Bầu trời",
+          "pixels": 1116104161,
+          "pixel_pct": 21.2863,
+          "image_count": 6635,
+          "image_pct": 94.79
+        },
+        "person": {
+          "id": 11,
+          "name_vi": "Người đi bộ",
+          "pixels": 16201000,
+          "pixel_pct": 0.309,
+          "image_count": 2429,
+          "image_pct": 34.7
+        },
+        "rider": {
+          "id": 12,
+          "name_vi": "Người lái xe 2 bánh",
+          "pixels": 1320779,
+          "pixel_pct": 0.0252,
+          "image_count": 359,
+          "image_pct": 5.13
+        },
+        "car": {
+          "id": 13,
+          "name_vi": "Ô tô",
+          "pixels": 523318833,
+          "pixel_pct": 9.9807,
+          "image_count": 6810,
+          "image_pct": 97.29
+        },
+        "truck": {
+          "id": 14,
+          "name_vi": "Xe tải",
+          "pixels": 62650228,
+          "pixel_pct": 1.1949,
+          "image_count": 2138,
+          "image_pct": 30.54
+        },
+        "bus": {
+          "id": 15,
+          "name_vi": "Xe buýt",
+          "pixels": 35763087,
+          "pixel_pct": 0.6821,
+          "image_count": 1050,
+          "image_pct": 15.0
+        },
+        "train": {
+          "id": 16,
+          "name_vi": "Tàu hỏa",
+          "pixels": 885951,
+          "pixel_pct": 0.0169,
+          "image_count": 47,
+          "image_pct": 0.67
+        },
+        "motorcycle": {
+          "id": 17,
+          "name_vi": "Xe máy",
+          "pixels": 1553951,
+          "pixel_pct": 0.0296,
+          "image_count": 266,
+          "image_pct": 3.8
+        },
+        "bicycle": {
+          "id": 18,
+          "name_vi": "Xe đạp",
+          "pixels": 3287752,
+          "pixel_pct": 0.0627,
+          "image_count": 445,
+          "image_pct": 6.36
+        }
+      }
+    },
+    "val": {
+      "split": "val",
+      "image_count": 1000,
+      "mask_count": 1000,
+      "unmatched_images": [],
+      "unmatched_masks": [],
+      "corrupted_files": [],
+      "size_anomalies": [
+        {
+          "id": "80a9e37d-e4548ac1",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "9342e334-33d167eb",
+          "size_wh": [
+            720,
+            1280
+          ]
+        }
+      ],
+      "exif_orientation_anomalies": [],
+      "mask_size_mismatches": [
+        "80a9e37d-e4548ac1",
+        "9342e334-33d167eb"
+      ],
+      "invalid_label_id_masks": [],
+      "unique_clips": 710,
+      "multi_frame_clips": 40,
+      "max_frames_per_clip": 203,
+      "lighting_profile": {
+        "mean_luma": 99.99,
+        "p10_luma": 75.36,
+        "p50_luma": 99.27,
+        "p90_luma": 128.2,
+        "dark_like_lt65_count": 50,
+        "twilight_65_95_count": 358,
+        "daylight_ge95_count": 592,
+        "low_sat_bright_count": 46
+      },
+      "ignore_profile": {
+        "mean_ignore_pct": 13.64,
+        "median_ignore_pct": 10.23,
+        "p95_ignore_pct": 38.6,
+        "images_gt30pct_ignore": 106
+      },
+      "total_labeled_pixels": 795909569,
+      "imbalance_ratio_max_min": 2187.0,
+      "group_pixel_pct": {
+        "head": 91.42,
+        "medium": 8.09,
+        "tail": 0.49
+      },
+      "classes": {
+        "road": {
+          "id": 0,
+          "name_vi": "Mặt đường",
+          "pixels": 199063763,
+          "pixel_pct": 25.0109,
+          "image_count": 992,
+          "image_pct": 99.2
+        },
+        "sidewalk": {
+          "id": 1,
+          "name_vi": "Vỉa hè",
+          "pixels": 18895436,
+          "pixel_pct": 2.3741,
+          "image_count": 732,
+          "image_pct": 73.2
+        },
+        "building": {
+          "id": 2,
+          "name_vi": "Công trình",
+          "pixels": 137170209,
+          "pixel_pct": 17.2344,
+          "image_count": 893,
+          "image_pct": 89.3
+        },
+        "wall": {
+          "id": 3,
+          "name_vi": "Tường",
+          "pixels": 3282730,
+          "pixel_pct": 0.4125,
+          "image_count": 119,
+          "image_pct": 11.9
+        },
+        "fence": {
+          "id": 4,
+          "name_vi": "Hàng rào",
+          "pixels": 7419645,
+          "pixel_pct": 0.9322,
+          "image_count": 241,
+          "image_pct": 24.1
+        },
+        "pole": {
+          "id": 5,
+          "name_vi": "Cột",
+          "pixels": 8930840,
+          "pixel_pct": 1.1221,
+          "image_count": 962,
+          "image_pct": 96.2
+        },
+        "traffic light": {
+          "id": 6,
+          "name_vi": "Đèn giao thông",
+          "pixels": 1248833,
+          "pixel_pct": 0.1569,
+          "image_count": 530,
+          "image_pct": 53.0
+        },
+        "traffic sign": {
+          "id": 7,
+          "name_vi": "Biển báo",
+          "pixels": 2125573,
+          "pixel_pct": 0.2671,
+          "image_count": 777,
+          "image_pct": 77.7
+        },
+        "vegetation": {
+          "id": 8,
+          "name_vi": "Cây cối",
+          "pixels": 142176225,
+          "pixel_pct": 17.8634,
+          "image_count": 959,
+          "image_pct": 95.9
+        },
+        "terrain": {
+          "id": 9,
+          "name_vi": "Địa hình",
+          "pixels": 8394806,
+          "pixel_pct": 1.0547,
+          "image_count": 383,
+          "image_pct": 38.3
+        },
+        "sky": {
+          "id": 10,
+          "name_vi": "Bầu trời",
+          "pixels": 165757951,
+          "pixel_pct": 20.8262,
+          "image_count": 978,
+          "image_pct": 97.8
+        },
+        "person": {
+          "id": 11,
+          "name_vi": "Người đi bộ",
+          "pixels": 2279864,
+          "pixel_pct": 0.2864,
+          "image_count": 378,
+          "image_pct": 37.8
+        },
+        "rider": {
+          "id": 12,
+          "name_vi": "Người lái xe 2 bánh",
+          "pixels": 91022,
+          "pixel_pct": 0.0114,
+          "image_count": 39,
+          "image_pct": 3.9
+        },
+        "car": {
+          "id": 13,
+          "name_vi": "Ô tô",
+          "pixels": 83443209,
+          "pixel_pct": 10.484,
+          "image_count": 971,
+          "image_pct": 97.1
+        },
+        "truck": {
+          "id": 14,
+          "name_vi": "Xe tải",
+          "pixels": 9361311,
+          "pixel_pct": 1.1762,
+          "image_count": 332,
+          "image_pct": 33.2
+        },
+        "bus": {
+          "id": 15,
+          "name_vi": "Xe buýt",
+          "pixels": 5795084,
+          "pixel_pct": 0.7281,
+          "image_count": 136,
+          "image_pct": 13.6
+        },
+        "train": {
+          "id": 16,
+          "name_vi": "Tàu hỏa",
+          "pixels": 109005,
+          "pixel_pct": 0.0137,
+          "image_count": 7,
+          "image_pct": 0.7
+        },
+        "motorcycle": {
+          "id": 17,
+          "name_vi": "Xe máy",
+          "pixels": 218461,
+          "pixel_pct": 0.0274,
+          "image_count": 42,
+          "image_pct": 4.2
+        },
+        "bicycle": {
+          "id": 18,
+          "name_vi": "Xe đạp",
+          "pixels": 145602,
+          "pixel_pct": 0.0183,
+          "image_count": 45,
+          "image_pct": 4.5
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "image_count": 2000,
+      "mask_count": 0,
+      "unmatched_images": [],
+      "unmatched_masks": [],
+      "corrupted_files": [],
+      "size_anomalies": [
+        {
+          "id": "b33cbf48-b8280c19",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "b661a4cb-e9c821ca",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "c1cb22a8-95406031",
+          "size_wh": [
+            720,
+            1280
+          ]
+        },
+        {
+          "id": "df79a83b-6c863372",
+          "size_wh": [
+            720,
+            1280
+          ]
+        }
+      ],
+      "exif_orientation_anomalies": [],
+      "mask_size_mismatches": [],
+      "invalid_label_id_masks": [],
+      "unique_clips": 1816,
+      "multi_frame_clips": 79,
+      "max_frames_per_clip": 89,
+      "lighting_profile": {
+        "mean_luma": 102.42,
+        "p10_luma": 75.53,
+        "p50_luma": 103.51,
+        "p90_luma": 132.14,
+        "dark_like_lt65_count": 95,
+        "twilight_65_95_count": 592,
+        "daylight_ge95_count": 1313,
+        "low_sat_bright_count": 76
+      },
+      "ignore_profile": null,
+      "total_labeled_pixels": null,
+      "imbalance_ratio_max_min": null,
+      "group_pixel_pct": {},
+      "classes": {
+        "road": {
+          "id": 0,
+          "name_vi": "Mặt đường",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "sidewalk": {
+          "id": 1,
+          "name_vi": "Vỉa hè",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "building": {
+          "id": 2,
+          "name_vi": "Công trình",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "wall": {
+          "id": 3,
+          "name_vi": "Tường",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "fence": {
+          "id": 4,
+          "name_vi": "Hàng rào",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "pole": {
+          "id": 5,
+          "name_vi": "Cột",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "traffic light": {
+          "id": 6,
+          "name_vi": "Đèn giao thông",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "traffic sign": {
+          "id": 7,
+          "name_vi": "Biển báo",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "vegetation": {
+          "id": 8,
+          "name_vi": "Cây cối",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "terrain": {
+          "id": 9,
+          "name_vi": "Địa hình",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "sky": {
+          "id": 10,
+          "name_vi": "Bầu trời",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "person": {
+          "id": 11,
+          "name_vi": "Người đi bộ",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "rider": {
+          "id": 12,
+          "name_vi": "Người lái xe 2 bánh",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "car": {
+          "id": 13,
+          "name_vi": "Ô tô",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "truck": {
+          "id": 14,
+          "name_vi": "Xe tải",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "bus": {
+          "id": 15,
+          "name_vi": "Xe buýt",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "train": {
+          "id": 16,
+          "name_vi": "Tàu hỏa",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "motorcycle": {
+          "id": 17,
+          "name_vi": "Xe máy",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        },
+        "bicycle": {
+          "id": 18,
+          "name_vi": "Xe đạp",
+          "pixels": 0,
+          "pixel_pct": null,
+          "image_count": null,
+          "image_pct": null
+        }
+      }
+    }
+  },
+  "cross_split_clip_overlap": {
+    "train_val_shared_clips": 35,
+    "train_val_sample_clips": [
+      "8082ea05",
+      "80985724",
+      "80c62ee8",
+      "80d30cb7",
+      "830c6cb2",
+      "840d9237",
+      "84c4f7f3",
+      "84cad8e7",
+      "84cb906a",
+      "87354346",
+      "893c1b9f",
+      "8a86a183",
+      "8ac5ec86",
+      "8b1b78f5",
+      "8dc160b2"
+    ],
+    "train_val_affected_train_images": 39,
+    "train_test_shared_clips": 16,
+    "val_test_shared_clips": 0
+  },
+  "val_verified_conditions": {
+    "tagged_count": 998,
+    "untagged_count": 0,
+    "timeofday": {
+      "day": 923,
+      "other": 42,
+      "night": 33,
+      "unknown": 0
+    },
+    "surface": {
+      "dry": 895,
+      "wet": 103,
+      "unknown": 0
+    },
+    "weather": {
+      "clear": 580,
+      "overcast": 271,
+      "rainy": 57,
+      "snowy": 90,
+      "unknown": 0
+    }
+  },
+  "charts": [
+    "D:/VisualCode/m33-bdd100k-v3/reports/eda/class_distribution.png",
+    "D:/VisualCode/m33-bdd100k-v3/reports/eda/val_conditions.png",
+    "D:/VisualCode/m33-bdd100k-v3/reports/eda/brightness_profile.png"
+  ]
+}

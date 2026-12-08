@@ -1,0 +1,1643 @@
+{
+  "requested_count": 200,
+  "selected_count": 200,
+  "unique_clips": 200,
+  "val_clip_overlap": 0,
+  "reason_breakdown": {
+    "rare_train": 24,
+    "rare_motorcycle": 20,
+    "rare_rider": 20,
+    "rare_bicycle": 20,
+    "condition_night_dark": 28,
+    "condition_snow_haze_like": 20,
+    "condition_twilight": 16,
+    "hard_wall": 16,
+    "hard_fence": 12,
+    "small_signs_lights": 12,
+    "heavy_bus_truck": 8,
+    "diverse_general": 4
+  },
+  "class_image_coverage_ge100px": {
+    "road": 191,
+    "sidewalk": 139,
+    "building": 179,
+    "wall": 41,
+    "fence": 52,
+    "pole": 180,
+    "traffic light": 90,
+    "traffic sign": 138,
+    "vegetation": 176,
+    "terrain": 49,
+    "sky": 179,
+    "person": 81,
+    "rider": 33,
+    "car": 183,
+    "truck": 61,
+    "bus": 29,
+    "train": 25,
+    "motorcycle": 29,
+    "bicycle": 42
+  },
+  "candidates": [
+    {
+      "id": "065a3868-00000000",
+      "clip_id": "065a3868",
+      "selection_reason": "rare_train",
+      "mean_luma": 87.12,
+      "mean_sat": 0.3274,
+      "ignore_pct": 13.42
+    },
+    {
+      "id": "9dca7bcd-8d689e1a",
+      "clip_id": "9dca7bcd",
+      "selection_reason": "rare_train",
+      "mean_luma": 125.61,
+      "mean_sat": 0.1119,
+      "ignore_pct": 16.34
+    },
+    {
+      "id": "0b79446c-48c74eea",
+      "clip_id": "0b79446c",
+      "selection_reason": "rare_train",
+      "mean_luma": 101.66,
+      "mean_sat": 0.0979,
+      "ignore_pct": 21.1
+    },
+    {
+      "id": "ad9f6825-a15140d0",
+      "clip_id": "ad9f6825",
+      "selection_reason": "rare_train",
+      "mean_luma": 104.19,
+      "mean_sat": 0.2456,
+      "ignore_pct": 14.16
+    },
+    {
+      "id": "1b082daa-98b669ec",
+      "clip_id": "1b082daa",
+      "selection_reason": "rare_train",
+      "mean_luma": 104.82,
+      "mean_sat": 0.0898,
+      "ignore_pct": 2.04
+    },
+    {
+      "id": "0bcc752f-fd302777",
+      "clip_id": "0bcc752f",
+      "selection_reason": "rare_train",
+      "mean_luma": 113.14,
+      "mean_sat": 0.3358,
+      "ignore_pct": 17.06
+    },
+    {
+      "id": "1af96430-00000000",
+      "clip_id": "1af96430",
+      "selection_reason": "rare_train",
+      "mean_luma": 127.94,
+      "mean_sat": 0.1231,
+      "ignore_pct": 4.3
+    },
+    {
+      "id": "73fd9d6f-ba1ccb6d",
+      "clip_id": "73fd9d6f",
+      "selection_reason": "rare_train",
+      "mean_luma": 111.55,
+      "mean_sat": 0.1655,
+      "ignore_pct": 26.72
+    },
+    {
+      "id": "73bc6319-00000000",
+      "clip_id": "73bc6319",
+      "selection_reason": "rare_train",
+      "mean_luma": 130.3,
+      "mean_sat": 0.2099,
+      "ignore_pct": 2.71
+    },
+    {
+      "id": "022ec367-cb18e652",
+      "clip_id": "022ec367",
+      "selection_reason": "rare_train",
+      "mean_luma": 109.61,
+      "mean_sat": 0.2283,
+      "ignore_pct": 14.99
+    },
+    {
+      "id": "12341dfa-4c2d9968",
+      "clip_id": "12341dfa",
+      "selection_reason": "rare_train",
+      "mean_luma": 79.43,
+      "mean_sat": 0.1128,
+      "ignore_pct": 26.65
+    },
+    {
+      "id": "52c0315c-51a50637",
+      "clip_id": "52c0315c",
+      "selection_reason": "rare_train",
+      "mean_luma": 100.36,
+      "mean_sat": 0.1576,
+      "ignore_pct": 34.27
+    },
+    {
+      "id": "afc3456c-b6b9a65d",
+      "clip_id": "afc3456c",
+      "selection_reason": "rare_train",
+      "mean_luma": 108.24,
+      "mean_sat": 0.2386,
+      "ignore_pct": 10.02
+    },
+    {
+      "id": "7c2090bd-7b48705f",
+      "clip_id": "7c2090bd",
+      "selection_reason": "rare_train",
+      "mean_luma": 103.33,
+      "mean_sat": 0.1829,
+      "ignore_pct": 18.52
+    },
+    {
+      "id": "68e7781a-cffc2268",
+      "clip_id": "68e7781a",
+      "selection_reason": "rare_train",
+      "mean_luma": 145.67,
+      "mean_sat": 0.1921,
+      "ignore_pct": 20.6
+    },
+    {
+      "id": "6d369981-9cdac3e4",
+      "clip_id": "6d369981",
+      "selection_reason": "rare_train",
+      "mean_luma": 144.55,
+      "mean_sat": 0.1963,
+      "ignore_pct": 23.1
+    },
+    {
+      "id": "1f2942b6-1cec2edf",
+      "clip_id": "1f2942b6",
+      "selection_reason": "rare_train",
+      "mean_luma": 144.72,
+      "mean_sat": 0.3259,
+      "ignore_pct": 10.15
+    },
+    {
+      "id": "33ac83ac-3f0d3a59",
+      "clip_id": "33ac83ac",
+      "selection_reason": "rare_train",
+      "mean_luma": 91.32,
+      "mean_sat": 0.2503,
+      "ignore_pct": 17.79
+    },
+    {
+      "id": "00e9be89-00001765",
+      "clip_id": "00e9be89",
+      "selection_reason": "rare_train",
+      "mean_luma": 133.71,
+      "mean_sat": 0.3782,
+      "ignore_pct": 2.92
+    },
+    {
+      "id": "9d7e33d3-36c05b13",
+      "clip_id": "9d7e33d3",
+      "selection_reason": "rare_train",
+      "mean_luma": 113.99,
+      "mean_sat": 0.1809,
+      "ignore_pct": 7.57
+    },
+    {
+      "id": "5b3af830-bcdc5f4d",
+      "clip_id": "5b3af830",
+      "selection_reason": "rare_train",
+      "mean_luma": 118.5,
+      "mean_sat": 0.0997,
+      "ignore_pct": 12.46
+    },
+    {
+      "id": "1215f91d-db7a0000",
+      "clip_id": "1215f91d",
+      "selection_reason": "rare_train",
+      "mean_luma": 68.76,
+      "mean_sat": 0.5953,
+      "ignore_pct": 2.12
+    },
+    {
+      "id": "7b3ee12a-26590001",
+      "clip_id": "7b3ee12a",
+      "selection_reason": "rare_train",
+      "mean_luma": 126.69,
+      "mean_sat": 0.179,
+      "ignore_pct": 23.95
+    },
+    {
+      "id": "20c18a94-4fee0000",
+      "clip_id": "20c18a94",
+      "selection_reason": "rare_train",
+      "mean_luma": 84.97,
+      "mean_sat": 0.1554,
+      "ignore_pct": 20.95
+    },
+    {
+      "id": "1a0871fc-00000000",
+      "clip_id": "1a0871fc",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 113.92,
+      "mean_sat": 0.1644,
+      "ignore_pct": 9.63
+    },
+    {
+      "id": "6c0f4b52-fed90df4",
+      "clip_id": "6c0f4b52",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 81.55,
+      "mean_sat": 0.2389,
+      "ignore_pct": 7.46
+    },
+    {
+      "id": "0a8610c6-593513f9",
+      "clip_id": "0a8610c6",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 100.88,
+      "mean_sat": 0.2235,
+      "ignore_pct": 5.8
+    },
+    {
+      "id": "1a7cc8e1-67b23247",
+      "clip_id": "1a7cc8e1",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 71.14,
+      "mean_sat": 0.1518,
+      "ignore_pct": 32.15
+    },
+    {
+      "id": "5fcb2ae7-1e4db63c",
+      "clip_id": "5fcb2ae7",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 128.97,
+      "mean_sat": 0.292,
+      "ignore_pct": 2.42
+    },
+    {
+      "id": "2c20f167-2b54cdab",
+      "clip_id": "2c20f167",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 90.79,
+      "mean_sat": 0.246,
+      "ignore_pct": 28.48
+    },
+    {
+      "id": "8962cc60-ed6b6df8",
+      "clip_id": "8962cc60",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 107.68,
+      "mean_sat": 0.1936,
+      "ignore_pct": 22.49
+    },
+    {
+      "id": "4361df09-00000000",
+      "clip_id": "4361df09",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 83.67,
+      "mean_sat": 0.2107,
+      "ignore_pct": 5.0
+    },
+    {
+      "id": "43766d58-3b85db97",
+      "clip_id": "43766d58",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 86.36,
+      "mean_sat": 0.1822,
+      "ignore_pct": 22.38
+    },
+    {
+      "id": "4dd07a28-0b8894c9",
+      "clip_id": "4dd07a28",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 85.21,
+      "mean_sat": 0.1357,
+      "ignore_pct": 15.59
+    },
+    {
+      "id": "3543e471-00000000",
+      "clip_id": "3543e471",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 110.66,
+      "mean_sat": 0.1459,
+      "ignore_pct": 25.38
+    },
+    {
+      "id": "a6f3190f-a130202d",
+      "clip_id": "a6f3190f",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 107.52,
+      "mean_sat": 0.1428,
+      "ignore_pct": 9.9
+    },
+    {
+      "id": "164b2a2d-78a90001",
+      "clip_id": "164b2a2d",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 112.22,
+      "mean_sat": 0.2275,
+      "ignore_pct": 1.26
+    },
+    {
+      "id": "42f17eef-9158dc4d",
+      "clip_id": "42f17eef",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 115.27,
+      "mean_sat": 0.1344,
+      "ignore_pct": 33.83
+    },
+    {
+      "id": "7c41cf2d-00000000",
+      "clip_id": "7c41cf2d",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 99.37,
+      "mean_sat": 0.276,
+      "ignore_pct": 19.3
+    },
+    {
+      "id": "3c97881a-ef58930f",
+      "clip_id": "3c97881a",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 59.61,
+      "mean_sat": 0.4644,
+      "ignore_pct": 2.56
+    },
+    {
+      "id": "30cbf134-41ca2bc1",
+      "clip_id": "30cbf134",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 83.57,
+      "mean_sat": 0.1293,
+      "ignore_pct": 22.19
+    },
+    {
+      "id": "44d5e383-c58840d5",
+      "clip_id": "44d5e383",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 32.35,
+      "mean_sat": 0.5452,
+      "ignore_pct": 29.81
+    },
+    {
+      "id": "30b82914-0e870b32",
+      "clip_id": "30b82914",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 82.89,
+      "mean_sat": 0.3263,
+      "ignore_pct": 6.98
+    },
+    {
+      "id": "0e8fcc27-1ff1764e",
+      "clip_id": "0e8fcc27",
+      "selection_reason": "rare_motorcycle",
+      "mean_luma": 82.17,
+      "mean_sat": 0.2095,
+      "ignore_pct": 1.79
+    },
+    {
+      "id": "1a63c3c1-d2545a08",
+      "clip_id": "1a63c3c1",
+      "selection_reason": "rare_rider",
+      "mean_luma": 87.72,
+      "mean_sat": 0.3028,
+      "ignore_pct": 19.44
+    },
+    {
+      "id": "4f4b199b-282d9b45",
+      "clip_id": "4f4b199b",
+      "selection_reason": "rare_rider",
+      "mean_luma": 71.42,
+      "mean_sat": 0.192,
+      "ignore_pct": 4.23
+    },
+    {
+      "id": "71ec3de7-051766a5",
+      "clip_id": "71ec3de7",
+      "selection_reason": "rare_rider",
+      "mean_luma": 104.66,
+      "mean_sat": 0.2614,
+      "ignore_pct": 10.47
+    },
+    {
+      "id": "1cbc711c-205586b2",
+      "clip_id": "1cbc711c",
+      "selection_reason": "rare_rider",
+      "mean_luma": 92.61,
+      "mean_sat": 0.2308,
+      "ignore_pct": 28.79
+    },
+    {
+      "id": "353c68ef-d95e98bb",
+      "clip_id": "353c68ef",
+      "selection_reason": "rare_rider",
+      "mean_luma": 75.74,
+      "mean_sat": 0.3045,
+      "ignore_pct": 15.95
+    },
+    {
+      "id": "79703062-77aedb97",
+      "clip_id": "79703062",
+      "selection_reason": "rare_rider",
+      "mean_luma": 103.53,
+      "mean_sat": 0.2775,
+      "ignore_pct": 12.28
+    },
+    {
+      "id": "4460eded-41772c1a",
+      "clip_id": "4460eded",
+      "selection_reason": "rare_rider",
+      "mean_luma": 106.86,
+      "mean_sat": 0.1807,
+      "ignore_pct": 12.29
+    },
+    {
+      "id": "3c0413b4-0ee0647c",
+      "clip_id": "3c0413b4",
+      "selection_reason": "rare_rider",
+      "mean_luma": 100.9,
+      "mean_sat": 0.1823,
+      "ignore_pct": 16.89
+    },
+    {
+      "id": "51fff027-6598f6c1",
+      "clip_id": "51fff027",
+      "selection_reason": "rare_rider",
+      "mean_luma": 122.34,
+      "mean_sat": 0.0617,
+      "ignore_pct": 3.23
+    },
+    {
+      "id": "3dc827e3-f3a359ce",
+      "clip_id": "3dc827e3",
+      "selection_reason": "rare_rider",
+      "mean_luma": 108.57,
+      "mean_sat": 0.1126,
+      "ignore_pct": 10.18
+    },
+    {
+      "id": "aadcb77e-0d49b493",
+      "clip_id": "aadcb77e",
+      "selection_reason": "rare_rider",
+      "mean_luma": 103.22,
+      "mean_sat": 0.2087,
+      "ignore_pct": 13.41
+    },
+    {
+      "id": "57113651-5e5e43cc",
+      "clip_id": "57113651",
+      "selection_reason": "rare_rider",
+      "mean_luma": 129.07,
+      "mean_sat": 0.1661,
+      "ignore_pct": 11.92
+    },
+    {
+      "id": "8409eba7-3b8f583e",
+      "clip_id": "8409eba7",
+      "selection_reason": "rare_rider",
+      "mean_luma": 82.98,
+      "mean_sat": 0.5015,
+      "ignore_pct": 18.36
+    },
+    {
+      "id": "1cf30ee5-293f7984",
+      "clip_id": "1cf30ee5",
+      "selection_reason": "rare_rider",
+      "mean_luma": 113.76,
+      "mean_sat": 0.3607,
+      "ignore_pct": 4.52
+    },
+    {
+      "id": "4e1d5b87-6466028f",
+      "clip_id": "4e1d5b87",
+      "selection_reason": "rare_rider",
+      "mean_luma": 112.64,
+      "mean_sat": 0.2056,
+      "ignore_pct": 4.97
+    },
+    {
+      "id": "32f9ffa2-ea9d9f15",
+      "clip_id": "32f9ffa2",
+      "selection_reason": "rare_rider",
+      "mean_luma": 109.56,
+      "mean_sat": 0.1166,
+      "ignore_pct": 29.52
+    },
+    {
+      "id": "1edd9c50-b4b5d22b",
+      "clip_id": "1edd9c50",
+      "selection_reason": "rare_rider",
+      "mean_luma": 111.69,
+      "mean_sat": 0.117,
+      "ignore_pct": 34.24
+    },
+    {
+      "id": "67944308-b32bb751",
+      "clip_id": "67944308",
+      "selection_reason": "rare_rider",
+      "mean_luma": 96.09,
+      "mean_sat": 0.2374,
+      "ignore_pct": 12.79
+    },
+    {
+      "id": "57e171f1-31822568",
+      "clip_id": "57e171f1",
+      "selection_reason": "rare_rider",
+      "mean_luma": 95.83,
+      "mean_sat": 0.3972,
+      "ignore_pct": 18.53
+    },
+    {
+      "id": "621fb031-8e212444",
+      "clip_id": "621fb031",
+      "selection_reason": "rare_rider",
+      "mean_luma": 90.61,
+      "mean_sat": 0.2916,
+      "ignore_pct": 21.87
+    },
+    {
+      "id": "7abfb361-ad1b41e8",
+      "clip_id": "7abfb361",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 15.73,
+      "mean_sat": 0.3997,
+      "ignore_pct": 15.8
+    },
+    {
+      "id": "7d7b9225-6d8df789",
+      "clip_id": "7d7b9225",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 100.05,
+      "mean_sat": 0.1627,
+      "ignore_pct": 21.63
+    },
+    {
+      "id": "5022f2e4-bb09bb31",
+      "clip_id": "5022f2e4",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 32.81,
+      "mean_sat": 0.7041,
+      "ignore_pct": 12.2
+    },
+    {
+      "id": "a4f02363-93842cfe",
+      "clip_id": "a4f02363",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 90.02,
+      "mean_sat": 0.1296,
+      "ignore_pct": 9.13
+    },
+    {
+      "id": "0fa741ce-9b6dde95",
+      "clip_id": "0fa741ce",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 78.56,
+      "mean_sat": 0.1541,
+      "ignore_pct": 9.49
+    },
+    {
+      "id": "4a533ea0-62d768cc",
+      "clip_id": "4a533ea0",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 113.52,
+      "mean_sat": 0.135,
+      "ignore_pct": 25.46
+    },
+    {
+      "id": "5b9fc8b8-d1282781",
+      "clip_id": "5b9fc8b8",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 105.37,
+      "mean_sat": 0.1369,
+      "ignore_pct": 1.23
+    },
+    {
+      "id": "4dab8d2a-be9667d4",
+      "clip_id": "4dab8d2a",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 107.01,
+      "mean_sat": 0.1433,
+      "ignore_pct": 16.1
+    },
+    {
+      "id": "83a3ef4b-9e72764d",
+      "clip_id": "83a3ef4b",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 77.6,
+      "mean_sat": 0.2419,
+      "ignore_pct": 5.27
+    },
+    {
+      "id": "6136d2ce-0b661712",
+      "clip_id": "6136d2ce",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 98.14,
+      "mean_sat": 0.1254,
+      "ignore_pct": 7.09
+    },
+    {
+      "id": "14020ffa-b52ddff6",
+      "clip_id": "14020ffa",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 101.67,
+      "mean_sat": 0.2615,
+      "ignore_pct": 0.64
+    },
+    {
+      "id": "1ff92f74-697a077e",
+      "clip_id": "1ff92f74",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 113.62,
+      "mean_sat": 0.1567,
+      "ignore_pct": 25.64
+    },
+    {
+      "id": "50178d38-00000000",
+      "clip_id": "50178d38",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 85.55,
+      "mean_sat": 0.2404,
+      "ignore_pct": 10.07
+    },
+    {
+      "id": "1bef82fc-769efc1c",
+      "clip_id": "1bef82fc",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 114.69,
+      "mean_sat": 0.1191,
+      "ignore_pct": 32.76
+    },
+    {
+      "id": "38b272c8-e5bf10d2",
+      "clip_id": "38b272c8",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 100.98,
+      "mean_sat": 0.1534,
+      "ignore_pct": 20.35
+    },
+    {
+      "id": "9a9fc4cb-dd67bc32",
+      "clip_id": "9a9fc4cb",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 93.08,
+      "mean_sat": 0.1299,
+      "ignore_pct": 28.15
+    },
+    {
+      "id": "6cc6d77b-7cbaf6ca",
+      "clip_id": "6cc6d77b",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 98.54,
+      "mean_sat": 0.111,
+      "ignore_pct": 13.37
+    },
+    {
+      "id": "084811da-94a1a9ee",
+      "clip_id": "084811da",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 109.74,
+      "mean_sat": 0.1142,
+      "ignore_pct": 21.86
+    },
+    {
+      "id": "5ffe9db5-bcf70001",
+      "clip_id": "5ffe9db5",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 121.05,
+      "mean_sat": 0.2647,
+      "ignore_pct": 2.03
+    },
+    {
+      "id": "541e537b-91d6ed10",
+      "clip_id": "541e537b",
+      "selection_reason": "rare_bicycle",
+      "mean_luma": 99.47,
+      "mean_sat": 0.1393,
+      "ignore_pct": 18.71
+    },
+    {
+      "id": "6f995cc3-c7d16d56",
+      "clip_id": "6f995cc3",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 5.41,
+      "mean_sat": 0.584,
+      "ignore_pct": 34.41
+    },
+    {
+      "id": "59672860-71ba0000",
+      "clip_id": "59672860",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 5.73,
+      "mean_sat": 0.3453,
+      "ignore_pct": 22.8
+    },
+    {
+      "id": "5b1d2f41-aeec0000",
+      "clip_id": "5b1d2f41",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 10.23,
+      "mean_sat": 0.6063,
+      "ignore_pct": 5.9
+    },
+    {
+      "id": "2b49d4cc-9dd70001",
+      "clip_id": "2b49d4cc",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 10.65,
+      "mean_sat": 0.5264,
+      "ignore_pct": 6.04
+    },
+    {
+      "id": "c1978334-ee0b01df",
+      "clip_id": "c1978334",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 11.29,
+      "mean_sat": 0.4596,
+      "ignore_pct": 21.07
+    },
+    {
+      "id": "753f1a90-680d0001",
+      "clip_id": "753f1a90",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 11.49,
+      "mean_sat": 0.5947,
+      "ignore_pct": 20.37
+    },
+    {
+      "id": "4b82f8a8-7a900001",
+      "clip_id": "4b82f8a8",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 11.58,
+      "mean_sat": 0.5192,
+      "ignore_pct": 2.62
+    },
+    {
+      "id": "c3ee5975-02ea08d9",
+      "clip_id": "c3ee5975",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 12.06,
+      "mean_sat": 0.4755,
+      "ignore_pct": 15.49
+    },
+    {
+      "id": "4283e5c3-5cf933f4",
+      "clip_id": "4283e5c3",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 12.39,
+      "mean_sat": 0.4209,
+      "ignore_pct": 21.8
+    },
+    {
+      "id": "c69e5864-010993d7",
+      "clip_id": "c69e5864",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 13.42,
+      "mean_sat": 0.7104,
+      "ignore_pct": 34.9
+    },
+    {
+      "id": "aba9a46d-055b4f69",
+      "clip_id": "aba9a46d",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 13.63,
+      "mean_sat": 0.4696,
+      "ignore_pct": 33.98
+    },
+    {
+      "id": "795fa7c3-3ab2b2d6",
+      "clip_id": "795fa7c3",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 13.72,
+      "mean_sat": 0.648,
+      "ignore_pct": 22.61
+    },
+    {
+      "id": "6708effa-b140a0f3",
+      "clip_id": "6708effa",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 14.51,
+      "mean_sat": 0.3652,
+      "ignore_pct": 12.28
+    },
+    {
+      "id": "511c0871-7d84ede2",
+      "clip_id": "511c0871",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 15.36,
+      "mean_sat": 0.5105,
+      "ignore_pct": 26.91
+    },
+    {
+      "id": "70c36a0b-c0f10000",
+      "clip_id": "70c36a0b",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 15.36,
+      "mean_sat": 0.6251,
+      "ignore_pct": 0.14
+    },
+    {
+      "id": "4bdbbb47-da090001",
+      "clip_id": "4bdbbb47",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 15.57,
+      "mean_sat": 0.4964,
+      "ignore_pct": 21.0
+    },
+    {
+      "id": "1985e87d-36410001",
+      "clip_id": "1985e87d",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 15.67,
+      "mean_sat": 0.6425,
+      "ignore_pct": 14.93
+    },
+    {
+      "id": "497a29ed-8c781157",
+      "clip_id": "497a29ed",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 15.94,
+      "mean_sat": 0.4647,
+      "ignore_pct": 0.0
+    },
+    {
+      "id": "5a5da40d-20b00001",
+      "clip_id": "5a5da40d",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 16.32,
+      "mean_sat": 0.4622,
+      "ignore_pct": 0.19
+    },
+    {
+      "id": "74c3a978-a0960001",
+      "clip_id": "74c3a978",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 17.94,
+      "mean_sat": 0.6773,
+      "ignore_pct": 18.02
+    },
+    {
+      "id": "5ca490b4-ef154db0",
+      "clip_id": "5ca490b4",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 18.01,
+      "mean_sat": 0.414,
+      "ignore_pct": 15.19
+    },
+    {
+      "id": "1969e872-44b40001",
+      "clip_id": "1969e872",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 18.78,
+      "mean_sat": 0.4687,
+      "ignore_pct": 16.62
+    },
+    {
+      "id": "c7f68540-18a5e077",
+      "clip_id": "c7f68540",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 18.93,
+      "mean_sat": 0.2876,
+      "ignore_pct": 17.14
+    },
+    {
+      "id": "4b9fbba7-eb44510f",
+      "clip_id": "4b9fbba7",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 19.12,
+      "mean_sat": 0.3611,
+      "ignore_pct": 20.92
+    },
+    {
+      "id": "93260910-96c238d9",
+      "clip_id": "93260910",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 19.21,
+      "mean_sat": 0.2962,
+      "ignore_pct": 23.33
+    },
+    {
+      "id": "661a6487-0fe5a381",
+      "clip_id": "661a6487",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 19.63,
+      "mean_sat": 0.5805,
+      "ignore_pct": 33.97
+    },
+    {
+      "id": "a1c31e7f-148b2fca",
+      "clip_id": "a1c31e7f",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 19.7,
+      "mean_sat": 0.4402,
+      "ignore_pct": 26.01
+    },
+    {
+      "id": "2a86bd58-e7ee0000",
+      "clip_id": "2a86bd58",
+      "selection_reason": "condition_night_dark",
+      "mean_luma": 19.71,
+      "mean_sat": 0.5131,
+      "ignore_pct": 1.2
+    },
+    {
+      "id": "a1acfdb8-68db64af",
+      "clip_id": "a1acfdb8",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 121.15,
+      "mean_sat": 0.1214,
+      "ignore_pct": 2.87
+    },
+    {
+      "id": "27a22d87-08ea6651",
+      "clip_id": "27a22d87",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 158.69,
+      "mean_sat": 0.0731,
+      "ignore_pct": 16.67
+    },
+    {
+      "id": "4a4a2b94-90610000",
+      "clip_id": "4a4a2b94",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 155.83,
+      "mean_sat": 0.1175,
+      "ignore_pct": 12.79
+    },
+    {
+      "id": "06086d96-9282b1aa",
+      "clip_id": "06086d96",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 126.22,
+      "mean_sat": 0.1108,
+      "ignore_pct": 11.31
+    },
+    {
+      "id": "2ff64ab3-fb0003bc",
+      "clip_id": "2ff64ab3",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 128.02,
+      "mean_sat": 0.0834,
+      "ignore_pct": 27.43
+    },
+    {
+      "id": "6a82f54b-b531962a",
+      "clip_id": "6a82f54b",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 131.41,
+      "mean_sat": 0.1091,
+      "ignore_pct": 4.31
+    },
+    {
+      "id": "2e13b91e-00000000",
+      "clip_id": "2e13b91e",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 132.98,
+      "mean_sat": 0.0865,
+      "ignore_pct": 23.19
+    },
+    {
+      "id": "0a924ade-6766d702",
+      "clip_id": "0a924ade",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 121.03,
+      "mean_sat": 0.1188,
+      "ignore_pct": 26.85
+    },
+    {
+      "id": "06df1c09-00000000",
+      "clip_id": "06df1c09",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 127.1,
+      "mean_sat": 0.1183,
+      "ignore_pct": 2.79
+    },
+    {
+      "id": "6fbbfb15-00000000",
+      "clip_id": "6fbbfb15",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 127.88,
+      "mean_sat": 0.0866,
+      "ignore_pct": 23.29
+    },
+    {
+      "id": "0f40ce99-8124c30e",
+      "clip_id": "0f40ce99",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 140.34,
+      "mean_sat": 0.0898,
+      "ignore_pct": 32.11
+    },
+    {
+      "id": "8e0154c1-eac18763",
+      "clip_id": "8e0154c1",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 127.99,
+      "mean_sat": 0.1366,
+      "ignore_pct": 25.48
+    },
+    {
+      "id": "9b43293d-f4cdaf26",
+      "clip_id": "9b43293d",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 126.66,
+      "mean_sat": 0.0907,
+      "ignore_pct": 12.73
+    },
+    {
+      "id": "208be040-eee6cc6f",
+      "clip_id": "208be040",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 136.64,
+      "mean_sat": 0.0666,
+      "ignore_pct": 16.36
+    },
+    {
+      "id": "478fb6de-e29aadee",
+      "clip_id": "478fb6de",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 134.99,
+      "mean_sat": 0.078,
+      "ignore_pct": 5.07
+    },
+    {
+      "id": "4c168fa1-d0015bd2",
+      "clip_id": "4c168fa1",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 154.38,
+      "mean_sat": 0.1287,
+      "ignore_pct": 10.47
+    },
+    {
+      "id": "2efb8f80-90cd14a6",
+      "clip_id": "2efb8f80",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 148.65,
+      "mean_sat": 0.1273,
+      "ignore_pct": 19.67
+    },
+    {
+      "id": "02ca8f4b-39c79dec",
+      "clip_id": "02ca8f4b",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 130.35,
+      "mean_sat": 0.1282,
+      "ignore_pct": 4.75
+    },
+    {
+      "id": "0f9fbe4b-081bb395",
+      "clip_id": "0f9fbe4b",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 132.14,
+      "mean_sat": 0.065,
+      "ignore_pct": 6.62
+    },
+    {
+      "id": "4fa25b34-d7db0e82",
+      "clip_id": "4fa25b34",
+      "selection_reason": "condition_snow_haze_like",
+      "mean_luma": 129.14,
+      "mean_sat": 0.0881,
+      "ignore_pct": 6.89
+    },
+    {
+      "id": "7794f80c-e33cfc0a",
+      "clip_id": "7794f80c",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 68.49,
+      "mean_sat": 0.3372,
+      "ignore_pct": 28.3
+    },
+    {
+      "id": "2cc5fd96-98b2f69d",
+      "clip_id": "2cc5fd96",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 87.58,
+      "mean_sat": 0.2622,
+      "ignore_pct": 16.85
+    },
+    {
+      "id": "6c5c8d04-35e93fca",
+      "clip_id": "6c5c8d04",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 92.74,
+      "mean_sat": 0.1886,
+      "ignore_pct": 4.27
+    },
+    {
+      "id": "4345667e-00000000",
+      "clip_id": "4345667e",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 81.16,
+      "mean_sat": 0.4737,
+      "ignore_pct": 17.14
+    },
+    {
+      "id": "c5d864fa-8e525d48",
+      "clip_id": "c5d864fa",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 84.73,
+      "mean_sat": 0.126,
+      "ignore_pct": 4.06
+    },
+    {
+      "id": "3e495a23-cc08f1e5",
+      "clip_id": "3e495a23",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 68.92,
+      "mean_sat": 0.629,
+      "ignore_pct": 12.35
+    },
+    {
+      "id": "913b47b8-3cf1b886",
+      "clip_id": "913b47b8",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 70.78,
+      "mean_sat": 0.1973,
+      "ignore_pct": 13.8
+    },
+    {
+      "id": "2d783b3a-a6304dbd",
+      "clip_id": "2d783b3a",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 75.09,
+      "mean_sat": 0.3449,
+      "ignore_pct": 15.59
+    },
+    {
+      "id": "60cab5f9-164262c6",
+      "clip_id": "60cab5f9",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 94.61,
+      "mean_sat": 0.2038,
+      "ignore_pct": 7.49
+    },
+    {
+      "id": "44c8ef75-37dd9bc2",
+      "clip_id": "44c8ef75",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 88.21,
+      "mean_sat": 0.4213,
+      "ignore_pct": 9.16
+    },
+    {
+      "id": "09c148af-c0630000",
+      "clip_id": "09c148af",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 84.0,
+      "mean_sat": 0.1644,
+      "ignore_pct": 18.79
+    },
+    {
+      "id": "0c8c70f2-160e0000",
+      "clip_id": "0c8c70f2",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 79.57,
+      "mean_sat": 0.3556,
+      "ignore_pct": 14.27
+    },
+    {
+      "id": "ab675c86-c775042d",
+      "clip_id": "ab675c86",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 87.01,
+      "mean_sat": 0.1969,
+      "ignore_pct": 25.66
+    },
+    {
+      "id": "09b41d3b-96b60001",
+      "clip_id": "09b41d3b",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 85.07,
+      "mean_sat": 0.3565,
+      "ignore_pct": 9.3
+    },
+    {
+      "id": "a5ebdda9-bfc84a1f",
+      "clip_id": "a5ebdda9",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 91.57,
+      "mean_sat": 0.268,
+      "ignore_pct": 29.89
+    },
+    {
+      "id": "1f74801b-57cf958a",
+      "clip_id": "1f74801b",
+      "selection_reason": "condition_twilight",
+      "mean_luma": 83.44,
+      "mean_sat": 0.2193,
+      "ignore_pct": 7.71
+    },
+    {
+      "id": "217f5fb2-16bde55f",
+      "clip_id": "217f5fb2",
+      "selection_reason": "hard_wall",
+      "mean_luma": 32.88,
+      "mean_sat": 0.192,
+      "ignore_pct": 26.58
+    },
+    {
+      "id": "6adfe4b9-15b2f9b0",
+      "clip_id": "6adfe4b9",
+      "selection_reason": "hard_wall",
+      "mean_luma": 132.2,
+      "mean_sat": 0.2931,
+      "ignore_pct": 6.61
+    },
+    {
+      "id": "7b47f738-08d66ead",
+      "clip_id": "7b47f738",
+      "selection_reason": "hard_wall",
+      "mean_luma": 101.64,
+      "mean_sat": 0.4047,
+      "ignore_pct": 29.25
+    },
+    {
+      "id": "1edbaece-a0b5df3a",
+      "clip_id": "1edbaece",
+      "selection_reason": "hard_wall",
+      "mean_luma": 107.57,
+      "mean_sat": 0.0797,
+      "ignore_pct": 11.09
+    },
+    {
+      "id": "1798f471-f9facd88",
+      "clip_id": "1798f471",
+      "selection_reason": "hard_wall",
+      "mean_luma": 123.15,
+      "mean_sat": 0.1533,
+      "ignore_pct": 24.51
+    },
+    {
+      "id": "2a584099-b7f20000",
+      "clip_id": "2a584099",
+      "selection_reason": "hard_wall",
+      "mean_luma": 100.27,
+      "mean_sat": 0.2841,
+      "ignore_pct": 0.32
+    },
+    {
+      "id": "1527bec6-44012e7b",
+      "clip_id": "1527bec6",
+      "selection_reason": "hard_wall",
+      "mean_luma": 106.51,
+      "mean_sat": 0.1424,
+      "ignore_pct": 29.62
+    },
+    {
+      "id": "05793eab-00000000",
+      "clip_id": "05793eab",
+      "selection_reason": "hard_wall",
+      "mean_luma": 78.95,
+      "mean_sat": 0.3404,
+      "ignore_pct": 17.78
+    },
+    {
+      "id": "6dcae65e-6a9b5fd0",
+      "clip_id": "6dcae65e",
+      "selection_reason": "hard_wall",
+      "mean_luma": 113.58,
+      "mean_sat": 0.1712,
+      "ignore_pct": 16.19
+    },
+    {
+      "id": "70756bb2-870d5f70",
+      "clip_id": "70756bb2",
+      "selection_reason": "hard_wall",
+      "mean_luma": 105.1,
+      "mean_sat": 0.1709,
+      "ignore_pct": 24.35
+    },
+    {
+      "id": "475f2744-cb7e75c5",
+      "clip_id": "475f2744",
+      "selection_reason": "hard_wall",
+      "mean_luma": 106.86,
+      "mean_sat": 0.2787,
+      "ignore_pct": 22.68
+    },
+    {
+      "id": "7900420f-00000000",
+      "clip_id": "7900420f",
+      "selection_reason": "hard_wall",
+      "mean_luma": 110.38,
+      "mean_sat": 0.1742,
+      "ignore_pct": 1.82
+    },
+    {
+      "id": "3bef965d-a8864b9f",
+      "clip_id": "3bef965d",
+      "selection_reason": "hard_wall",
+      "mean_luma": 102.79,
+      "mean_sat": 0.2278,
+      "ignore_pct": 6.24
+    },
+    {
+      "id": "0b823757-7065147b",
+      "clip_id": "0b823757",
+      "selection_reason": "hard_wall",
+      "mean_luma": 86.06,
+      "mean_sat": 0.5598,
+      "ignore_pct": 1.28
+    },
+    {
+      "id": "8289fae6-8b576293",
+      "clip_id": "8289fae6",
+      "selection_reason": "hard_wall",
+      "mean_luma": 89.34,
+      "mean_sat": 0.1215,
+      "ignore_pct": 6.59
+    },
+    {
+      "id": "7aade2ac-0363953e",
+      "clip_id": "7aade2ac",
+      "selection_reason": "hard_wall",
+      "mean_luma": 92.61,
+      "mean_sat": 0.281,
+      "ignore_pct": 23.82
+    },
+    {
+      "id": "7994c531-61021260",
+      "clip_id": "7994c531",
+      "selection_reason": "hard_fence",
+      "mean_luma": 95.23,
+      "mean_sat": 0.1327,
+      "ignore_pct": 24.07
+    },
+    {
+      "id": "001c2a14-c7138401",
+      "clip_id": "001c2a14",
+      "selection_reason": "hard_fence",
+      "mean_luma": 60.47,
+      "mean_sat": 0.2313,
+      "ignore_pct": 17.45
+    },
+    {
+      "id": "7eb315b6-c3f570a6",
+      "clip_id": "7eb315b6",
+      "selection_reason": "hard_fence",
+      "mean_luma": 125.01,
+      "mean_sat": 0.1557,
+      "ignore_pct": 17.35
+    },
+    {
+      "id": "0567a28b-4a6b0001",
+      "clip_id": "0567a28b",
+      "selection_reason": "hard_fence",
+      "mean_luma": 70.07,
+      "mean_sat": 0.3197,
+      "ignore_pct": 1.84
+    },
+    {
+      "id": "064c08ff-88dbcdca",
+      "clip_id": "064c08ff",
+      "selection_reason": "hard_fence",
+      "mean_luma": 117.18,
+      "mean_sat": 0.1887,
+      "ignore_pct": 33.56
+    },
+    {
+      "id": "9c554930-f94b7d7e",
+      "clip_id": "9c554930",
+      "selection_reason": "hard_fence",
+      "mean_luma": 149.35,
+      "mean_sat": 0.1979,
+      "ignore_pct": 0.06
+    },
+    {
+      "id": "62ec4a2b-bab2090c",
+      "clip_id": "62ec4a2b",
+      "selection_reason": "hard_fence",
+      "mean_luma": 97.76,
+      "mean_sat": 0.1178,
+      "ignore_pct": 14.51
+    },
+    {
+      "id": "9f410d74-388cf6c8",
+      "clip_id": "9f410d74",
+      "selection_reason": "hard_fence",
+      "mean_luma": 97.44,
+      "mean_sat": 0.1343,
+      "ignore_pct": 16.42
+    },
+    {
+      "id": "5d9edbc9-d6572287",
+      "clip_id": "5d9edbc9",
+      "selection_reason": "hard_fence",
+      "mean_luma": 129.72,
+      "mean_sat": 0.1582,
+      "ignore_pct": 15.27
+    },
+    {
+      "id": "53e84a9c-54e782d2",
+      "clip_id": "53e84a9c",
+      "selection_reason": "hard_fence",
+      "mean_luma": 118.98,
+      "mean_sat": 0.1544,
+      "ignore_pct": 9.22
+    },
+    {
+      "id": "6a2d7759-45d710c2",
+      "clip_id": "6a2d7759",
+      "selection_reason": "hard_fence",
+      "mean_luma": 87.79,
+      "mean_sat": 0.3313,
+      "ignore_pct": 3.56
+    },
+    {
+      "id": "896a625b-1177730f",
+      "clip_id": "896a625b",
+      "selection_reason": "hard_fence",
+      "mean_luma": 109.98,
+      "mean_sat": 0.1865,
+      "ignore_pct": 11.68
+    },
+    {
+      "id": "773c53f2-d8e74dac",
+      "clip_id": "773c53f2",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 96.68,
+      "mean_sat": 0.3953,
+      "ignore_pct": 2.7
+    },
+    {
+      "id": "3b80433e-fcd6386f",
+      "clip_id": "3b80433e",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 119.55,
+      "mean_sat": 0.2514,
+      "ignore_pct": 12.49
+    },
+    {
+      "id": "11886292-7b112025",
+      "clip_id": "11886292",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 101.28,
+      "mean_sat": 0.297,
+      "ignore_pct": 15.76
+    },
+    {
+      "id": "097650e5-51f6c8d1",
+      "clip_id": "097650e5",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 108.95,
+      "mean_sat": 0.303,
+      "ignore_pct": 0.17
+    },
+    {
+      "id": "aaddb12e-82dd1431",
+      "clip_id": "aaddb12e",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 117.47,
+      "mean_sat": 0.1334,
+      "ignore_pct": 6.65
+    },
+    {
+      "id": "1e6b7328-22180000",
+      "clip_id": "1e6b7328",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 47.7,
+      "mean_sat": 0.5205,
+      "ignore_pct": 13.47
+    },
+    {
+      "id": "04a8e132-4f929465",
+      "clip_id": "04a8e132",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 98.28,
+      "mean_sat": 0.1658,
+      "ignore_pct": 17.02
+    },
+    {
+      "id": "53a0cc71-0ea938e1",
+      "clip_id": "53a0cc71",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 119.42,
+      "mean_sat": 0.1815,
+      "ignore_pct": 19.89
+    },
+    {
+      "id": "16c045e2-9e886d7f",
+      "clip_id": "16c045e2",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 110.42,
+      "mean_sat": 0.3511,
+      "ignore_pct": 9.22
+    },
+    {
+      "id": "1f6c987d-ce5fd740",
+      "clip_id": "1f6c987d",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 107.98,
+      "mean_sat": 0.2104,
+      "ignore_pct": 10.34
+    },
+    {
+      "id": "48cf99b5-3b975118",
+      "clip_id": "48cf99b5",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 89.48,
+      "mean_sat": 0.3499,
+      "ignore_pct": 31.71
+    },
+    {
+      "id": "66269058-5f039fdb",
+      "clip_id": "66269058",
+      "selection_reason": "small_signs_lights",
+      "mean_luma": 35.72,
+      "mean_sat": 0.2708,
+      "ignore_pct": 25.73
+    },
+    {
+      "id": "69bfac86-00000000",
+      "clip_id": "69bfac86",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 131.61,
+      "mean_sat": 0.304,
+      "ignore_pct": 15.27
+    },
+    {
+      "id": "c3dc6d37-450bc114",
+      "clip_id": "c3dc6d37",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 144.07,
+      "mean_sat": 0.2183,
+      "ignore_pct": 8.61
+    },
+    {
+      "id": "4bde55ec-7c4a3d3d",
+      "clip_id": "4bde55ec",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 136.09,
+      "mean_sat": 0.44,
+      "ignore_pct": 7.05
+    },
+    {
+      "id": "3be73583-32d32f05",
+      "clip_id": "3be73583",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 100.57,
+      "mean_sat": 0.2024,
+      "ignore_pct": 27.5
+    },
+    {
+      "id": "53239d19-9d1846dd",
+      "clip_id": "53239d19",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 100.03,
+      "mean_sat": 0.1598,
+      "ignore_pct": 25.88
+    },
+    {
+      "id": "7e5568e2-d66c43ff",
+      "clip_id": "7e5568e2",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 116.81,
+      "mean_sat": 0.1784,
+      "ignore_pct": 30.14
+    },
+    {
+      "id": "3cba6614-139de9ca",
+      "clip_id": "3cba6614",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 104.61,
+      "mean_sat": 0.23,
+      "ignore_pct": 16.28
+    },
+    {
+      "id": "016c5aac-f5e46465",
+      "clip_id": "016c5aac",
+      "selection_reason": "heavy_bus_truck",
+      "mean_luma": 102.75,
+      "mean_sat": 0.1935,
+      "ignore_pct": 13.9
+    },
+    {
+      "id": "6b0f3913-01dacc69",
+      "clip_id": "6b0f3913",
+      "selection_reason": "diverse_general",
+      "mean_luma": 99.99,
+      "mean_sat": 0.1157,
+      "ignore_pct": 28.4
+    },
+    {
+      "id": "b51aa35f-90f3f3f8",
+      "clip_id": "b51aa35f",
+      "selection_reason": "diverse_general",
+      "mean_luma": 97.83,
+      "mean_sat": 0.1461,
+      "ignore_pct": 26.17
+    },
+    {
+      "id": "892055a4-9088ec9a",
+      "clip_id": "892055a4",
+      "selection_reason": "diverse_general",
+      "mean_luma": 132.39,
+      "mean_sat": 0.1886,
+      "ignore_pct": 21.78
+    },
+    {
+      "id": "6d1455b2-628487c3",
+      "clip_id": "6d1455b2",
+      "selection_reason": "diverse_general",
+      "mean_luma": 117.58,
+      "mean_sat": 0.1068,
+      "ignore_pct": 21.13
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "M33 v3 · 0. Chạy toàn bộ Unit Tests (Stage 0-6)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -m unittest discover -s tests -p 'test_*.py' -v"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 1. Chạy EDA toàn bộ BDD100K 10K + Đối chiếu v6",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\run_eda.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 2. Khóa tập Val Split (Canonical + Clip-Safe)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\build_locked_split.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 3. Chấm Baseline SegFormer-B5 (998 Val)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\run_baseline.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 4. Chạy Huấn Luyện SegFormer-B5 (4 Nhánh · 2 Pha HD)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\run_experiment.py --study segformer-b5-v3 --eval-tta"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 4b. Giám sát trực tiếp log huấn luyện (logs/train_live.log)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Get-Content -Path 'logs\\train_live.log' -Encoding UTF8 -Tail 60 -Wait"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 5. Chạy Vòng 2 (DINOv2-Large + ConvNeXt-Large + 658M Tri-Arch Ensemble)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\run_round2.py --study round2-tri-arch-658m --branch pilot_1245 --eval-tta"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 6. Mở giao diện M33 v3 SegVision Studio (Ảnh, Video EMA, Báo cáo)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B scripts\\launch_demo.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v3 · 7. Xuất ONNX SegFormer-B5 HD & Kiểm chứng onnxruntime",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\export_onnx.py"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "model_type": "ensemble_segmenter",
+  "num_labels": 19
+}

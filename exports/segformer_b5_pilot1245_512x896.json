@@ -1,0 +1,16 @@
+{
+  "source": "checkpoints\\studies\\segformer-b5-v3\\pilot_1245\\phase2_704x1280\\best",
+  "onnx_path": "D:/VisualCode/m33-bdd100k-v3/exports/segformer_b5_pilot1245_512x896.onnx",
+  "size_mb": 324.31,
+  "input_size": [
+    512,
+    896
+  ],
+  "opset": 17,
+  "ort_verified": true,
+  "ort_provider": "CPUExecutionProvider",
+  "max_abs_diff": 5e-05,
+  "argmax_agreement_pct": 100.0,
+  "ort_ms_per_image": 2336.22,
+  "ort_fps": 0.43
+}

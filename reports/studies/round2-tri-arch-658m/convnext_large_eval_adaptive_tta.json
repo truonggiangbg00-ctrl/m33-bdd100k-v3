@@ -1,0 +1,4992 @@
+{
+  "all": {
+    "miou": 0.6518649343998093,
+    "miou_18_no_train": 0.6867983987726171,
+    "fw_iou": 0.8934902242580306,
+    "macc": 0.7541174156494742,
+    "mf1": 0.7600111504004076,
+    "pixel_accuracy": 0.9407191480475523,
+    "group_miou": {
+      "head": 0.9153081879216238,
+      "medium": 0.590164499960856,
+      "tail": 0.5145961357169018
+    },
+    "image_count": 998,
+    "valid_pixels": 794089954,
+    "classes_in_mean": 19,
+    "classes": {
+      "road": {
+        "iou": 0.9576608443164119,
+        "precision": 0.9794547606583847,
+        "recall": 0.9772927856311745,
+        "f1": 0.9783725787811972,
+        "gt_pixels": 198206875,
+        "pred_pixels": 197769368
+      },
+      "sidewalk": {
+        "iou": 0.6842599748038893,
+        "precision": 0.8108448957401799,
+        "recall": 0.8142318915060792,
+        "f1": 0.8125348640236644,
+        "gt_pixels": 18870661,
+        "pred_pixels": 18949486
+      },
+      "building": {
+        "iou": 0.8807306419767983,
+        "precision": 0.9342420652746071,
+        "recall": 0.9389366971168138,
+        "f1": 0.9365834982632919,
+        "gt_pixels": 137033711,
+        "pred_pixels": 137722315
+      },
+      "wall": {
+        "iou": 0.3046443988893585,
+        "precision": 0.5224260264704719,
+        "recall": 0.4222314963460291,
+        "f1": 0.46701522521953376,
+        "gt_pixels": 3282730,
+        "pred_pixels": 2653145
+      },
+      "fence": {
+        "iou": 0.477601414886654,
+        "precision": 0.6815948455113329,
+        "recall": 0.6147608140281644,
+        "f1": 0.6464550048137176,
+        "gt_pixels": 7419645,
+        "pred_pixels": 6692109
+      },
+      "pole": {
+        "iou": 0.594894935090379,
+        "precision": 0.7504515745705701,
+        "recall": 0.7415987558222712,
+        "f1": 0.7459989018733296,
+        "gt_pixels": 8917697,
+        "pred_pixels": 8812498
+      },
+      "traffic light": {
+        "iou": 0.6469836220493401,
+        "precision": 0.7920091699919021,
+        "recall": 0.7794095364079129,
+        "f1": 0.7856588412752995,
+        "gt_pixels": 1247325,
+        "pred_pixels": 1227482
+      },
+      "traffic sign": {
+        "iou": 0.6422287041334621,
+        "precision": 0.8327123929701895,
+        "recall": 0.7373636756073783,
+        "f1": 0.7821428312840754,
+        "gt_pixels": 2124253,
+        "pred_pixels": 1881018
+      },
+      "vegetation": {
+        "iou": 0.8785226334775967,
+        "precision": 0.9202408111440394,
+        "recall": 0.9509296372956729,
+        "f1": 0.9353335624721649,
+        "gt_pixels": 142140543,
+        "pred_pixels": 146880744
+      },
+      "terrain": {
+        "iou": 0.5143214914772416,
+        "precision": 0.6884433126972291,
+        "recall": 0.6703505715319686,
+        "f1": 0.6792764870232593,
+        "gt_pixels": 8394806,
+        "pred_pixels": 8174185
+      },
+      "sky": {
+        "iou": 0.9547592490571548,
+        "precision": 0.990714522790701,
+        "recall": 0.9633800420808911,
+        "f1": 0.9768561008396986,
+        "gt_pixels": 165069223,
+        "pred_pixels": 160514852
+      },
+      "person": {
+        "iou": 0.7860797532307372,
+        "precision": 0.8600497191787129,
+        "recall": 0.9013783278300811,
+        "f1": 0.8802291743230868,
+        "gt_pixels": 2279864,
+        "pred_pixels": 2389420
+      },
+      "rider": {
+        "iou": 0.48488147587415265,
+        "precision": 0.6822648012733823,
+        "recall": 0.6263101228274484,
+        "f1": 0.6530911507111393,
+        "gt_pixels": 91022,
+        "pred_pixels": 83557
+      },
+      "car": {
+        "iou": 0.9048675707801573,
+        "precision": 0.92877019031891,
+        "recall": 0.9723450662854294,
+        "f1": 0.9500582451614312,
+        "gt_pixels": 83391630,
+        "pred_pixels": 87304094
+      },
+      "truck": {
+        "iou": 0.5252240871162317,
+        "precision": 0.8258170374357134,
+        "recall": 0.5906579437985153,
+        "f1": 0.6887172731572607,
+        "gt_pixels": 9351817,
+        "pred_pixels": 6688800
+      },
+      "bus": {
+        "iou": 0.8342899441923562,
+        "precision": 0.8990696807406149,
+        "recall": 0.9205024465564261,
+        "f1": 0.9096598352227208,
+        "gt_pixels": 5795084,
+        "pred_pixels": 5933232
+      },
+      "train": {
+        "iou": 0.02306257568926958,
+        "precision": 0.3876095676719655,
+        "recall": 0.023934681895325903,
+        "f1": 0.045085366696619895,
+        "gt_pixels": 109005,
+        "pred_pixels": 6731
+      },
+      "motorcycle": {
+        "iou": 0.6868286259586859,
+        "precision": 0.8268274502033384,
+        "recall": 0.80223014634191,
+        "f1": 0.8143430996949512,
+        "gt_pixels": 218461,
+        "pred_pixels": 211962
+      },
+      "bicycle": {
+        "iou": 0.6035918105965005,
+        "precision": 0.6575124643509305,
+        "recall": 0.8803862584305161,
+        "f1": 0.7527998167712988,
+        "gt_pixels": 145602,
+        "pred_pixels": 194956
+      }
+    }
+  },
+  "timeofday": {
+    "day": {
+      "miou": 0.6536549536372426,
+      "miou_18_no_train": 0.6886739069796888,
+      "fw_iou": 0.8987920195834115,
+      "macc": 0.7557171437573905,
+      "mf1": 0.760475559341403,
+      "pixel_accuracy": 0.9437727803462226,
+      "group_miou": {
+        "head": 0.921143221946814,
+        "medium": 0.5975438775543073,
+        "tail": 0.5055628314898466
+      },
+      "image_count": 923,
+      "valid_pixels": 735609430,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9574040711977302,
+          "precision": 0.9791314864590351,
+          "recall": 0.9773472631769199,
+          "f1": 0.978238561251073,
+          "gt_pixels": 182655413,
+          "pred_pixels": 182322569
+        },
+        "sidewalk": {
+          "iou": 0.6900564020935797,
+          "precision": 0.8201802138263317,
+          "recall": 0.8130658598141314,
+          "f1": 0.8166075419006883,
+          "gt_pixels": 17999489,
+          "pred_pixels": 17843359
+        },
+        "building": {
+          "iou": 0.8858871703702774,
+          "precision": 0.9394672634608526,
+          "recall": 0.9395150741090154,
+          "f1": 0.9394911681766638,
+          "gt_pixels": 127428626,
+          "pred_pixels": 127435111
+        },
+        "wall": {
+          "iou": 0.302103562846427,
+          "precision": 0.5110795136578173,
+          "recall": 0.4249026144607616,
+          "f1": 0.4640238633339148,
+          "gt_pixels": 2976828,
+          "pred_pixels": 2474883
+        },
+        "fence": {
+          "iou": 0.4881097035975271,
+          "precision": 0.6952053294250632,
+          "recall": 0.6210039116702253,
+          "f1": 0.6560130646517722,
+          "gt_pixels": 7129691,
+          "pred_pixels": 6368717
+        },
+        "pole": {
+          "iou": 0.5998800773757931,
+          "precision": 0.7524586728807978,
+          "recall": 0.7473711909126595,
+          "f1": 0.7499063034271265,
+          "gt_pixels": 8307469,
+          "pred_pixels": 8251301
+        },
+        "traffic light": {
+          "iou": 0.6561123064421988,
+          "precision": 0.8056319917931927,
+          "recall": 0.7795035568876829,
+          "f1": 0.7923524315228536,
+          "gt_pixels": 1176731,
+          "pred_pixels": 1138567
+        },
+        "traffic sign": {
+          "iou": 0.6465801126634517,
+          "precision": 0.8342372478318627,
+          "recall": 0.741895357555886,
+          "f1": 0.7853612559641157,
+          "gt_pixels": 1967175,
+          "pred_pixels": 1749428
+        },
+        "vegetation": {
+          "iou": 0.8885093016585887,
+          "precision": 0.9303941636506099,
+          "recall": 0.9517760368346032,
+          "f1": 0.9409636488189419,
+          "gt_pixels": 133795930,
+          "pred_pixels": 136870764
+        },
+        "terrain": {
+          "iou": 0.5333375394003326,
+          "precision": 0.7046628800402679,
+          "recall": 0.686875979026902,
+          "f1": 0.6956557518430203,
+          "gt_pixels": 7691949,
+          "pred_pixels": 7497791
+        },
+        "sky": {
+          "iou": 0.9664633203235106,
+          "precision": 0.9904594106314112,
+          "recall": 0.9755451060702984,
+          "f1": 0.9829456876566748,
+          "gt_pixels": 149817906,
+          "pred_pixels": 147561953
+        },
+        "person": {
+          "iou": 0.7898341064864605,
+          "precision": 0.8630115243006516,
+          "recall": 0.9030523010402214,
+          "f1": 0.8825780038765121,
+          "gt_pixels": 2179536,
+          "pred_pixels": 2280659
+        },
+        "rider": {
+          "iou": 0.43248860647130777,
+          "precision": 0.6230914393549494,
+          "recall": 0.5857205688315497,
+          "f1": 0.6038283369480613,
+          "gt_pixels": 68210,
+          "pred_pixels": 64119
+        },
+        "car": {
+          "iou": 0.9074522461839627,
+          "precision": 0.9295343786463545,
+          "recall": 0.9744889294500029,
+          "f1": 0.9514809589591625,
+          "gt_pixels": 77749344,
+          "pred_pixels": 81509492
+        },
+        "truck": {
+          "iou": 0.5291669619318664,
+          "precision": 0.8209622581114141,
+          "recall": 0.5982006367297702,
+          "f1": 0.6920983451844207,
+          "gt_pixels": 8750651,
+          "pred_pixels": 6376231
+        },
+        "bus": {
+          "iou": 0.8478626667024717,
+          "precision": 0.91714256431355,
+          "recall": 0.9181950087216687,
+          "f1": 0.9176684847640659,
+          "gt_pixels": 5467417,
+          "pred_pixels": 5473691
+        },
+        "train": {
+          "iou": 0.023313793473210137,
+          "precision": 0.3876095676719655,
+          "recall": 0.024205369899615907,
+          "f1": 0.045565287249927956,
+          "gt_pixels": 107786,
+          "pred_pixels": 6731
+        },
+        "motorcycle": {
+          "iou": 0.6938943730903817,
+          "precision": 0.8318155258169795,
+          "recall": 0.8071338354737299,
+          "f1": 0.8192888341962244,
+          "gt_pixels": 216938,
+          "pred_pixels": 210501
+        },
+        "bicycle": {
+          "iou": 0.5809877967985296,
+          "precision": 0.6265160201194955,
+          "recall": 0.8888271307247775,
+          "f1": 0.7349680977614361,
+          "gt_pixels": 122341,
+          "pred_pixels": 173563
+        }
+      }
+    },
+    "other": {
+      "miou": 0.6042487905024514,
+      "miou_18_no_train": 0.6378181677525876,
+      "fw_iou": 0.9024082307944528,
+      "macc": 0.7076901556961069,
+      "mf1": 0.7091901150609244,
+      "pixel_accuracy": 0.9444586252645393,
+      "group_miou": {
+        "head": 0.9110447124411205,
+        "medium": 0.5207879727992101,
+        "tail": 0.45986661249121513
+      },
+      "image_count": 42,
+      "valid_pixels": 33860289,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9704339887817107,
+          "precision": 0.9889081488542344,
+          "recall": 0.9811130513001907,
+          "f1": 0.9849951780234112,
+          "gt_pixels": 8964762,
+          "pred_pixels": 8894097
+        },
+        "sidewalk": {
+          "iou": 0.6238857385721795,
+          "precision": 0.6925420836902754,
+          "recall": 0.8628857071509548,
+          "f1": 0.7683862524967284,
+          "gt_pixels": 452513,
+          "pred_pixels": 563817
+        },
+        "building": {
+          "iou": 0.8336510987929093,
+          "precision": 0.9179729589014081,
+          "recall": 0.9007500579313036,
+          "f1": 0.9092799599026238,
+          "gt_pixels": 3689715,
+          "pred_pixels": 3620489
+        },
+        "wall": {
+          "iou": 0.6448242808060572,
+          "precision": 0.9155974246432886,
+          "recall": 0.6855762183950165,
+          "f1": 0.784064642443212,
+          "gt_pixels": 174656,
+          "pred_pixels": 130778
+        },
+        "fence": {
+          "iou": 0.29410360196470803,
+          "precision": 0.35291308717659525,
+          "recall": 0.6383235995722629,
+          "f1": 0.4545286815030882,
+          "gt_pixels": 121570,
+          "pred_pixels": 219887
+        },
+        "pole": {
+          "iou": 0.5167925264019632,
+          "precision": 0.7493879460149143,
+          "recall": 0.624769544024187,
+          "f1": 0.6814281022703412,
+          "gt_pixels": 405175,
+          "pred_pixels": 337797
+        },
+        "traffic light": {
+          "iou": 0.6117957746478874,
+          "precision": 0.7022166262513213,
+          "recall": 0.8261251211528263,
+          "f1": 0.7591480065537958,
+          "gt_pixels": 54683,
+          "pred_pixels": 64332
+        },
+        "traffic sign": {
+          "iou": 0.6336012733784322,
+          "precision": 0.8584614721042075,
+          "recall": 0.7075112864811063,
+          "f1": 0.7757110424725473,
+          "gt_pixels": 112524,
+          "pred_pixels": 92738
+        },
+        "vegetation": {
+          "iou": 0.869932715719594,
+          "precision": 0.9182002865322729,
+          "recall": 0.9430161874843468,
+          "f1": 0.9304427997932786,
+          "gt_pixels": 6991389,
+          "pred_pixels": 7180343
+        },
+        "terrain": {
+          "iou": 0.5233893952671648,
+          "precision": 0.6878325124221111,
+          "recall": 0.68644495189446,
+          "f1": 0.6871380316722964,
+          "gt_pixels": 462005,
+          "pred_pixels": 461073
+        },
+        "sky": {
+          "iou": 0.9728713855968865,
+          "precision": 0.9947557236046746,
+          "recall": 0.9778868733292326,
+          "f1": 0.9862491723478944,
+          "gt_pixels": 9047115,
+          "pred_pixels": 8893696
+        },
+        "person": {
+          "iou": 0.5640189941722427,
+          "precision": 0.6544202354119709,
+          "recall": 0.8032645784021395,
+          "f1": 0.7212431514883868,
+          "gt_pixels": 32531,
+          "pred_pixels": 39930
+        },
+        "rider": {
+          "iou": 0.6769865841073271,
+          "precision": 0.877456528449429,
+          "recall": 0.7476766614062774,
+          "f1": 0.8073846153846154,
+          "gt_pixels": 22812,
+          "pred_pixels": 19438
+        },
+        "car": {
+          "iou": 0.9083343733145023,
+          "precision": 0.9281802612276308,
+          "recall": 0.9770021117649018,
+          "f1": 0.9519656366476867,
+          "gt_pixels": 3032061,
+          "pred_pixels": 3191546
+        },
+        "truck": {
+          "iou": 0.3026490036087611,
+          "precision": 0.9407845411721436,
+          "recall": 0.30852628307129903,
+          "f1": 0.4646670020401889,
+          "gt_pixels": 215557,
+          "pred_pixels": 70691
+        },
+        "bus": {
+          "iou": 0.696640241600604,
+          "precision": 0.8073746106191593,
+          "recall": 0.8355065377232062,
+          "f1": 0.8211997152011392,
+          "gt_pixels": 55218,
+          "pred_pixels": 57142
+        },
+        "train": {
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 1219,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": 0.05928705440900563,
+          "precision": 0.12153846153846154,
+          "recall": 0.10374261326329613,
+          "f1": 0.11193765497697485,
+          "gt_pixels": 1523,
+          "pred_pixels": 1300
+        },
+        "bicycle": {
+          "iou": 0.7775289884046381,
+          "precision": 0.9174805378627034,
+          "recall": 0.835991573879025,
+          "f1": 0.8748425409393558,
+          "gt_pixels": 23261,
+          "pred_pixels": 21195
+        }
+      }
+    },
+    "night": {
+      "miou": 0.5251048149380728,
+      "miou_18_no_train": 0.5251048149380728,
+      "fw_iou": 0.7558652304721867,
+      "macc": 0.6711791280649967,
+      "mf1": 0.6420970272393105,
+      "pixel_accuracy": 0.8443390568774019,
+      "group_miou": {
+        "head": 0.728254567428084,
+        "medium": 0.4290330449250162,
+        "tail": 0.401517513765272
+      },
+      "image_count": 33,
+      "valid_pixels": 24620235,
+      "classes_in_mean": 15,
+      "classes": {
+        "road": {
+          "iou": 0.9475977496959148,
+          "precision": 0.9756183021904552,
+          "recall": 0.9705825375377655,
+          "f1": 0.9730939048824292,
+          "gt_pixels": 6586700,
+          "pred_pixels": 6552702
+        },
+        "sidewalk": {
+          "iou": 0.5471750666546452,
+          "precision": 0.6266839999262415,
+          "recall": 0.8117752156289486,
+          "f1": 0.7073214640638772,
+          "gt_pixels": 418659,
+          "pred_pixels": 542310
+        },
+        "building": {
+          "iou": 0.8075809853878853,
+          "precision": 0.8431969868218455,
+          "recall": 0.9502962621104005,
+          "f1": 0.8935488831938426,
+          "gt_pixels": 5915370,
+          "pred_pixels": 6666715
+        },
+        "wall": {
+          "iou": 0.008292903080221145,
+          "precision": 0.030957796310336114,
+          "recall": 0.01120034134373619,
+          "f1": 0.016449392939070107,
+          "gt_pixels": 131246,
+          "pred_pixels": 47484
+        },
+        "fence": {
+          "iou": 0.26020978081010804,
+          "precision": 0.5423892565576542,
+          "recall": 0.3334045990117826,
+          "f1": 0.4129626428432191,
+          "gt_pixels": 168384,
+          "pred_pixels": 103505
+        },
+        "pole": {
+          "iou": 0.5467393972650214,
+          "precision": 0.677927484333035,
+          "recall": 0.7385846586004594,
+          "f1": 0.7069573558826756,
+          "gt_pixels": 205053,
+          "pred_pixels": 223400
+        },
+        "traffic light": {
+          "iou": 0.3165355354704467,
+          "precision": 0.3960460480820079,
+          "recall": 0.6119037144114134,
+          "f1": 0.4808613621771127,
+          "gt_pixels": 15911,
+          "pred_pixels": 24583
+        },
+        "traffic sign": {
+          "iou": 0.4864994920600973,
+          "precision": 0.702589313291465,
+          "recall": 0.6126722628720205,
+          "f1": 0.6545572260988418,
+          "gt_pixels": 44554,
+          "pred_pixels": 38852
+        },
+        "vegetation": {
+          "iou": 0.4160186380379687,
+          "precision": 0.43429669600729703,
+          "recall": 0.9081290311138437,
+          "f1": 0.587589212264046,
+          "gt_pixels": 1353224,
+          "pred_pixels": 2829637
+        },
+        "terrain": {
+          "iou": 0.06268141432119012,
+          "precision": 0.1249622656406017,
+          "recall": 0.11171590852473719,
+          "f1": 0.11796840233858645,
+          "gt_pixels": 240852,
+          "pred_pixels": 215321
+        },
+        "sky": {
+          "iou": 0.6447263624985777,
+          "precision": 0.9911342201905152,
+          "recall": 0.648466152456029,
+          "f1": 0.7839922520839818,
+          "gt_pixels": 6204202,
+          "pred_pixels": 4059203
+        },
+        "person": {
+          "iou": 0.7983520678126728,
+          "precision": 0.8812017840798477,
+          "recall": 0.894641355812204,
+          "f1": 0.8878707146412156,
+          "gt_pixels": 67797,
+          "pred_pixels": 68831
+        },
+        "rider": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "car": {
+          "iou": 0.8253491015200736,
+          "precision": 0.90556445961977,
+          "recall": 0.9030773209206103,
+          "f1": 0.9043191801861438,
+          "gt_pixels": 2610225,
+          "pred_pixels": 2603056
+        },
+        "truck": {
+          "iou": 0.5496873394712926,
+          "precision": 0.9201953050711515,
+          "recall": 0.5772038515698544,
+          "f1": 0.7094170875253193,
+          "gt_pixels": 385609,
+          "pred_pixels": 241878
+        },
+        "bus": {
+          "iou": 0.6591263899849784,
+          "precision": 0.6662516556949695,
+          "recall": 0.9840337090611454,
+          "f1": 0.7945463274692968,
+          "gt_pixels": 272449,
+          "pred_pixels": 402399
+        },
+        "train": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "gt_pixels": 0,
+          "pred_pixels": 161
+        },
+        "bicycle": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "gt_pixels": 0,
+          "pred_pixels": 198
+        }
+      }
+    },
+    "unknown": {
+      "miou": null,
+      "miou_18_no_train": null,
+      "fw_iou": null,
+      "macc": null,
+      "mf1": null,
+      "pixel_accuracy": null,
+      "group_miou": {
+        "head": null,
+        "medium": null,
+        "tail": null
+      },
+      "image_count": 0,
+      "valid_pixels": 0,
+      "classes_in_mean": 0,
+      "classes": {
+        "road": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sidewalk": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "building": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "wall": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "fence": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "pole": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic light": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic sign": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "vegetation": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "terrain": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sky": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "person": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "rider": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "car": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "truck": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bus": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "train": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bicycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        }
+      }
+    }
+  },
+  "surface": {
+    "dry": {
+      "miou": 0.6563929459004122,
+      "miou_18_no_train": 0.6915427765753626,
+      "fw_iou": 0.8974372291244853,
+      "macc": 0.7594295136046246,
+      "mf1": 0.7629552392049385,
+      "pixel_accuracy": 0.9429858130979759,
+      "group_miou": {
+        "head": 0.9188253441574119,
+        "medium": 0.5933097605166846,
+        "tail": 0.521810194531216
+      },
+      "image_count": 895,
+      "valid_pixels": 722589328,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9580838119766117,
+          "precision": 0.9793181600478947,
+          "recall": 0.9778694354115572,
+          "f1": 0.9785932615514167,
+          "gt_pixels": 180109142,
+          "pred_pixels": 179842703
+        },
+        "sidewalk": {
+          "iou": 0.685983041529686,
+          "precision": 0.8152133411000456,
+          "recall": 0.8122888097181482,
+          "f1": 0.8137484477984976,
+          "gt_pixels": 17730456,
+          "pred_pixels": 17666849
+        },
+        "building": {
+          "iou": 0.88729387563177,
+          "precision": 0.9391359929476165,
+          "recall": 0.9414300545022407,
+          "f1": 0.9402816244870705,
+          "gt_pixels": 125580892,
+          "pred_pixels": 125887653
+        },
+        "wall": {
+          "iou": 0.3022070912969335,
+          "precision": 0.5378586863158554,
+          "recall": 0.40820245549911466,
+          "f1": 0.464145976959702,
+          "gt_pixels": 3028142,
+          "pred_pixels": 2298178
+        },
+        "fence": {
+          "iou": 0.47652425652701225,
+          "precision": 0.6531456776117132,
+          "recall": 0.6379678718007279,
+          "f1": 0.645467562649953,
+          "gt_pixels": 5919784,
+          "pred_pixels": 5782220
+        },
+        "pole": {
+          "iou": 0.6072309700288586,
+          "precision": 0.751545664791436,
+          "recall": 0.7597463937950559,
+          "f1": 0.7556237794720388,
+          "gt_pixels": 7963843,
+          "pred_pixels": 8050743
+        },
+        "traffic light": {
+          "iou": 0.6402416075487029,
+          "precision": 0.7900187370951922,
+          "recall": 0.7715349301212833,
+          "f1": 0.7806674389945842,
+          "gt_pixels": 1082590,
+          "pred_pixels": 1057261
+        },
+        "traffic sign": {
+          "iou": 0.6342009284216115,
+          "precision": 0.8256299224365968,
+          "recall": 0.7322837124479875,
+          "f1": 0.776160284077372,
+          "gt_pixels": 1810622,
+          "pred_pixels": 1605912
+        },
+        "vegetation": {
+          "iou": 0.8835861841865991,
+          "precision": 0.9253403423473511,
+          "recall": 0.9514131792913116,
+          "f1": 0.938195652107274,
+          "gt_pixels": 129158523,
+          "pred_pixels": 132797756
+        },
+        "terrain": {
+          "iou": 0.5123683475138561,
+          "precision": 0.6810515517205005,
+          "recall": 0.6741255302145448,
+          "f1": 0.677570842256948,
+          "gt_pixels": 7661757,
+          "pred_pixels": 7583840
+        },
+        "sky": {
+          "iou": 0.9587836713771498,
+          "precision": 0.9907515593985856,
+          "recall": 0.967442306756227,
+          "f1": 0.9789582028760366,
+          "gt_pixels": 151449796,
+          "pred_pixels": 147886661
+        },
+        "person": {
+          "iou": 0.7884943169563683,
+          "precision": 0.8604395422118953,
+          "recall": 0.9041237725297264,
+          "f1": 0.881740925292081,
+          "gt_pixels": 2122862,
+          "pred_pixels": 2230639
+        },
+        "rider": {
+          "iou": 0.49935618370225027,
+          "precision": 0.7053961419008377,
+          "recall": 0.6309405228324148,
+          "f1": 0.6660941397783503,
+          "gt_pixels": 90354,
+          "pred_pixels": 80817
+        },
+        "car": {
+          "iou": 0.9063791776149286,
+          "precision": 0.9300718327457083,
+          "recall": 0.9726630695517439,
+          "f1": 0.9508907653396632,
+          "gt_pixels": 75067938,
+          "pred_pixels": 78505561
+        },
+        "truck": {
+          "iou": 0.5213858104877444,
+          "precision": 0.8561064819344507,
+          "recall": 0.5714656317298611,
+          "f1": 0.6854090617824181,
+          "gt_pixels": 8237540,
+          "pred_pixels": 5498698
+        },
+        "bus": {
+          "iou": 0.8522842497930175,
+          "precision": 0.8961143098213826,
+          "recall": 0.9457262731628006,
+          "f1": 0.9202521156115813,
+          "gt_pixels": 5134418,
+          "pred_pixels": 5418677
+        },
+        "train": {
+          "iou": 0.023695993751305596,
+          "precision": 0.43929954537800975,
+          "recall": 0.02443501634308299,
+          "f1": 0.046294981900773656,
+          "gt_pixels": 106773,
+          "pred_pixels": 5939
+        },
+        "motorcycle": {
+          "iou": 0.734408574967768,
+          "precision": 0.8281120834639834,
+          "recall": 0.8664956602141558,
+          "f1": 0.8468691697761194,
+          "gt_pixels": 201162,
+          "pred_pixels": 210486
+        },
+        "bicycle": {
+          "iou": 0.598957878795657,
+          "precision": 0.6527764567656027,
+          "recall": 0.8790061325658837,
+          "f1": 0.7491853121819507,
+          "gt_pixels": 132734,
+          "pred_pixels": 178735
+        }
+      }
+    },
+    "wet": {
+      "miou": 0.5774564278481599,
+      "miou_18_no_train": 0.6095373405063911,
+      "fw_iou": 0.8546026989490881,
+      "macc": 0.6717526486272684,
+      "mf1": 0.6778221718079307,
+      "pixel_accuracy": 0.9178121041905284,
+      "group_miou": {
+        "head": 0.8796824805455271,
+        "medium": 0.5604001579023679,
+        "tail": 0.3483430771947433
+      },
+      "image_count": 103,
+      "valid_pixels": 71500626,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9534446107724361,
+          "precision": 0.9808251562686088,
+          "recall": 0.9715539509838056,
+          "f1": 0.9761675406761828,
+          "gt_pixels": 18097733,
+          "pred_pixels": 17926665
+        },
+        "sidewalk": {
+          "iou": 0.6594819585492867,
+          "precision": 0.7506745868082708,
+          "recall": 0.844447270446981,
+          "f1": 0.794804613755251,
+          "gt_pixels": 1140205,
+          "pred_pixels": 1282637
+        },
+        "building": {
+          "iou": 0.8126606049741705,
+          "precision": 0.8821843834661268,
+          "recall": 0.911596874097111,
+          "f1": 0.8966494916302884,
+          "gt_pixels": 11452819,
+          "pred_pixels": 11834662
+        },
+        "wall": {
+          "iou": 0.3263363346374282,
+          "precision": 0.4225096980846107,
+          "recall": 0.5890968938048926,
+          "f1": 0.4920868502432102,
+          "gt_pixels": 254588,
+          "pred_pixels": 354967
+        },
+        "fence": {
+          "iou": 0.48285463747827023,
+          "precision": 0.8623854118469396,
+          "recall": 0.5231651466369217,
+          "f1": 0.6512501296815022,
+          "gt_pixels": 1499861,
+          "pred_pixels": 909889
+        },
+        "pole": {
+          "iou": 0.48826595717918,
+          "precision": 0.738888487768377,
+          "recall": 0.5900819202938814,
+          "f1": 0.6561541703266887,
+          "gt_pixels": 953854,
+          "pred_pixels": 761755
+        },
+        "traffic light": {
+          "iou": 0.6913979852046356,
+          "precision": 0.8043719635062654,
+          "recall": 0.8311591343673173,
+          "f1": 0.8175461851705895,
+          "gt_pixels": 164735,
+          "pred_pixels": 170221
+        },
+        "traffic sign": {
+          "iou": 0.6904177398005622,
+          "precision": 0.8740558184845114,
+          "recall": 0.7666907926831212,
+          "f1": 0.8168604996798231,
+          "gt_pixels": 313631,
+          "pred_pixels": 275106
+        },
+        "vegetation": {
+          "iou": 0.8308848708274407,
+          "precision": 0.8721539775507868,
+          "recall": 0.9461188628580144,
+          "f1": 0.9076320243467136,
+          "gt_pixels": 12982020,
+          "pred_pixels": 14082988
+        },
+        "terrain": {
+          "iou": 0.5371911578003454,
+          "precision": 0.7834012314832852,
+          "recall": 0.6308950697702337,
+          "f1": 0.6989256411922677,
+          "gt_pixels": 733049,
+          "pred_pixels": 590345
+        },
+        "sky": {
+          "iou": 0.9100063068674124,
+          "precision": 0.9902807931872427,
+          "recall": 0.9182071316216167,
+          "f1": 0.9528830387580313,
+          "gt_pixels": 13619427,
+          "pred_pixels": 12628191
+        },
+        "person": {
+          "iou": 0.7534440539054822,
+          "precision": 0.8545732801783589,
+          "recall": 0.8642565062865442,
+          "f1": 0.8593876174461577,
+          "gt_pixels": 157002,
+          "pred_pixels": 158781
+        },
+        "rider": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 668,
+          "pred_pixels": 2740
+        },
+        "car": {
+          "iou": 0.891416009286176,
+          "precision": 0.9171561895602369,
+          "recall": 0.9694771262559931,
+          "f1": 0.9425911644076631,
+          "gt_pixels": 8323692,
+          "pred_pixels": 8798533
+        },
+        "truck": {
+          "iou": 0.5485117177656447,
+          "precision": 0.6858689423259519,
+          "recall": 0.7325413698748157,
+          "f1": 0.7084372839710829,
+          "gt_pixels": 1114277,
+          "pred_pixels": 1190102
+        },
+        "bus": {
+          "iou": 0.6871154459033055,
+          "precision": 0.9301921077435843,
+          "recall": 0.7244734858461007,
+          "f1": 0.8145446686197745,
+          "gt_pixels": 660666,
+          "pred_pixels": 514555
+        },
+        "train": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 2232,
+          "pred_pixels": 792
+        },
+        "motorcycle": {
+          "iou": 0.05329593267882188,
+          "precision": 0.6436314363143631,
+          "recall": 0.05491646916006706,
+          "f1": 0.10119840213049268,
+          "gt_pixels": 17299,
+          "pred_pixels": 1476
+        },
+        "bicycle": {
+          "iou": 0.6549468054844398,
+          "precision": 0.709697305961408,
+          "recall": 0.8946223189306808,
+          "f1": 0.7915019423149644,
+          "gt_pixels": 12868,
+          "pred_pixels": 16221
+        }
+      }
+    },
+    "unknown": {
+      "miou": null,
+      "miou_18_no_train": null,
+      "fw_iou": null,
+      "macc": null,
+      "mf1": null,
+      "pixel_accuracy": null,
+      "group_miou": {
+        "head": null,
+        "medium": null,
+        "tail": null
+      },
+      "image_count": 0,
+      "valid_pixels": 0,
+      "classes_in_mean": 0,
+      "classes": {
+        "road": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sidewalk": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "building": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "wall": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "fence": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "pole": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic light": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic sign": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "vegetation": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "terrain": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sky": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "person": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "rider": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "car": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "truck": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bus": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "train": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bicycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        }
+      }
+    }
+  },
+  "weather": {
+    "clear": {
+      "miou": 0.6581608308970442,
+      "miou_18_no_train": 0.6933293210186231,
+      "fw_iou": 0.8981622698676585,
+      "macc": 0.7609522640857849,
+      "mf1": 0.7648673452646382,
+      "pixel_accuracy": 0.9436586858260213,
+      "group_miou": {
+        "head": 0.9191217938235205,
+        "medium": 0.589899118336757,
+        "tail": 0.5317089785386971
+      },
+      "image_count": 580,
+      "valid_pixels": 478812509,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9570809674825146,
+          "precision": 0.9780608022760146,
+          "recall": 0.9780789455771106,
+          "f1": 0.9780698738424225,
+          "gt_pixels": 115146514,
+          "pred_pixels": 115148650
+        },
+        "sidewalk": {
+          "iou": 0.6655879753571654,
+          "precision": 0.8138554478084611,
+          "recall": 0.7851071077795412,
+          "f1": 0.799222839267242,
+          "gt_pixels": 11307582,
+          "pred_pixels": 10908157
+        },
+        "building": {
+          "iou": 0.8897933683286631,
+          "precision": 0.9385606876914847,
+          "recall": 0.9448266331555486,
+          "f1": 0.9416832371632229,
+          "gt_pixels": 83340301,
+          "pred_pixels": 83896691
+        },
+        "wall": {
+          "iou": 0.3505877310287289,
+          "precision": 0.6022788730040349,
+          "recall": 0.456205902990311,
+          "f1": 0.5191632101702713,
+          "gt_pixels": 1674575,
+          "pred_pixels": 1268434
+        },
+        "fence": {
+          "iou": 0.4825553904160864,
+          "precision": 0.6678444396383336,
+          "recall": 0.6349422921874156,
+          "f1": 0.6509778906549386,
+          "gt_pixels": 3389749,
+          "pred_pixels": 3222749
+        },
+        "pole": {
+          "iou": 0.6047382717220382,
+          "precision": 0.7408425374398218,
+          "recall": 0.7669926691699025,
+          "f1": 0.7536908446423428,
+          "gt_pixels": 5087282,
+          "pred_pixels": 5266852
+        },
+        "traffic light": {
+          "iou": 0.6292538926370789,
+          "precision": 0.7766516562450289,
+          "recall": 0.768282164959373,
+          "f1": 0.7724442402510767,
+          "gt_pixels": 660890,
+          "pred_pixels": 653768
+        },
+        "traffic sign": {
+          "iou": 0.6248707857472009,
+          "precision": 0.8122321906463646,
+          "recall": 0.7303770599640254,
+          "f1": 0.7691328950318379,
+          "gt_pixels": 1099109,
+          "pred_pixels": 988343
+        },
+        "vegetation": {
+          "iou": 0.8868804985685241,
+          "precision": 0.9283361165055214,
+          "recall": 0.9520621722220588,
+          "f1": 0.9400494617877,
+          "gt_pixels": 89980506,
+          "pred_pixels": 92280193
+        },
+        "terrain": {
+          "iou": 0.523882545804312,
+          "precision": 0.6758964102245066,
+          "recall": 0.6996391939271144,
+          "f1": 0.6875628928839846,
+          "gt_pixels": 5000193,
+          "pred_pixels": 5175839
+        },
+        "sky": {
+          "iou": 0.9564185853118325,
+          "precision": 0.9911569317795285,
+          "recall": 0.9646500735389056,
+          "f1": 0.9777238802496752,
+          "gt_pixels": 102240439,
+          "pred_pixels": 99506187
+        },
+        "person": {
+          "iou": 0.7797532399441168,
+          "precision": 0.8505627073886833,
+          "recall": 0.9035343950027276,
+          "f1": 0.876248709589202,
+          "gt_pixels": 1354659,
+          "pred_pixels": 1439025
+        },
+        "rider": {
+          "iou": 0.54765270281847,
+          "precision": 0.7607473299021212,
+          "recall": 0.6616041397153946,
+          "f1": 0.7077204101684126,
+          "gt_pixels": 77300,
+          "pred_pixels": 67226
+        },
+        "car": {
+          "iou": 0.9054355494260683,
+          "precision": 0.9282627846740983,
+          "recall": 0.9735584527243734,
+          "f1": 0.9503712153358242,
+          "gt_pixels": 49236037,
+          "pred_pixels": 51638567
+        },
+        "truck": {
+          "iou": 0.4411456793108138,
+          "precision": 0.8495150583947839,
+          "recall": 0.4785415495450697,
+          "f1": 0.6122152474159016,
+          "gt_pixels": 4697753,
+          "pred_pixels": 2646298
+        },
+        "bus": {
+          "iou": 0.8709421131107944,
+          "precision": 0.9060600600366833,
+          "recall": 0.9573937389756856,
+          "f1": 0.9310198396920883,
+          "gt_pixels": 4133477,
+          "pred_pixels": 4367663
+        },
+        "train": {
+          "iou": 0.02512800870862396,
+          "precision": 0.7759103641456583,
+          "recall": 0.02531170044267555,
+          "f1": 0.049024138439604736,
+          "gt_pixels": 98492,
+          "pred_pixels": 3213
+        },
+        "motorcycle": {
+          "iou": 0.7606634430967881,
+          "precision": 0.8376832001269262,
+          "recall": 0.892161625549172,
+          "f1": 0.8640645616619105,
+          "gt_pixels": 189376,
+          "pred_pixels": 201692
+        },
+        "bicycle": {
+          "iou": 0.6026850382240212,
+          "precision": 0.6539913659541824,
+          "recall": 0.8848232002035106,
+          "f1": 0.7520941717804677,
+          "gt_pixels": 98275,
+          "pred_pixels": 132962
+        }
+      }
+    },
+    "overcast": {
+      "miou": 0.625883303665895,
+      "miou_18_no_train": 0.6600628763009211,
+      "fw_iou": 0.9004880126314044,
+      "macc": 0.7245463173750311,
+      "mf1": 0.733033338894465,
+      "pixel_accuracy": 0.9445591261842139,
+      "group_miou": {
+        "head": 0.920043380938424,
+        "medium": 0.59453904284564,
+        "tail": 0.4225422536991273
+      },
+      "image_count": 271,
+      "valid_pixels": 209691428,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9604693895871966,
+          "precision": 0.9816204367210298,
+          "recall": 0.9780583383816028,
+          "f1": 0.9798361501471201,
+          "gt_pixels": 58052896,
+          "pred_pixels": 57842234
+        },
+        "sidewalk": {
+          "iou": 0.7365243195398741,
+          "precision": 0.8333330076829222,
+          "recall": 0.8637607823635688,
+          "f1": 0.8482741200365458,
+          "gt_pixels": 5431439,
+          "pred_pixels": 5629759
+        },
+        "building": {
+          "iou": 0.8879072136879618,
+          "precision": 0.9423933759346048,
+          "recall": 0.9388650472033665,
+          "f1": 0.9406259028519368,
+          "gt_pixels": 36582984,
+          "pred_pixels": 36446017
+        },
+        "wall": {
+          "iou": 0.28969623085889423,
+          "precision": 0.6106626704211342,
+          "recall": 0.3553248190090605,
+          "f1": 0.4492472319097441,
+          "gt_pixels": 1326862,
+          "pred_pixels": 772058
+        },
+        "fence": {
+          "iou": 0.375626516307389,
+          "precision": 0.5365559688667818,
+          "recall": 0.5560249637306696,
+          "f1": 0.5461170046586306,
+          "gt_pixels": 1457154,
+          "pred_pixels": 1510027
+        },
+        "pole": {
+          "iou": 0.6127146687278086,
+          "precision": 0.7724833888983444,
+          "recall": 0.7476329014983415,
+          "f1": 0.7598550203690391,
+          "gt_pixels": 2476872,
+          "pred_pixels": 2397192
+        },
+        "traffic light": {
+          "iou": 0.6510509598184427,
+          "precision": 0.8096865422083872,
+          "recall": 0.768679549329857,
+          "f1": 0.7886503513980396,
+          "gt_pixels": 373577,
+          "pred_pixels": 354657
+        },
+        "traffic sign": {
+          "iou": 0.6307452308530966,
+          "precision": 0.8398531308155024,
+          "recall": 0.7169785823055169,
+          "f1": 0.7735668563300142,
+          "gt_pixels": 606788,
+          "pred_pixels": 518012
+        },
+        "vegetation": {
+          "iou": 0.8751208372119169,
+          "precision": 0.917988372914176,
+          "recall": 0.9493422249891016,
+          "f1": 0.9334020718505994,
+          "gt_pixels": 31123712,
+          "pred_pixels": 32186741
+        },
+        "terrain": {
+          "iou": 0.5066988911335404,
+          "precision": 0.680210860308178,
+          "recall": 0.6651473253961407,
+          "f1": 0.6725947621191035,
+          "gt_pixels": 1958963,
+          "pred_pixels": 1915581
+        },
+        "sky": {
+          "iou": 0.9660477613466821,
+          "precision": 0.9895201732640356,
+          "recall": 0.9760337921737389,
+          "f1": 0.9827307152344755,
+          "gt_pixels": 42889931,
+          "pred_pixels": 42305375
+        },
+        "person": {
+          "iou": 0.8081507432918092,
+          "precision": 0.8800123364640998,
+          "recall": 0.9082279242820193,
+          "f1": 0.893897531818104,
+          "gt_pixels": 747722,
+          "pred_pixels": 771696
+        },
+        "rider": {
+          "iou": 0.2882838608217024,
+          "precision": 0.44574468085106383,
+          "recall": 0.4493641795618201,
+          "f1": 0.44754711223010607,
+          "gt_pixels": 13054,
+          "pred_pixels": 13160
+        },
+        "car": {
+          "iou": 0.9106717028583626,
+          "precision": 0.9303063370280964,
+          "recall": 0.9773491383691167,
+          "f1": 0.9532476997445442,
+          "gt_pixels": 22384005,
+          "pred_pixels": 23515897
+        },
+        "truck": {
+          "iou": 0.6430105956113026,
+          "precision": 0.9006883503618858,
+          "recall": 0.692078697858351,
+          "f1": 0.7827223967135313,
+          "gt_pixels": 3358160,
+          "pred_pixels": 2580372
+        },
+        "bus": {
+          "iou": 0.7838903772945013,
+          "precision": 0.8670931180551992,
+          "recall": 0.8909401064519039,
+          "f1": 0.8788548750213807,
+          "gt_pixels": 853531,
+          "pred_pixels": 877005
+        },
+        "train": {
+          "iou": 0.010650996235423744,
+          "precision": 0.0425531914893617,
+          "recall": 0.014007970051926095,
+          "f1": 0.02107749613882075,
+          "gt_pixels": 8281,
+          "pred_pixels": 2726
+        },
+        "motorcycle": {
+          "iou": 0.36091442443860006,
+          "precision": 0.6375223347230494,
+          "recall": 0.45409808247072797,
+          "f1": 0.5303998810762598,
+          "gt_pixels": 11786,
+          "pred_pixels": 8395
+        },
+        "bicycle": {
+          "iou": 0.5936080500274988,
+          "precision": 0.6545234031084359,
+          "recall": 0.864465604698763,
+          "f1": 0.7449862593468396,
+          "gt_pixels": 33711,
+          "pred_pixels": 44524
+        }
+      }
+    },
+    "rainy": {
+      "miou": 0.6113949751595201,
+      "miou_18_no_train": 0.6453613626683823,
+      "fw_iou": 0.8569927853947349,
+      "macc": 0.7068377749935424,
+      "mf1": 0.7148986873409039,
+      "pixel_accuracy": 0.9194515928268515,
+      "group_miou": {
+        "head": 0.8745889432953987,
+        "medium": 0.5830631799994415,
+        "tail": 0.4298423952597263
+      },
+      "image_count": 57,
+      "valid_pixels": 41454600,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9477666919062347,
+          "precision": 0.9768514970152751,
+          "recall": 0.9695419038111215,
+          "f1": 0.9731829749883207,
+          "gt_pixels": 11173745,
+          "pred_pixels": 11090134
+        },
+        "sidewalk": {
+          "iou": 0.6463112869356117,
+          "precision": 0.7237345153168535,
+          "recall": 0.8579861984556746,
+          "f1": 0.7851629179298573,
+          "gt_pixels": 679779,
+          "pred_pixels": 805877
+        },
+        "building": {
+          "iou": 0.8273140773063615,
+          "precision": 0.8896263646366401,
+          "recall": 0.9219450133414389,
+          "f1": 0.9054974047219105,
+          "gt_pixels": 6803614,
+          "pred_pixels": 7050778
+        },
+        "wall": {
+          "iou": 0.39280861801242234,
+          "precision": 0.4982534968532168,
+          "recall": 0.6498745609633718,
+          "f1": 0.5640525380622234,
+          "gt_pixels": 199300,
+          "pred_pixels": 259948
+        },
+        "fence": {
+          "iou": 0.40269905638713177,
+          "precision": 0.8368559908677532,
+          "recall": 0.4370065472751781,
+          "f1": 0.5741774111181702,
+          "gt_pixels": 706248,
+          "pred_pixels": 368803
+        },
+        "pole": {
+          "iou": 0.514748063115028,
+          "precision": 0.6837326530384397,
+          "recall": 0.6756126889917315,
+          "f1": 0.6796484189673971,
+          "gt_pixels": 362582,
+          "pred_pixels": 358276
+        },
+        "traffic light": {
+          "iou": 0.6726877522956128,
+          "precision": 0.7631729927227708,
+          "recall": 0.8501558540578118,
+          "f1": 0.804319576528745,
+          "gt_pixels": 89186,
+          "pred_pixels": 99351
+        },
+        "traffic sign": {
+          "iou": 0.616789926513281,
+          "precision": 0.8475195022886983,
+          "recall": 0.6937777895056272,
+          "f1": 0.7629809122369176,
+          "gt_pixels": 151586,
+          "pred_pixels": 124088
+        },
+        "vegetation": {
+          "iou": 0.8000818975892781,
+          "precision": 0.8465788892785856,
+          "recall": 0.9357625023461112,
+          "f1": 0.8889394406563068,
+          "gt_pixels": 6180440,
+          "pred_pixels": 6831524
+        },
+        "terrain": {
+          "iou": 0.43565592078509774,
+          "precision": 0.7197525797761436,
+          "recall": 0.5246526102479977,
+          "f1": 0.6069085419114303,
+          "gt_pixels": 414520,
+          "pred_pixels": 302158
+        },
+        "sky": {
+          "iou": 0.9026459996016758,
+          "precision": 0.991471688960683,
+          "recall": 0.909709220225184,
+          "f1": 0.9488323101519118,
+          "gt_pixels": 8753463,
+          "pred_pixels": 8031602
+        },
+        "person": {
+          "iou": 0.6997560164134413,
+          "precision": 0.8487281922978626,
+          "recall": 0.7994653083979525,
+          "f1": 0.8233605407556748,
+          "gt_pixels": 78924,
+          "pred_pixels": 74343
+        },
+        "rider": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 525,
+          "pred_pixels": 2625
+        },
+        "car": {
+          "iou": 0.8951360500734432,
+          "precision": 0.9124210600390683,
+          "recall": 0.9792752143252501,
+          "f1": 0.9446667958627598,
+          "gt_pixels": 4554643,
+          "pred_pixels": 4888367
+        },
+        "truck": {
+          "iou": 0.7306954085733688,
+          "precision": 0.8943907945807702,
+          "recall": 0.7996930342091909,
+          "f1": 0.8443951546340428,
+          "gt_pixels": 805953,
+          "pred_pixels": 720619
+        },
+        "bus": {
+          "iou": 0.8418310697734295,
+          "precision": 0.9708299601246135,
+          "recall": 0.863676980129061,
+          "f1": 0.9141240840040626,
+          "gt_pixels": 484577,
+          "pred_pixels": 431093
+        },
+        "train": {
+          "iou": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 2232,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": 0.5684485006518905,
+          "precision": 0.8,
+          "recall": 0.662613981762918,
+          "f1": 0.7248545303408146,
+          "gt_pixels": 658,
+          "pred_pixels": 545
+        },
+        "bicycle": {
+          "iou": 0.7211281920975734,
+          "precision": 0.7845739166493884,
+          "recall": 0.8991683168316832,
+          "f1": 0.8379715066066288,
+          "gt_pixels": 12625,
+          "pred_pixels": 14469
+        }
+      }
+    },
+    "snowy": {
+      "miou": 0.5653322181239555,
+      "miou_18_no_train": 0.5653322181239555,
+      "fw_iou": 0.8634192688108044,
+      "macc": 0.6828744915654177,
+      "mf1": 0.6612435152268996,
+      "pixel_accuracy": 0.9199639546402039,
+      "group_miou": {
+        "head": 0.8953640467928231,
+        "medium": 0.49614581254768675,
+        "tail": 0.34599863837711775
+      },
+      "image_count": 90,
+      "valid_pixels": 64131417,
+      "classes_in_mean": 18,
+      "classes": {
+        "road": {
+          "iou": 0.9587497824862365,
+          "precision": 0.9841387018888325,
+          "recall": 0.9737969974815162,
+          "f1": 0.9789405375395092,
+          "gt_pixels": 13833720,
+          "pred_pixels": 13688350
+        },
+        "sidewalk": {
+          "iou": 0.6573653478806696,
+          "precision": 0.7552664176776008,
+          "recall": 0.8352907062039686,
+          "f1": 0.793265466448017,
+          "gt_pixels": 1451861,
+          "pred_pixels": 1605693
+        },
+        "building": {
+          "iou": 0.8211925152945413,
+          "precision": 0.9008572995060717,
+          "recall": 0.9027816748767709,
+          "f1": 0.9018184605944637,
+          "gt_pixels": 10306812,
+          "pred_pixels": 10328829
+        },
+        "wall": {
+          "iou": 0.05110212687758122,
+          "precision": 0.05991976297472392,
+          "recall": 0.25775371068261926,
+          "f1": 0.09723532199365996,
+          "gt_pixels": 81993,
+          "pred_pixels": 352705
+        },
+        "fence": {
+          "iou": 0.5954064427759788,
+          "precision": 0.8111528861448699,
+          "recall": 0.6912226880986492,
+          "f1": 0.7464009506442536,
+          "gt_pixels": 1866494,
+          "pred_pixels": 1590530
+        },
+        "pole": {
+          "iou": 0.5269741523425779,
+          "precision": 0.7779120653827365,
+          "recall": 0.620295854226352,
+          "f1": 0.6902201344196045,
+          "gt_pixels": 990961,
+          "pred_pixels": 790178
+        },
+        "traffic light": {
+          "iou": 0.7147265630504319,
+          "precision": 0.8474429017760179,
+          "recall": 0.8202665114172973,
+          "f1": 0.8336332782749468,
+          "gt_pixels": 123672,
+          "pred_pixels": 119706
+        },
+        "traffic sign": {
+          "iou": 0.7597786266552828,
+          "precision": 0.8913977850942831,
+          "recall": 0.8372830528170334,
+          "f1": 0.8634934134861649,
+          "gt_pixels": 266770,
+          "pred_pixels": 250575
+        },
+        "vegetation": {
+          "iou": 0.8708122234562566,
+          "precision": 0.9092466278696206,
+          "recall": 0.9537056190189949,
+          "f1": 0.9309456208784687,
+          "gt_pixels": 14855885,
+          "pred_pixels": 15582286
+        },
+        "terrain": {
+          "iou": 0.5101522693727092,
+          "precision": 0.7797188598103784,
+          "recall": 0.5960592676740474,
+          "f1": 0.6756302390415472,
+          "gt_pixels": 1021130,
+          "pred_pixels": 780607
+        },
+        "sky": {
+          "iou": 0.9369873852119512,
+          "precision": 0.9907542274474291,
+          "recall": 0.9452526912338327,
+          "f1": 0.9674687531425746,
+          "gt_pixels": 11185390,
+          "pred_pixels": 10671688
+        },
+        "person": {
+          "iou": 0.7787858864781941,
+          "precision": 0.8513166468626624,
+          "recall": 0.9013890157164745,
+          "f1": 0.8756375822388685,
+          "gt_pixels": 98559,
+          "pred_pixels": 104356
+        },
+        "rider": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt_pixels": 143,
+          "pred_pixels": 546
+        },
+        "car": {
+          "iou": 0.8890783275151305,
+          "precision": 0.9384101636313131,
+          "recall": 0.94417277670815,
+          "f1": 0.9412826504495584,
+          "gt_pixels": 7216945,
+          "pred_pixels": 7261263
+        },
+        "truck": {
+          "iou": 0.3321268280124141,
+          "precision": 0.41405859117396776,
+          "recall": 0.6266524611644838,
+          "f1": 0.4986414521925971,
+          "gt_pixels": 489951,
+          "pred_pixels": 741511
+        },
+        "bus": {
+          "iou": 0.5172534466413691,
+          "precision": 0.7692555666463408,
+          "recall": 0.6122460965876247,
+          "f1": 0.6818286658519372,
+          "gt_pixels": 323499,
+          "pred_pixels": 257471
+        },
+        "train": {
+          "iou": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "gt_pixels": 0,
+          "pred_pixels": 792
+        },
+        "motorcycle": {
+          "iou": 0.029443776135647592,
+          "precision": 0.38646616541353385,
+          "recall": 0.03088756685295355,
+          "f1": 0.05720327193812253,
+          "gt_pixels": 16641,
+          "pred_pixels": 1330
+        },
+        "bicycle": {
+          "iou": 0.22604422604422605,
+          "precision": 0.24525158280573142,
+          "recall": 0.7426841574167508,
+          "f1": 0.3687374749498998,
+          "gt_pixels": 991,
+          "pred_pixels": 3001
+        }
+      }
+    },
+    "unknown": {
+      "miou": null,
+      "miou_18_no_train": null,
+      "fw_iou": null,
+      "macc": null,
+      "mf1": null,
+      "pixel_accuracy": null,
+      "group_miou": {
+        "head": null,
+        "medium": null,
+        "tail": null
+      },
+      "image_count": 0,
+      "valid_pixels": 0,
+      "classes_in_mean": 0,
+      "classes": {
+        "road": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sidewalk": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "building": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "wall": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "fence": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "pole": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic light": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "traffic sign": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "vegetation": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "terrain": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "sky": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "person": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "rider": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "car": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "truck": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bus": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "train": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "motorcycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        },
+        "bicycle": {
+          "iou": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "gt_pixels": 0,
+          "pred_pixels": 0
+        }
+      }
+    }
+  },
+  "boundary": {
+    "tolerance_px": 4,
+    "image_count": 998,
+    "mean_bf1": 0.6037281483482853,
+    "micro_bf1": 0.7601103531800575,
+    "micro_precision": 0.7638544077401298,
+    "micro_recall": 0.7564028227800436,
+    "classes_in_mean": 19,
+    "classes": {
+      "road": {
+        "bf1": 0.8378358836823231,
+        "precision": 0.844464003794134,
+        "recall": 0.8313110002824556,
+        "gt_boundary_pixels": 2414538,
+        "pred_boundary_pixels": 2340455
+      },
+      "sidewalk": {
+        "bf1": 0.6791979011732973,
+        "precision": 0.6168204127132175,
+        "recall": 0.7556109229457686,
+        "gt_boundary_pixels": 954834,
+        "pred_boundary_pixels": 1153634
+      },
+      "building": {
+        "bf1": 0.743812603833952,
+        "precision": 0.7421429150744709,
+        "recall": 0.745489822536325,
+        "gt_boundary_pixels": 3553685,
+        "pred_boundary_pixels": 3415357
+      },
+      "wall": {
+        "bf1": 0.2652963073762066,
+        "precision": 0.21059648166472125,
+        "recall": 0.35838144564711477,
+        "gt_boundary_pixels": 100979,
+        "pred_boundary_pixels": 168773
+      },
+      "fence": {
+        "bf1": 0.3718336606327144,
+        "precision": 0.31010484215636097,
+        "recall": 0.4642453684961348,
+        "gt_boundary_pixels": 259365,
+        "pred_boundary_pixels": 379046
+      },
+      "pole": {
+        "bf1": 0.7942316852833663,
+        "precision": 0.8396279104569347,
+        "recall": 0.7534925472491019,
+        "gt_boundary_pixels": 2151152,
+        "pred_boundary_pixels": 1871055
+      },
+      "traffic light": {
+        "bf1": 0.7548137708681523,
+        "precision": 0.7834190505823282,
+        "recall": 0.7282238544799187,
+        "gt_boundary_pixels": 190874,
+        "pred_boundary_pixels": 163911
+      },
+      "traffic sign": {
+        "bf1": 0.6650845199584803,
+        "precision": 0.6598350307213198,
+        "recall": 0.6704182064028953,
+        "gt_boundary_pixels": 249231,
+        "pred_boundary_pixels": 237620
+      },
+      "vegetation": {
+        "bf1": 0.7261949750747403,
+        "precision": 0.7482927335017603,
+        "recall": 0.7053649138288637,
+        "gt_boundary_pixels": 3635324,
+        "pred_boundary_pixels": 3279365
+      },
+      "terrain": {
+        "bf1": 0.5003659187450881,
+        "precision": 0.4789304403537966,
+        "recall": 0.5238100738304026,
+        "gt_boundary_pixels": 432884,
+        "pred_boundary_pixels": 465126
+      },
+      "sky": {
+        "bf1": 0.8778230191681042,
+        "precision": 0.9189450399608914,
+        "recall": 0.840223711867341,
+        "gt_boundary_pixels": 2489631,
+        "pred_boundary_pixels": 2135588
+      },
+      "person": {
+        "bf1": 0.766925497624529,
+        "precision": 0.7750801839917644,
+        "recall": 0.7589406170518633,
+        "gt_boundary_pixels": 180860,
+        "pred_boundary_pixels": 168051
+      },
+      "rider": {
+        "bf1": 0.4415933177938733,
+        "precision": 0.44551201011378,
+        "recall": 0.43774296147956177,
+        "gt_boundary_pixels": 8489,
+        "pred_boundary_pixels": 7910
+      },
+      "car": {
+        "bf1": 0.8398942795619767,
+        "precision": 0.8253820809316639,
+        "recall": 0.854925929990124,
+        "gt_boundary_pixels": 1822600,
+        "pred_boundary_pixels": 1867798
+      },
+      "truck": {
+        "bf1": 0.43519637338459466,
+        "precision": 0.5126684945665437,
+        "recall": 0.37806492830682514,
+        "gt_boundary_pixels": 194091,
+        "pred_boundary_pixels": 139322
+      },
+      "bus": {
+        "bf1": 0.5884034217462061,
+        "precision": 0.5641923616558215,
+        "recall": 0.614785577128227,
+        "gt_boundary_pixels": 84366,
+        "pred_boundary_pixels": 90517
+      },
+      "train": {
+        "bf1": 0.045901297928520955,
+        "precision": 0.09287429943955164,
+        "recall": 0.03048361219344488,
+        "gt_boundary_pixels": 4363,
+        "pred_boundary_pixels": 1249
+      },
+      "motorcycle": {
+        "bf1": 0.5921278979411282,
+        "precision": 0.5740529003735041,
+        "recall": 0.6113781419903869,
+        "gt_boundary_pixels": 12691,
+        "pred_boundary_pixels": 13119
+      },
+      "bicycle": {
+        "bf1": 0.5443024868401661,
+        "precision": 0.47561634948096887,
+        "recall": 0.6361758210443827,
+        "gt_boundary_pixels": 14037,
+        "pred_boundary_pixels": 18496
+      }
+    }
+  },
+  "efficiency": {
+    "tta_mode": "adaptive_ms",
+    "input_size": [
+      640,
+      1152
+    ],
+    "total_seconds": 1016.47,
+    "ms_per_image": 1018.51,
+    "fps": 0.98,
+    "peak_vram_gb": 3.21
+  },
+  "confusion_matrix": [
+    [
+      193706149,
+      1773180,
+      87917,
+      49878,
+      77557,
+      33100,
+      453,
+      2530,
+      101444,
+      226315,
+      129492,
+      46374,
+      306,
+      1776168,
+      106118,
+      78441,
+      336,
+      6223,
+      4894
+    ],
+    [
+      2246485,
+      15365094,
+      289056,
+      30177,
+      67144,
+      66087,
+      163,
+      1246,
+      90533,
+      477907,
+      8776,
+      43363,
+      613,
+      158436,
+      6558,
+      4314,
+      64,
+      5996,
+      8649
+    ],
+    [
+      34664,
+      268839,
+      128665980,
+      483826,
+      817017,
+      764381,
+      77274,
+      129335,
+      4645391,
+      59124,
+      374109,
+      127480,
+      1809,
+      328680,
+      162693,
+      84757,
+      0,
+      4002,
+      4350
+    ],
+    [
+      52123,
+      72784,
+      754454,
+      1386072,
+      512524,
+      23238,
+      174,
+      523,
+      247254,
+      74951,
+      1400,
+      2170,
+      229,
+      21730,
+      132371,
+      731,
+      0,
+      0,
+      2
+    ],
+    [
+      180500,
+      83408,
+      685352,
+      455607,
+      4561307,
+      53442,
+      786,
+      1999,
+      1036419,
+      123184,
+      27597,
+      13721,
+      665,
+      145280,
+      46629,
+      1435,
+      19,
+      122,
+      2173
+    ],
+    [
+      7182,
+      42760,
+      1150997,
+      5699,
+      60084,
+      6613353,
+      47662,
+      66988,
+      633946,
+      13290,
+      206676,
+      9249,
+      215,
+      42176,
+      7071,
+      1448,
+      0,
+      1570,
+      7331
+    ],
+    [
+      24,
+      40,
+      135813,
+      9,
+      133,
+      36646,
+      972177,
+      11927,
+      77029,
+      0,
+      9802,
+      247,
+      50,
+      1333,
+      1566,
+      468,
+      0,
+      61,
+      0
+    ],
+    [
+      9421,
+      701,
+      244810,
+      1658,
+      16367,
+      76627,
+      44230,
+      1566347,
+      99980,
+      1070,
+      9762,
+      1324,
+      182,
+      28652,
+      21578,
+      1093,
+      0,
+      451,
+      0
+    ],
+    [
+      131822,
+      123017,
+      3095721,
+      101880,
+      305335,
+      544831,
+      41536,
+      66975,
+      135165655,
+      1541023,
+      680677,
+      21920,
+      343,
+      266037,
+      31924,
+      12572,
+      17,
+      571,
+      8687
+    ],
+    [
+      413708,
+      1164926,
+      80376,
+      76355,
+      105273,
+      29396,
+      133,
+      672,
+      818481,
+      5627463,
+      2941,
+      3132,
+      2,
+      61252,
+      1693,
+      241,
+      0,
+      1948,
+      6814
+    ],
+    [
+      252814,
+      1969,
+      1471740,
+      51739,
+      33192,
+      508520,
+      38665,
+      25401,
+      3532486,
+      12707,
+      159024395,
+      323,
+      2,
+      86218,
+      17085,
+      11918,
+      49,
+      0,
+      0
+    ],
+    [
+      9637,
+      17211,
+      99529,
+      658,
+      7222,
+      5772,
+      27,
+      663,
+      19257,
+      464,
+      759,
+      2055020,
+      12490,
+      42212,
+      2316,
+      2537,
+      0,
+      1230,
+      2860
+    ],
+    [
+      649,
+      184,
+      2499,
+      14,
+      429,
+      201,
+      0,
+      0,
+      645,
+      16,
+      0,
+      14922,
+      57008,
+      2464,
+      205,
+      0,
+      0,
+      3266,
+      8520
+    ],
+    [
+      610436,
+      26303,
+      387747,
+      6600,
+      99287,
+      37536,
+      1131,
+      2061,
+      344884,
+      11435,
+      10302,
+      39322,
+      2645,
+      81085440,
+      423630,
+      281728,
+      193,
+      10197,
+      10753
+    ],
+    [
+      75679,
+      2002,
+      490094,
+      586,
+      16293,
+      12427,
+      2570,
+      3851,
+      48829,
+      1016,
+      17974,
+      5649,
+      0,
+      3038069,
+      5523725,
+      111460,
+      863,
+      418,
+      312
+    ],
+    [
+      33103,
+      783,
+      69345,
+      11,
+      9941,
+      4152,
+      501,
+      500,
+      14562,
+      209,
+      10122,
+      3030,
+      131,
+      108201,
+      203523,
+      5334389,
+      2581,
+      0,
+      0
+    ],
+    [
+      2646,
+      2296,
+      4046,
+      2313,
+      2768,
+      538,
+      0,
+      0,
+      3382,
+      4011,
+      68,
+      1,
+      0,
+      78584,
+      43,
+      5700,
+      2609,
+      0,
+      0
+    ],
+    [
+      1020,
+      1960,
+      3614,
+      0,
+      132,
+      2092,
+      0,
+      0,
+      158,
+      0,
+      0,
+      376,
+      2542,
+      29878,
+      8,
+      0,
+      0,
+      175256,
+      1425
+    ],
+    [
+      1306,
+      2029,
+      3225,
+      63,
+      104,
+      159,
+      0,
+      0,
+      409,
+      0,
+      0,
+      1797,
+      4325,
+      3284,
+      64,
+      0,
+      0,
+      651,
+      128186
+    ]
+  ],
+  "canonical_798_subset": {
+    "all": {
+      "miou": 0.6562662137775201,
+      "miou_18_no_train": 0.6914403996512534,
+      "fw_iou": 0.8938534258500244,
+      "macc": 0.7564504321378837,
+      "mf1": 0.7635593389665634,
+      "pixel_accuracy": 0.9411776166663908,
+      "group_miou": {
+        "head": 0.9139592194045857,
+        "medium": 0.5953576380207473,
+        "tail": 0.5227334767639958
+      },
+      "image_count": 798,
+      "valid_pixels": 635004430,
+      "classes_in_mean": 19,
+      "classes": {
+        "road": {
+          "iou": 0.9593947945749469,
+          "precision": 0.9799789272869172,
+          "recall": 0.9785753975821788,
+          "f1": 0.9792766595392218,
+          "gt_pixels": 159604362,
+          "pred_pixels": 159375776
+        },
+        "sidewalk": {
+          "iou": 0.7009532078867812,
+          "precision": 0.8302209293850877,
+          "recall": 0.8182434994124722,
+          "f1": 0.8241887015312158,
+          "gt_pixels": 14868233,
+          "pred_pixels": 14653732
+        },
+        "building": {
+          "iou": 0.8802772079245207,
+          "precision": 0.9336067364795474,
+          "recall": 0.9390632674624155,
+          "f1": 0.9363270524309385,
+          "gt_pixels": 108134367,
+          "pred_pixels": 108766366
+        },
+        "wall": {
+          "iou": 0.30605358774874275,
+          "precision": 0.5047728421038685,
+          "recall": 0.4373855262375168,
+          "f1": 0.4686692653649691,
+          "gt_pixels": 1916378,
+          "pred_pixels": 1660541
+        },
+        "fence": {
+          "iou": 0.49142857363466,
+          "precision": 0.7202563219962561,
+          "recall": 0.6073529444509299,
+          "f1": 0.6590038334011968,
+          "gt_pixels": 6287522,
+          "pred_pixels": 5301925
+        },
+        "pole": {
+          "iou": 0.6050898710020637,
+          "precision": 0.7566626990842935,
+          "recall": 0.7512841889328681,
+          "f1": 0.7539638520356543,
+          "gt_pixels": 7218564,
+          "pred_pixels": 7167253
+        },
+        "traffic light": {
+          "iou": 0.6464750652735031,
+          "precision": 0.7963432603718943,
+          "recall": 0.7745272380506547,
+          "f1": 0.7852837603296644,
+          "gt_pixels": 1008277,
+          "pred_pixels": 980655
+        },
+        "traffic sign": {
+          "iou": 0.6456223529740497,
+          "precision": 0.8344818423783392,
+          "recall": 0.7404420053905888,
+          "f1": 0.7846543306940978,
+          "gt_pixels": 1747490,
+          "pred_pixels": 1550561
+        },
+        "vegetation": {
+          "iou": 0.876557496046924,
+          "precision": 0.9191893984209771,
+          "recall": 0.9497475236562722,
+          "f1": 0.9342186401359326,
+          "gt_pixels": 114937699,
+          "pred_pixels": 118758762
+        },
+        "terrain": {
+          "iou": 0.524735317799715,
+          "precision": 0.6915117359221269,
+          "recall": 0.685111873210852,
+          "f1": 0.6882969282261262,
+          "gt_pixels": 6788846,
+          "pred_pixels": 6726016
+        },
+        "sky": {
+          "iou": 0.9543785692075529,
+          "precision": 0.9901601856936563,
+          "recall": 0.96351678493992,
+          "f1": 0.976656809734183,
+          "gt_pixels": 131574972,
+          "pred_pixels": 128034530
+        },
+        "person": {
+          "iou": 0.7937546686756604,
+          "precision": 0.8626774001369935,
+          "recall": 0.908551360256235,
+          "f1": 0.8850203236116945,
+          "gt_pixels": 1915742,
+          "pred_pixels": 2017614
+        },
+        "rider": {
+          "iou": 0.5105076545216155,
+          "precision": 0.7025553705986252,
+          "recall": 0.6512709967724456,
+          "f1": 0.6759418305407999,
+          "gt_pixels": 84894,
+          "pred_pixels": 78697
+        },
+        "car": {
+          "iou": 0.8991880292689842,
+          "precision": 0.9246937613642217,
+          "recall": 0.9702376331587274,
+          "f1": 0.9469183834473623,
+          "gt_pixels": 66134794,
+          "pred_pixels": 69392126
+        },
+        "truck": {
+          "iou": 0.5059776591378976,
+          "precision": 0.8205567754291886,
+          "recall": 0.5689294656669486,
+          "f1": 0.6719590507438821,
+          "gt_pixels": 7290322,
+          "pred_pixels": 5054713
+        },
+        "bus": {
+          "iou": 0.8348682182804571,
+          "precision": 0.9044340496047952,
+          "recall": 0.9156418973303297,
+          "f1": 0.9100034650584903,
+          "gt_pixels": 5037963,
+          "pred_pixels": 5100394
+        },
+        "train": {
+          "iou": 0.023130868050322273,
+          "precision": 0.407847428482101,
+          "recall": 0.023934681895325903,
+          "f1": 0.04521585414464221,
+          "gt_pixels": 109005,
+          "pred_pixels": 6397
+        },
+        "motorcycle": {
+          "iou": 0.6970845992520115,
+          "precision": 0.8361454656757248,
+          "recall": 0.8073749105266803,
+          "f1": 0.821508367419339,
+          "gt_pixels": 216545,
+          "pred_pixels": 209094
+        },
+        "bicycle": {
+          "iou": 0.6135803205124731,
+          "precision": 0.6688169756258935,
+          "recall": 0.8813670156864272,
+          "f1": 0.7605203319752933,
+          "gt_pixels": 128455,
+          "pred_pixels": 169278
+        }
+      }
+    },
+    "timeofday": {
+      "day": {
+        "miou": 0.6600972054170855,
+        "miou_18_no_train": 0.6954701843853068,
+        "fw_iou": 0.8992945081035375,
+        "macc": 0.7605058957851064,
+        "mf1": 0.7660601741203384,
+        "pixel_accuracy": 0.9443884492578271,
+        "group_miou": {
+          "head": 0.9197859350405928,
+          "medium": 0.6078443437876473,
+          "tail": 0.513360412903414
+        },
+        "image_count": 738,
+        "valid_pixels": 588624999,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.9590867531796357,
+            "precision": 0.9796711138947535,
+            "recall": 0.9785618421050126,
+            "f1": 0.9791161638176761,
+            "gt_pixels": 147043604,
+            "pred_pixels": 146877108
+          },
+          "sidewalk": {
+            "iou": 0.7073691985680438,
+            "precision": 0.8398701468235162,
+            "recall": 0.8176423199455543,
+            "f1": 0.8286071918848114,
+            "gt_pixels": 14155746,
+            "pred_pixels": 13781103
+          },
+          "building": {
+            "iou": 0.8854844267616367,
+            "precision": 0.9384702153080348,
+            "recall": 0.9400604131415005,
+            "f1": 0.9392646411643684,
+            "gt_pixels": 101361059,
+            "pred_pixels": 101532811
+          },
+          "wall": {
+            "iou": 0.31892976323541067,
+            "precision": 0.5074849201252463,
+            "recall": 0.461897028239369,
+            "f1": 0.48361902525128797,
+            "gt_pixels": 1707439,
+            "pred_pixels": 1554058
+          },
+          "fence": {
+            "iou": 0.5062115782083322,
+            "precision": 0.7406843360803147,
+            "recall": 0.6152499177250073,
+            "f1": 0.6721652993937023,
+            "gt_pixels": 6052872,
+            "pred_pixels": 5027822
+          },
+          "pole": {
+            "iou": 0.6113203120979238,
+            "precision": 0.757900597313558,
+            "recall": 0.7596651753843225,
+            "f1": 0.7587818604508132,
+            "gt_pixels": 6723520,
+            "pred_pixels": 6739174
+          },
+          "traffic light": {
+            "iou": 0.6546641601238528,
+            "precision": 0.8092293897011383,
+            "recall": 0.7741392855685774,
+            "f1": 0.7912955098693268,
+            "gt_pixels": 955921,
+            "pred_pixels": 914470
+          },
+          "traffic sign": {
+            "iou": 0.6490844472536096,
+            "precision": 0.8364774838144531,
+            "recall": 0.7434158581362749,
+            "f1": 0.7872058321022879,
+            "gt_pixels": 1630015,
+            "pred_pixels": 1448669
+          },
+          "vegetation": {
+            "iou": 0.8860321794285989,
+            "precision": 0.9290655942141018,
+            "recall": 0.9503201935782605,
+            "f1": 0.9395727062271391,
+            "gt_pixels": 107857566,
+            "pred_pixels": 110325066
+          },
+          "terrain": {
+            "iou": 0.550462102222501,
+            "precision": 0.7121977568963485,
+            "recall": 0.7079389928098996,
+            "f1": 0.7100619891752843,
+            "gt_pixels": 6110624,
+            "pred_pixels": 6074084
+          },
+          "sky": {
+            "iou": 0.9655388353520654,
+            "precision": 0.9897546724685741,
+            "recall": 0.9752864924215718,
+            "f1": 0.9824673193792368,
+            "gt_pixels": 118991891,
+            "pred_pixels": 117252474
+          },
+          "person": {
+            "iou": 0.7997291024408596,
+            "precision": 0.8663810231071986,
+            "recall": 0.9122449155194834,
+            "f1": 0.8887216430030911,
+            "gt_pixels": 1859482,
+            "pred_pixels": 1957918
+          },
+          "rider": {
+            "iou": 0.4600399480194446,
+            "precision": 0.6451846976830523,
+            "recall": 0.6158467832866209,
+            "f1": 0.6301744669979644,
+            "gt_pixels": 62082,
+            "pred_pixels": 59259
+          },
+          "car": {
+            "iou": 0.9027874804810275,
+            "precision": 0.9262531441563875,
+            "recall": 0.9727040421160812,
+            "f1": 0.9489104692372703,
+            "gt_pixels": 61986394,
+            "pred_pixels": 65094965
+          },
+          "truck": {
+            "iou": 0.5182345578736157,
+            "precision": 0.8206244438301212,
+            "recall": 0.5844385255596091,
+            "f1": 0.6826804925313203,
+            "gt_pixels": 6958518,
+            "pred_pixels": 4955770
+          },
+          "bus": {
+            "iou": 0.8504981356544917,
+            "precision": 0.9262918589106043,
+            "recall": 0.9122354788678436,
+            "f1": 0.9192099351709793,
+            "gt_pixels": 4740264,
+            "pred_pixels": 4668331
+          },
+          "train": {
+            "iou": 0.023383583989101404,
+            "precision": 0.407847428482101,
+            "recall": 0.024205369899615907,
+            "f1": 0.04569857159121761,
+            "gt_pixels": 107786,
+            "pred_pixels": 6397
+          },
+          "motorcycle": {
+            "iou": 0.7043858021953207,
+            "precision": 0.8412599031955114,
+            "recall": 0.8123587353852164,
+            "f1": 0.8265567587902247,
+            "gt_pixels": 215022,
+            "pred_pixels": 207635
+          },
+          "bicycle": {
+            "iou": 0.5886045358391554,
+            "precision": 0.6340737735402509,
+            "recall": 0.8914006502271993,
+            "f1": 0.7410334322484283,
+            "gt_pixels": 105194,
+            "pred_pixels": 147885
+          }
+        }
+      },
+      "other": {
+        "miou": 0.590284311871509,
+        "miou_18_no_train": 0.6230778847532594,
+        "fw_iou": 0.8983391434944983,
+        "macc": 0.6979992187705543,
+        "mf1": 0.6984974348301061,
+        "pixel_accuracy": 0.9418158205208341,
+        "group_miou": {
+          "head": 0.9043050491237397,
+          "medium": 0.49658305405768866,
+          "tail": 0.4535353745797437
+        },
+        "image_count": 34,
+        "valid_pixels": 27581140,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.9755584075962419,
+            "precision": 0.9894526355378225,
+            "recall": 0.985810097999284,
+            "f1": 0.9876280082078174,
+            "gt_pixels": 7547198,
+            "pred_pixels": 7519414
+          },
+          "sidewalk": {
+            "iou": 0.6832350781829795,
+            "precision": 0.7659447282135927,
+            "recall": 0.8635221754775957,
+            "f1": 0.8118118342929483,
+            "gt_pixels": 397669,
+            "pred_pixels": 448330
+          },
+          "building": {
+            "iou": 0.8201739685276672,
+            "precision": 0.9134451847232861,
+            "recall": 0.8892864349475701,
+            "f1": 0.9012039318319701,
+            "gt_pixels": 2913988,
+            "pred_pixels": 2836919
+          },
+          "wall": {
+            "iou": 0.5150722805062314,
+            "precision": 0.8146748249970338,
+            "recall": 0.5834334753529248,
+            "f1": 0.6799309671669661,
+            "gt_pixels": 82383,
+            "pred_pixels": 58999
+          },
+          "fence": {
+            "iou": 0.2951562291995512,
+            "precision": 0.3544298594173906,
+            "recall": 0.6383235995722629,
+            "f1": 0.45578475020263365,
+            "gt_pixels": 121570,
+            "pred_pixels": 218946
+          },
+          "pole": {
+            "iou": 0.5018371898193489,
+            "precision": 0.7490164032588136,
+            "recall": 0.603284074112951,
+            "f1": 0.6682977265727629,
+            "gt_pixels": 352489,
+            "pred_pixels": 283907
+          },
+          "traffic light": {
+            "iou": 0.5860163343820811,
+            "precision": 0.6783025454270997,
+            "recall": 0.811577188784034,
+            "f1": 0.7389789394702491,
+            "gt_pixels": 44294,
+            "pred_pixels": 52997
+          },
+          "traffic sign": {
+            "iou": 0.6213487596606454,
+            "precision": 0.8552428046151895,
+            "recall": 0.6943752444874514,
+            "f1": 0.7664591050610186,
+            "gt_pixels": 97142,
+            "pred_pixels": 78870
+          },
+          "vegetation": {
+            "iou": 0.8660353715565023,
+            "precision": 0.91632309460278,
+            "recall": 0.9404072176592674,
+            "f1": 0.928208955475611,
+            "gt_pixels": 5852202,
+            "pred_pixels": 6006018
+          },
+          "terrain": {
+            "iou": 0.5167420594976776,
+            "precision": 0.6808227495594532,
+            "recall": 0.6819466355717128,
+            "f1": 0.6813842291270209,
+            "gt_pixels": 437370,
+            "pred_pixels": 438092
+          },
+          "sky": {
+            "iou": 0.9746851899801018,
+            "precision": 0.9948951379740048,
+            "recall": 0.979584251142846,
+            "f1": 0.9871803312505962,
+            "gt_pixels": 7293634,
+            "pred_pixels": 7181389
+          },
+          "person": {
+            "iou": 0.5753600141355243,
+            "precision": 0.6685486975490825,
+            "recall": 0.80498130465684,
+            "f1": 0.7304489246558057,
+            "gt_pixels": 32361,
+            "pred_pixels": 38965
+          },
+          "rider": {
+            "iou": 0.6769865841073271,
+            "precision": 0.877456528449429,
+            "recall": 0.7476766614062774,
+            "f1": 0.8073846153846154,
+            "gt_pixels": 22812,
+            "pred_pixels": 19438
+          },
+          "car": {
+            "iou": 0.8850723079581851,
+            "precision": 0.9067516699265601,
+            "recall": 0.9736971222661812,
+            "f1": 0.9390327407831381,
+            "gt_pixels": 2119654,
+            "pred_pixels": 2276148
+          },
+          "truck": {
+            "iou": 0.302446080046871,
+            "precision": 0.9517334754490328,
+            "recall": 0.30715736724912956,
+            "f1": 0.4644277942561536,
+            "gt_pixels": 215121,
+            "pred_pixels": 69427
+          },
+          "bus": {
+            "iou": 0.582815501073325,
+            "precision": 0.6701961803299987,
+            "recall": 0.8171881188118811,
+            "f1": 0.73642885185053,
+            "gt_pixels": 25250,
+            "pred_pixels": 30788
+          },
+          "train": {
+            "iou": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gt_pixels": 1219,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": 0.05933158092377019,
+            "precision": 0.12172573189522343,
+            "recall": 0.10374261326329613,
+            "f1": 0.11201701524282169,
+            "gt_pixels": 1523,
+            "pred_pixels": 1298
+          },
+          "bicycle": {
+            "iou": 0.7775289884046381,
+            "precision": 0.9174805378627034,
+            "recall": 0.835991573879025,
+            "f1": 0.8748425409393558,
+            "gt_pixels": 23261,
+            "pred_pixels": 21195
+          }
+        }
+      },
+      "night": {
+        "miou": 0.48120355380182556,
+        "miou_18_no_train": 0.48120355380182556,
+        "fw_iou": 0.7490852882710877,
+        "macc": 0.6284170980046754,
+        "mf1": 0.5919429283367404,
+        "pixel_accuracy": 0.8397014388169648,
+        "group_miou": {
+          "head": 0.737732784105118,
+          "medium": 0.3389604555754582,
+          "tail": 0.40885287094906386
+        },
+        "image_count": 26,
+        "valid_pixels": 18798291,
+        "classes_in_mean": 15,
+        "classes": {
+          "road": {
+            "iou": 0.9444011179784857,
+            "precision": 0.9747520411692193,
+            "recall": 0.9680821611788829,
+            "f1": 0.9714056521016002,
+            "gt_pixels": 5013560,
+            "pred_pixels": 4979254
+          },
+          "sidewalk": {
+            "iou": 0.5052839526287384,
+            "precision": 0.5847338787034615,
+            "recall": 0.788080732359649,
+            "f1": 0.6713470262488889,
+            "gt_pixels": 314818,
+            "pred_pixels": 424299
+          },
+          "building": {
+            "iou": 0.7995328077547722,
+            "precision": 0.8343021801213473,
+            "recall": 0.950458370904719,
+            "f1": 0.8886004237425684,
+            "gt_pixels": 3859320,
+            "pred_pixels": 4396636
+          },
+          "wall": {
+            "iou": 0.008518282436112882,
+            "precision": 0.030957796310336114,
+            "recall": 0.011615411359398212,
+            "f1": 0.016892668352102964,
+            "gt_pixels": 126556,
+            "pred_pixels": 47484
+          },
+          "fence": {
+            "iou": 0.11325286854329615,
+            "precision": 0.31029606396286963,
+            "recall": 0.15135302440749912,
+            "f1": 0.20346297187895648,
+            "gt_pixels": 113080,
+            "pred_pixels": 55157
+          },
+          "pole": {
+            "iou": 0.5599181759326257,
+            "precision": 0.7138556723913104,
+            "recall": 0.7219529304478973,
+            "f1": 0.7178814691326593,
+            "gt_pixels": 142555,
+            "pred_pixels": 144172
+          },
+          "traffic light": {
+            "iou": 0.3056033423445564,
+            "precision": 0.37716105550500456,
+            "recall": 0.6169684941701811,
+            "f1": 0.4681411764705882,
+            "gt_pixels": 8062,
+            "pred_pixels": 13188
+          },
+          "traffic sign": {
+            "iou": 0.5121023995535714,
+            "precision": 0.6377812527147946,
+            "recall": 0.722126592239217,
+            "f1": 0.6773382539499481,
+            "gt_pixels": 20333,
+            "pred_pixels": 23022
+          },
+          "vegetation": {
+            "iou": 0.4642994764649568,
+            "precision": 0.47745994320498847,
+            "recall": 0.943961020611093,
+            "f1": 0.6341591784022854,
+            "gt_pixels": 1227931,
+            "pred_pixels": 2427678
+          },
+          "terrain": {
+            "iou": 0.06289841859812756,
+            "precision": 0.125827721661055,
+            "recall": 0.11171590852473719,
+            "f1": 0.11835264310786202,
+            "gt_pixels": 240852,
+            "pred_pixels": 213840
+          },
+          "sky": {
+            "iou": 0.6738009083595399,
+            "precision": 0.9939216817328567,
+            "recall": 0.6765888759259711,
+            "f1": 0.8051147600581949,
+            "gt_pixels": 5289447,
+            "pred_pixels": 3600667
+          },
+          "person": {
+            "iou": 0.6884197783074187,
+            "precision": 0.8777675944238098,
+            "recall": 0.761412611406335,
+            "f1": 0.8154604526103518,
+            "gt_pixels": 23899,
+            "pred_pixels": 20731
+          },
+          "rider": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "car": {
+            "iou": 0.8066296099678356,
+            "precision": 0.8946746013014265,
+            "recall": 0.891264357391216,
+            "f1": 0.8929662234221839,
+            "gt_pixels": 2028746,
+            "pred_pixels": 2021013
+          },
+          "truck": {
+            "iou": 0.11243931761805481,
+            "precision": 0.5006437186610652,
+            "recall": 0.1266422700821885,
+            "f1": 0.20214912550701442,
+            "gt_pixels": 116683,
+            "pred_pixels": 29516
+          },
+          "bus": {
+            "iou": 0.6609528505392912,
+            "precision": 0.6681178742757461,
+            "recall": 0.9840337090611454,
+            "f1": 0.7958719000659024,
+            "gt_pixels": 272449,
+            "pred_pixels": 401275
+          },
+          "train": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "gt_pixels": 0,
+            "pred_pixels": 161
+          },
+          "bicycle": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "gt_pixels": 0,
+            "pred_pixels": 198
+          }
+        }
+      },
+      "unknown": {
+        "miou": null,
+        "miou_18_no_train": null,
+        "fw_iou": null,
+        "macc": null,
+        "mf1": null,
+        "pixel_accuracy": null,
+        "group_miou": {
+          "head": null,
+          "medium": null,
+          "tail": null
+        },
+        "image_count": 0,
+        "valid_pixels": 0,
+        "classes_in_mean": 0,
+        "classes": {
+          "road": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sidewalk": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "building": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "wall": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "fence": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "pole": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic light": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic sign": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "vegetation": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "terrain": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sky": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "person": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "rider": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "car": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "truck": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bus": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "train": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bicycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          }
+        }
+      }
+    },
+    "surface": {
+      "dry": {
+        "miou": 0.6615736190840221,
+        "miou_18_no_train": 0.6970072593210623,
+        "fw_iou": 0.8984209549625459,
+        "macc": 0.7617099455285468,
+        "mf1": 0.767006215317462,
+        "pixel_accuracy": 0.9438095489300536,
+        "group_miou": {
+          "head": 0.9178981896658034,
+          "medium": 0.5994128283555995,
+          "tail": 0.5308508645704346
+        },
+        "image_count": 720,
+        "valid_pixels": 582145745,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.9606809591880971,
+            "precision": 0.9801677108383412,
+            "recall": 0.9797248535007064,
+            "f1": 0.9799462321355003,
+            "gt_pixels": 146399682,
+            "pred_pixels": 146333536
+          },
+          "sidewalk": {
+            "iou": 0.7057191326290859,
+            "precision": 0.8390523997745669,
+            "recall": 0.8162108362244401,
+            "f1": 0.8274740185874984,
+            "gt_pixels": 14103307,
+            "pred_pixels": 13719372
+          },
+          "building": {
+            "iou": 0.8873256024206004,
+            "precision": 0.9392091590480672,
+            "recall": 0.9413922528490027,
+            "f1": 0.9402994388276785,
+            "gt_pixels": 100049657,
+            "pred_pixels": 100282212
+          },
+          "wall": {
+            "iou": 0.30642418479337535,
+            "precision": 0.5150629390096655,
+            "recall": 0.4306744086457421,
+            "f1": 0.46910366228690037,
+            "gt_pixels": 1795751,
+            "pred_pixels": 1501533
+          },
+          "fence": {
+            "iou": 0.48738325054569015,
+            "precision": 0.6919058941929814,
+            "recall": 0.6224750189341823,
+            "f1": 0.655356647813372,
+            "gt_pixels": 5018701,
+            "pred_pixels": 4515088
+          },
+          "pole": {
+            "iou": 0.6188788954054717,
+            "precision": 0.75717254612136,
+            "recall": 0.7721279808011551,
+            "f1": 0.7645771368839354,
+            "gt_pixels": 6493724,
+            "pred_pixels": 6621986
+          },
+          "traffic light": {
+            "iou": 0.6393304616537129,
+            "precision": 0.7917288036533069,
+            "recall": 0.7685936829828695,
+            "f1": 0.7799897294762318,
+            "gt_pixels": 888299,
+            "pred_pixels": 862342
+          },
+          "traffic sign": {
+            "iou": 0.6334047471095815,
+            "precision": 0.8268558873320606,
+            "recall": 0.7302634849038134,
+            "f1": 0.7755637397655828,
+            "gt_pixels": 1508891,
+            "pred_pixels": 1332624
+          },
+          "vegetation": {
+            "iou": 0.8811071282504722,
+            "precision": 0.9236646160959279,
+            "recall": 0.9503068179485606,
+            "f1": 0.9367963312859782,
+            "gt_pixels": 104303383,
+            "pred_pixels": 107311912
+          },
+          "terrain": {
+            "iou": 0.5238525149530863,
+            "precision": 0.6841327098527984,
+            "recall": 0.6909753969734458,
+            "f1": 0.6875370284363953,
+            "gt_pixels": 6202367,
+            "pred_pixels": 6264403
+          },
+          "sky": {
+            "iou": 0.9589033256210594,
+            "precision": 0.9901446711106238,
+            "recall": 0.9681436473446942,
+            "f1": 0.9790205704174242,
+            "gt_pixels": 121908275,
+            "pred_pixels": 119199472
+          },
+          "person": {
+            "iou": 0.7963618395517463,
+            "precision": 0.8624444680624933,
+            "recall": 0.9122292663541868,
+            "f1": 0.8866385624741013,
+            "gt_pixels": 1779101,
+            "pred_pixels": 1881800
+          },
+          "rider": {
+            "iou": 0.5218848226843243,
+            "precision": 0.7229304776474588,
+            "recall": 0.6523698835411972,
+            "f1": 0.6858401041989705,
+            "gt_pixels": 84751,
+            "pred_pixels": 76479
+          },
+          "car": {
+            "iou": 0.9014739328487873,
+            "precision": 0.9264252072202118,
+            "recall": 0.970990244920619,
+            "f1": 0.9481843713715281,
+            "gt_pixels": 60270140,
+            "pred_pixels": 63169393
+          },
+          "truck": {
+            "iou": 0.5013003497286979,
+            "precision": 0.8652537875486999,
+            "recall": 0.5437495990823158,
+            "f1": 0.6678215319396796,
+            "gt_pixels": 6500711,
+            "pred_pixels": 4085228
+          },
+          "bus": {
+            "iou": 0.8553824592376424,
+            "precision": 0.9017169488752095,
+            "recall": 0.9433319393912151,
+            "f1": 0.9220551320605999,
+            "gt_pixels": 4404774,
+            "pred_pixels": 4608058
+          },
+          "train": {
+            "iou": 0.023768094817298146,
+            "precision": 0.4654772524531668,
+            "recall": 0.02443501634308299,
+            "f1": 0.046432575771058394,
+            "gt_pixels": 106773,
+            "pred_pixels": 5605
+          },
+          "motorcycle": {
+            "iou": 0.7462053102054303,
+            "precision": 0.8373446980641434,
+            "recall": 0.8727050982202905,
+            "f1": 0.8546593070635479,
+            "gt_pixels": 199246,
+            "pred_pixels": 207660
+          },
+          "bicycle": {
+            "iou": 0.6205117509522607,
+            "precision": 0.6768118197818512,
+            "recall": 0.8817895360808661,
+            "f1": 0.765821970235797,
+            "gt_pixels": 128212,
+            "pred_pixels": 167042
+          }
+        }
+      },
+      "wet": {
+        "miou": 0.5436941984492113,
+        "miou_18_no_train": 0.5738994316963897,
+        "fw_iou": 0.8449386811156389,
+        "macc": 0.6585652199828038,
+        "mf1": 0.6405570503350461,
+        "pixel_accuracy": 0.91219149700754,
+        "group_miou": {
+          "head": 0.8703352896243681,
+          "medium": 0.5536480558513998,
+          "tail": 0.25822147926699596
+        },
+        "image_count": 78,
+        "valid_pixels": 52858685,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.945163663043297,
+            "precision": 0.9778607815835316,
+            "recall": 0.9658314324921164,
+            "f1": 0.9718088827184295,
+            "gt_pixels": 13204680,
+            "pred_pixels": 13042240
+          },
+          "sidewalk": {
+            "iou": 0.6265421551932905,
+            "precision": 0.7005468984117471,
+            "recall": 0.8557206840923174,
+            "f1": 0.7703976846746222,
+            "gt_pixels": 764926,
+            "pred_pixels": 934360
+          },
+          "building": {
+            "iou": 0.7990424138398302,
+            "precision": 0.8673864241502452,
+            "recall": 0.9102416784275503,
+            "f1": 0.8882974716914811,
+            "gt_pixels": 8084710,
+            "pred_pixels": 8484154
+          },
+          "wall": {
+            "iou": 0.3016995386899913,
+            "precision": 0.4076021332260012,
+            "recall": 0.5372926459250417,
+            "f1": 0.463547123929408,
+            "gt_pixels": 120627,
+            "pred_pixels": 159008
+          },
+          "fence": {
+            "iou": 0.510481443190644,
+            "precision": 0.882938906025009,
+            "recall": 0.5475390145654904,
+            "f1": 0.675918854206293,
+            "gt_pixels": 1268821,
+            "pred_pixels": 786837
+          },
+          "pole": {
+            "iou": 0.4753246602392845,
+            "precision": 0.7504708702342155,
+            "recall": 0.564548038187738,
+            "f1": 0.6443661833215627,
+            "gt_pixels": 724840,
+            "pred_pixels": 545267
+          },
+          "traffic light": {
+            "iou": 0.7009365140548489,
+            "precision": 0.8299764184831759,
+            "recall": 0.8184583840370735,
+            "f1": 0.8241771615377836,
+            "gt_pixels": 119978,
+            "pred_pixels": 118313
+          },
+          "traffic sign": {
+            "iou": 0.7259752976269238,
+            "precision": 0.8811124315742623,
+            "recall": 0.8048105817710888,
+            "f1": 0.8412348642823348,
+            "gt_pixels": 238599,
+            "pred_pixels": 217937
+          },
+          "vegetation": {
+            "iou": 0.8340467991136241,
+            "precision": 0.8772351345566685,
+            "recall": 0.9442618594369399,
+            "f1": 0.9095152855605542,
+            "gt_pixels": 10634316,
+            "pred_pixels": 11446850
+          },
+          "terrain": {
+            "iou": 0.5353150049219519,
+            "precision": 0.7916501485010171,
+            "recall": 0.6231015944304911,
+            "f1": 0.6973357300694977,
+            "gt_pixels": 586479,
+            "pred_pixels": 461613
+          },
+          "sky": {
+            "iou": 0.8972689404594011,
+            "precision": 0.9903695029506314,
+            "recall": 0.9051666768907726,
+            "f1": 0.9458531906838027,
+            "gt_pixels": 9666697,
+            "pred_pixels": 8835058
+          },
+          "person": {
+            "iou": 0.7594428264224781,
+            "precision": 0.8659048404435478,
+            "recall": 0.8606640759362124,
+            "f1": 0.8632765043768695,
+            "gt_pixels": 136641,
+            "pred_pixels": 135814
+          },
+          "rider": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gt_pixels": 143,
+            "pred_pixels": 2218
+          },
+          "car": {
+            "iou": 0.8761546316656885,
+            "precision": 0.9071171782559206,
+            "recall": 0.9625031587541226,
+            "f1": 0.933989786212686,
+            "gt_pixels": 5864654,
+            "pred_pixels": 6222733
+          },
+          "truck": {
+            "iou": 0.5347520799597968,
+            "precision": 0.6322119475804164,
+            "recall": 0.7762303210061663,
+            "f1": 0.6968579315739448,
+            "gt_pixels": 789611,
+            "pred_pixels": 969485
+          },
+          "bus": {
+            "iou": 0.6856267381937612,
+            "precision": 0.9298649702642098,
+            "recall": 0.7230163505683137,
+            "f1": 0.8134977010728327,
+            "gt_pixels": 633189,
+            "pred_pixels": 492336
+          },
+          "train": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gt_pixels": 2232,
+            "pred_pixels": 792
+          },
+          "motorcycle": {
+            "iou": 0.05342180734409267,
+            "precision": 0.6624825662482566,
+            "recall": 0.05491646916006706,
+            "f1": 0.10142529226498692,
+            "gt_pixels": 17299,
+            "pred_pixels": 1434
+          },
+          "bicycle": {
+            "iou": 0.06899525657611039,
+            "precision": 0.07155635062611806,
+            "recall": 0.6584362139917695,
+            "f1": 0.1290843081887858,
+            "gt_pixels": 243,
+            "pred_pixels": 2236
+          }
+        }
+      },
+      "unknown": {
+        "miou": null,
+        "miou_18_no_train": null,
+        "fw_iou": null,
+        "macc": null,
+        "mf1": null,
+        "pixel_accuracy": null,
+        "group_miou": {
+          "head": null,
+          "medium": null,
+          "tail": null
+        },
+        "image_count": 0,
+        "valid_pixels": 0,
+        "classes_in_mean": 0,
+        "classes": {
+          "road": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sidewalk": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "building": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "wall": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "fence": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "pole": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic light": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic sign": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "vegetation": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "terrain": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sky": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "person": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "rider": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "car": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "truck": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bus": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "train": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bicycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          }
+        }
+      }
+    },
+    "weather": {
+      "clear": {
+        "miou": 0.661921507083537,
+        "miou_18_no_train": 0.6972989236599211,
+        "fw_iou": 0.8982090206747895,
+        "macc": 0.7627995291245352,
+        "mf1": 0.7673979779369692,
+        "pixel_accuracy": 0.9438309985446546,
+        "group_miou": {
+          "head": 0.917815004568698,
+          "medium": 0.5916656956813201,
+          "tail": 0.5423513410488584
+        },
+        "image_count": 472,
+        "valid_pixels": 389324742,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.9609859934966202,
+            "precision": 0.979721868518251,
+            "recall": 0.9804882371570749,
+            "f1": 0.9801049030269644,
+            "gt_pixels": 94688164,
+            "pred_pixels": 94762232
+          },
+          "sidewalk": {
+            "iou": 0.691766218855287,
+            "precision": 0.8401277395371448,
+            "recall": 0.7966350845253519,
+            "f1": 0.8178035607347239,
+            "gt_pixels": 9093958,
+            "pred_pixels": 8623172
+          },
+          "building": {
+            "iou": 0.8868727530290783,
+            "precision": 0.9374329184597017,
+            "recall": 0.9426719016287153,
+            "f1": 0.9400451107318638,
+            "gt_pixels": 66490135,
+            "pred_pixels": 66861725
+          },
+          "wall": {
+            "iou": 0.375253260885371,
+            "precision": 0.592411032411415,
+            "recall": 0.505855342254515,
+            "f1": 0.5457224084584793,
+            "gt_pixels": 1224352,
+            "pred_pixels": 1045465
+          },
+          "fence": {
+            "iou": 0.5138002651570526,
+            "precision": 0.7206730159044411,
+            "recall": 0.6415644933012018,
+            "f1": 0.6788217402032853,
+            "gt_pixels": 3177361,
+            "pred_pixels": 2828581
+          },
+          "pole": {
+            "iou": 0.6150284209813625,
+            "precision": 0.7446855139162831,
+            "recall": 0.7793671062865505,
+            "f1": 0.7616317000881558,
+            "gt_pixels": 4102711,
+            "pred_pixels": 4293783
+          },
+          "traffic light": {
+            "iou": 0.6363835670374315,
+            "precision": 0.7817720452172001,
+            "recall": 0.7738535895320052,
+            "f1": 0.7777926640873857,
+            "gt_pixels": 551395,
+            "pred_pixels": 545810
+          },
+          "traffic sign": {
+            "iou": 0.6262564094993001,
+            "precision": 0.8110506837217695,
+            "recall": 0.7332337971990878,
+            "f1": 0.7701816341398648,
+            "gt_pixels": 925627,
+            "pred_pixels": 836817
+          },
+          "vegetation": {
+            "iou": 0.8852685561433847,
+            "precision": 0.9272552436651872,
+            "recall": 0.9513399009678032,
+            "f1": 0.9391431828198967,
+            "gt_pixels": 74408932,
+            "pred_pixels": 76341640
+          },
+          "terrain": {
+            "iou": 0.528030112319328,
+            "precision": 0.6740448991808331,
+            "recall": 0.7090937842995081,
+            "f1": 0.6911252704540682,
+            "gt_pixels": 4268465,
+            "pred_pixels": 4490416
+          },
+          "sky": {
+            "iou": 0.956050025928592,
+            "precision": 0.9907913821976184,
+            "recall": 0.9646213858387338,
+            "f1": 0.9775312627546201,
+            "gt_pixels": 82867463,
+            "pred_pixels": 80678666
+          },
+          "person": {
+            "iou": 0.7809659737737469,
+            "precision": 0.8469753063259816,
+            "recall": 0.9092615593860472,
+            "f1": 0.877013918597145,
+            "gt_pixels": 1067574,
+            "pred_pixels": 1146083
+          },
+          "rider": {
+            "iou": 0.570253519835951,
+            "precision": 0.77809735204927,
+            "recall": 0.6810041726520282,
+            "f1": 0.7263203204225609,
+            "gt_pixels": 73095,
+            "pred_pixels": 63974
+          },
+          "car": {
+            "iou": 0.8998976942458152,
+            "precision": 0.92367726044634,
+            "recall": 0.9721874663135778,
+            "f1": 0.9473117389123832,
+            "gt_pixels": 39082883,
+            "pred_pixels": 41135460
+          },
+          "truck": {
+            "iou": 0.36328830338724694,
+            "precision": 0.8352413384904114,
+            "recall": 0.3913318464272227,
+            "f1": 0.5329588796215962,
+            "gt_pixels": 3378828,
+            "pred_pixels": 1583067
+          },
+          "bus": {
+            "iou": 0.8651930100911663,
+            "precision": 0.9004881155401698,
+            "recall": 0.9566607441979197,
+            "f1": 0.9277249114812817,
+            "gt_pixels": 3541316,
+            "pred_pixels": 3762224
+          },
+          "train": {
+            "iou": 0.02512800870862396,
+            "precision": 0.7759103641456583,
+            "recall": 0.02531170044267555,
+            "f1": 0.049024138439604736,
+            "gt_pixels": 98492,
+            "pred_pixels": 3213
+          },
+          "motorcycle": {
+            "iou": 0.7683315428176041,
+            "precision": 0.8469690887193898,
+            "recall": 0.8921873348134052,
+            "f1": 0.868990372239098,
+            "gt_pixels": 189180,
+            "pred_pixels": 199280
+          },
+          "bicycle": {
+            "iou": 0.6277549983942402,
+            "precision": 0.6826059414946318,
+            "recall": 0.8865216061427471,
+            "f1": 0.7713138635894377,
+            "gt_pixels": 94811,
+            "pred_pixels": 123134
+          }
+        }
+      },
+      "overcast": {
+        "miou": 0.629345096907284,
+        "miou_18_no_train": 0.663698270620619,
+        "fw_iou": 0.9018518567558671,
+        "macc": 0.7242999129216571,
+        "mf1": 0.7337050805277096,
+        "pixel_accuracy": 0.945604906338362,
+        "group_miou": {
+          "head": 0.9191988649820176,
+          "medium": 0.5995419888273721,
+          "tail": 0.4275377676182221
+        },
+        "image_count": 213,
+        "valid_pixels": 165784897,
+        "classes_in_mean": 19,
+        "classes": {
+          "road": {
+            "iou": 0.9598119638316263,
+            "precision": 0.9808535638036631,
+            "recall": 0.9781380655967167,
+            "f1": 0.9794939326271883,
+            "gt_pixels": 45814976,
+            "pred_pixels": 45688137
+          },
+          "sidewalk": {
+            "iou": 0.7369528868028231,
+            "precision": 0.8484191511167176,
+            "recall": 0.848697477026791,
+            "f1": 0.8485582912491295,
+            "gt_pixels": 4191404,
+            "pred_pixels": 4192779
+          },
+          "building": {
+            "iou": 0.8907246173516086,
+            "precision": 0.945622786341047,
+            "recall": 0.9388108294149519,
+            "f1": 0.9422044957549363,
+            "gt_pixels": 29205936,
+            "pred_pixels": 28995546
+          },
+          "wall": {
+            "iou": 0.19149951051885003,
+            "precision": 0.37449574619795073,
+            "recall": 0.281556249931154,
+            "f1": 0.32144286897014285,
+            "gt_pixels": 544694,
+            "pred_pixels": 409516
+          },
+          "fence": {
+            "iou": 0.40494875493053073,
+            "precision": 0.6250495285951052,
+            "recall": 0.534880908553046,
+            "f1": 0.576460534249954,
+            "gt_pixels": 1306517,
+            "pred_pixels": 1118041
+          },
+          "pole": {
+            "iou": 0.6275873262450473,
+            "precision": 0.7801224610957098,
+            "recall": 0.7624544717394094,
+            "f1": 0.7711872857758523,
+            "gt_pixels": 2033627,
+            "pred_pixels": 1987570
+          },
+          "traffic light": {
+            "iou": 0.6332812364330989,
+            "precision": 0.8053984017550511,
+            "recall": 0.7476883017475277,
+            "f1": 0.7754711464341724,
+            "gt_pixels": 292642,
+            "pred_pixels": 271673
+          },
+          "traffic sign": {
+            "iou": 0.6205254882701547,
+            "precision": 0.8451014255480573,
+            "recall": 0.7001587971118776,
+            "f1": 0.7658324324568824,
+            "gt_pixels": 483636,
+            "pred_pixels": 400688
+          },
+          "vegetation": {
+            "iou": 0.8712336593322023,
+            "precision": 0.9150034613173964,
+            "recall": 0.9479520567436551,
+            "f1": 0.9311863913811003,
+            "gt_pixels": 24317080,
+            "pred_pixels": 25192720
+          },
+          "terrain": {
+            "iou": 0.5132045049090672,
+            "precision": 0.6757510598947845,
+            "recall": 0.680871430514408,
+            "f1": 0.6783015821644109,
+            "gt_pixels": 1352856,
+            "pred_pixels": 1363107
+          },
+          "sky": {
+            "iou": 0.9665508409441658,
+            "precision": 0.988130615356448,
+            "recall": 0.9779044774608984,
+            "f1": 0.9829909512841403,
+            "gt_pixels": 33439354,
+            "pred_pixels": 33093291
+          },
+          "person": {
+            "iou": 0.8236591122175164,
+            "precision": 0.8872882135125421,
+            "recall": 0.9199081991079888,
+            "f1": 0.9033038101248768,
+            "gt_pixels": 692368,
+            "pred_pixels": 717822
+          },
+          "rider": {
+            "iou": 0.3024864152807509,
+            "precision": 0.4564353155540832,
+            "recall": 0.4728037062457104,
+            "f1": 0.46447534766118836,
+            "gt_pixels": 11656,
+            "pred_pixels": 12074
+          },
+          "car": {
+            "iou": 0.9076732434504855,
+            "precision": 0.9278786884645678,
+            "recall": 0.9765711181326915,
+            "f1": 0.9516024262192201,
+            "gt_pixels": 18269075,
+            "pred_pixels": 19227784
+          },
+          "truck": {
+            "iou": 0.6682463951888243,
+            "precision": 0.925286905800116,
+            "recall": 0.7063602785293125,
+            "f1": 0.8011363274825927,
+            "gt_pixels": 2941019,
+            "pred_pixels": 2245162
+          },
+          "bus": {
+            "iou": 0.8302374198063172,
+            "precision": 0.9190209810780533,
+            "recall": 0.8957681496003259,
+            "f1": 0.9072455964693107,
+            "gt_pixels": 837057,
+            "pred_pixels": 815878
+          },
+          "train": {
+            "iou": 0.010987970067253956,
+            "precision": 0.048494983277591976,
+            "recall": 0.014007970051926095,
+            "f1": 0.0217370936006746,
+            "gt_pixels": 8281,
+            "pred_pixels": 2392
+          },
+          "motorcycle": {
+            "iou": 0.39168843140267323,
+            "precision": 0.6333374736057633,
+            "recall": 0.5065567256109677,
+            "f1": 0.5628967268311531,
+            "gt_pixels": 10066,
+            "pred_pixels": 8051
+          },
+          "bicycle": {
+            "iou": 0.6062570642554008,
+            "precision": 0.6662916608072001,
+            "recall": 0.8706091323921232,
+            "f1": 0.7548692892895551,
+            "gt_pixels": 32653,
+            "pred_pixels": 42666
+          }
+        }
+      },
+      "rainy": {
+        "miou": 0.6429650578097463,
+        "miou_18_no_train": 0.6831503739228555,
+        "fw_iou": 0.842614262566049,
+        "macc": 0.7336314614688013,
+        "mf1": 0.7529258211318651,
+        "pixel_accuracy": 0.9116228500626996,
+        "group_miou": {
+          "head": 0.858910459302146,
+          "medium": 0.5873319010983683,
+          "tail": 0.48429961936700305
+        },
+        "image_count": 39,
+        "valid_pixels": 27531268,
+        "classes_in_mean": 17,
+        "classes": {
+          "road": {
+            "iou": 0.9326364834086385,
+            "precision": 0.9695190502522512,
+            "recall": 0.9608087305138647,
+            "f1": 0.9651442383657423,
+            "gt_pixels": 7390447,
+            "pred_pixels": 7324050
+          },
+          "sidewalk": {
+            "iou": 0.6032121186759845,
+            "precision": 0.6598431569291276,
+            "recall": 0.8754421253109452,
+            "f1": 0.7525044398668197,
+            "gt_pixels": 411648,
+            "pred_pixels": 546151
+          },
+          "building": {
+            "iou": 0.8137288747993657,
+            "precision": 0.8690614464166467,
+            "recall": 0.9274339267784657,
+            "f1": 0.8972993550531418,
+            "gt_pixels": 4145174,
+            "pred_pixels": 4423594
+          },
+          "wall": {
+            "iou": 0.42771792577694634,
+            "precision": 0.6670241348692935,
+            "recall": 0.5438349080994688,
+            "f1": 0.5991630672342894,
+            "gt_pixels": 106365,
+            "pred_pixels": 86721
+          },
+          "fence": {
+            "iou": 0.43910907021609796,
+            "precision": 0.8568246004876594,
+            "recall": 0.47388008296903406,
+            "f1": 0.6102512718513559,
+            "gt_pixels": 515373,
+            "pred_pixels": 285035
+          },
+          "pole": {
+            "iou": 0.511772073881146,
+            "precision": 0.6753297862292604,
+            "recall": 0.6787774906386794,
+            "f1": 0.6770492493187581,
+            "gt_pixels": 189610,
+            "pred_pixels": 190578
+          },
+          "traffic light": {
+            "iou": 0.6793791189732917,
+            "precision": 0.7827555200319712,
+            "recall": 0.837244592630589,
+            "f1": 0.8090836801503619,
+            "gt_pixels": 46788,
+            "pred_pixels": 50045
+          },
+          "traffic sign": {
+            "iou": 0.6564400481498928,
+            "precision": 0.8484016288099135,
+            "recall": 0.7436706233917157,
+            "f1": 0.7925913755624083,
+            "gt_pixels": 84329,
+            "pred_pixels": 73919
+          },
+          "vegetation": {
+            "iou": 0.8020337837773713,
+            "precision": 0.8526502664482267,
+            "recall": 0.9310844181613418,
+            "f1": 0.890142894098435,
+            "gt_pixels": 4538277,
+            "pred_pixels": 4955747
+          },
+          "terrain": {
+            "iou": 0.4245391952498263,
+            "precision": 0.7471396745921285,
+            "recall": 0.4957717388097135,
+            "f1": 0.5960372261647366,
+            "gt_pixels": 338910,
+            "pred_pixels": 224887
+          },
+          "sky": {
+            "iou": 0.8855231004423673,
+            "precision": 0.992705379386885,
+            "recall": 0.8913229579269714,
+            "f1": 0.9392863977477788,
+            "gt_pixels": 5768256,
+            "pred_pixels": 5179159
+          },
+          "person": {
+            "iou": 0.7143185195191138,
+            "precision": 0.8763838249917136,
+            "recall": 0.7943548992804674,
+            "f1": 0.8333556586899481,
+            "gt_pixels": 66571,
+            "pred_pixels": 60340
+          },
+          "rider": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "gt_pixels": 0,
+            "pred_pixels": 2103
+          },
+          "car": {
+            "iou": 0.8606300540829875,
+            "precision": 0.8805281179314685,
+            "recall": 0.9744144476089944,
+            "f1": 0.9250952946765654,
+            "gt_pixels": 2811704,
+            "pred_pixels": 3111502
+          },
+          "truck": {
+            "iou": 0.7298382348662947,
+            "precision": 0.8782862820542743,
+            "recall": 0.8119613464028111,
+            "f1": 0.843822526471912,
+            "gt_pixels": 648840,
+            "pred_pixels": 599842
+          },
+          "bus": {
+            "iou": 0.8481480706015369,
+            "precision": 0.9723385052615409,
+            "recall": 0.8691185746836421,
+            "f1": 0.9178356259360548,
+            "gt_pixels": 466086,
+            "pred_pixels": 416608
+          },
+          "train": {
+            "iou": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gt_pixels": 2232,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": 0.6013793103448276,
+            "precision": 0.8667992047713717,
+            "recall": 0.662613981762918,
+            "f1": 0.7510766580534023,
+            "gt_pixels": 658,
+            "pred_pixels": 503
+          },
+          "bicycle": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "gt_pixels": 0,
+            "pred_pixels": 484
+          }
+        }
+      },
+      "snowy": {
+        "miou": 0.5551575561316503,
+        "miou_18_no_train": 0.5551575561316503,
+        "fw_iou": 0.8670078932790812,
+        "macc": 0.6700824213293131,
+        "mf1": 0.6499298606737695,
+        "pixel_accuracy": 0.9229717221280165,
+        "group_miou": {
+          "head": 0.896100082460736,
+          "medium": 0.47167676323550745,
+          "tail": 0.3477842984363934
+        },
+        "image_count": 74,
+        "valid_pixels": 52363523,
+        "classes_in_mean": 18,
+        "classes": {
+          "road": {
+            "iou": 0.9619639356511117,
+            "precision": 0.9852375890165262,
+            "recall": 0.9760321584182089,
+            "f1": 0.9806132703778445,
+            "gt_pixels": 11710775,
+            "pred_pixels": 11601357
+          },
+          "sidewalk": {
+            "iou": 0.6878196974764116,
+            "precision": 0.7770499291592794,
+            "recall": 0.8569341619828162,
+            "f1": 0.815039306040596,
+            "gt_pixels": 1171223,
+            "pred_pixels": 1291630
+          },
+          "building": {
+            "iou": 0.8286895012946288,
+            "precision": 0.8960467979439282,
+            "recall": 0.9168327681661984,
+            "f1": 0.906320619993667,
+            "gt_pixels": 8293122,
+            "pred_pixels": 8485501
+          },
+          "wall": {
+            "iou": 0.0502359327558786,
+            "precision": 0.06432231843081816,
+            "recall": 0.18658920594624942,
+            "f1": 0.09566599501896049,
+            "gt_pixels": 40967,
+            "pred_pixels": 118839
+          },
+          "fence": {
+            "iou": 0.5503118319998528,
+            "precision": 0.7822405229344426,
+            "recall": 0.6498686999862606,
+            "f1": 0.7099369567346565,
+            "gt_pixels": 1288271,
+            "pred_pixels": 1070268
+          },
+          "pole": {
+            "iou": 0.5246439318146467,
+            "precision": 0.7858574876100569,
+            "recall": 0.6121602122301191,
+            "f1": 0.6882183057524915,
+            "gt_pixels": 892616,
+            "pred_pixels": 695322
+          },
+          "traffic light": {
+            "iou": 0.7166649294956744,
+            "precision": 0.8509109231218012,
+            "recall": 0.8195773592616559,
+            "f1": 0.8349502773452916,
+            "gt_pixels": 117452,
+            "pred_pixels": 113127
+          },
+          "traffic sign": {
+            "iou": 0.7661630056312599,
+            "precision": 0.8943785361529165,
+            "recall": 0.842381586306312,
+            "f1": 0.8676016915634792,
+            "gt_pixels": 253898,
+            "pred_pixels": 239137
+          },
+          "vegetation": {
+            "iou": 0.8638627941626734,
+            "precision": 0.9044727396768432,
+            "recall": 0.9505931857100881,
+            "f1": 0.9269596419523546,
+            "gt_pixels": 11673410,
+            "pred_pixels": 12268655
+          },
+          "terrain": {
+            "iou": 0.5688006316771645,
+            "precision": 0.8264809158655109,
+            "recall": 0.6459381015308677,
+            "f1": 0.7251407478961484,
+            "gt_pixels": 828615,
+            "pred_pixels": 647606
+          },
+          "sky": {
+            "iou": 0.9385445919814684,
+            "precision": 0.9904969651278693,
+            "recall": 0.9470725951928541,
+            "f1": 0.9682981715908245,
+            "gt_pixels": 9499899,
+            "pred_pixels": 9083414
+          },
+          "person": {
+            "iou": 0.7806100557787573,
+            "precision": 0.8573509408904454,
+            "recall": 0.8971298568850934,
+            "f1": 0.876789450048741,
+            "gt_pixels": 89229,
+            "pred_pixels": 93369
+          },
+          "rider": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gt_pixels": 143,
+            "pred_pixels": 546
+          },
+          "car": {
+            "iou": 0.8874395892137981,
+            "precision": 0.9446344497057819,
+            "recall": 0.9361308709973252,
+            "f1": 0.9403634365680078,
+            "gt_pixels": 5971132,
+            "pred_pixels": 5917380
+          },
+          "truck": {
+            "iou": 0.3042031762099209,
+            "precision": 0.3529670848746174,
+            "recall": 0.6876863525424782,
+            "f1": 0.466496603840439,
+            "gt_pixels": 321635,
+            "pred_pixels": 626642
+          },
+          "bus": {
+            "iou": 0.3067888481714268,
+            "precision": 0.664613375723856,
+            "recall": 0.36298474450140567,
+            "f1": 0.46953086353730766,
+            "gt_pixels": 193504,
+            "pred_pixels": 105684
+          },
+          "train": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "gt_pixels": 0,
+            "pred_pixels": 792
+          },
+          "motorcycle": {
+            "iou": 0.02956231667337666,
+            "precision": 0.40793650793650793,
+            "recall": 0.03088756685295355,
+            "f1": 0.057426959387743705,
+            "gt_pixels": 16641,
+            "pred_pixels": 1260
+          },
+          "bicycle": {
+            "iou": 0.2265312403816559,
+            "precision": 0.2458249832999332,
+            "recall": 0.7426841574167508,
+            "f1": 0.36938519447929735,
+            "gt_pixels": 991,
+            "pred_pixels": 2994
+          }
+        }
+      },
+      "unknown": {
+        "miou": null,
+        "miou_18_no_train": null,
+        "fw_iou": null,
+        "macc": null,
+        "mf1": null,
+        "pixel_accuracy": null,
+        "group_miou": {
+          "head": null,
+          "medium": null,
+          "tail": null
+        },
+        "image_count": 0,
+        "valid_pixels": 0,
+        "classes_in_mean": 0,
+        "classes": {
+          "road": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sidewalk": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "building": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "wall": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "fence": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "pole": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic light": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "traffic sign": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "vegetation": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "terrain": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "sky": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "person": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "rider": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "car": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "truck": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bus": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "train": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "motorcycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          },
+          "bicycle": {
+            "iou": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "gt_pixels": 0,
+            "pred_pixels": 0
+          }
+        }
+      }
+    }
+  }
+}

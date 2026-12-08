@@ -1,0 +1,127 @@
+{
+  "study": "round2-tri-arch-658m",
+  "round1_study": "segformer-b5-v3",
+  "winning_branch": "pilot_1245",
+  "eval_meta": {
+    "val_mode": "full998",
+    "eval_count": 998,
+    "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+    "arch_label": "Tri-Arch Native-HD Ensemble (657.3M: SegFormer-B5 + DINOv2-L + ConvNeXt-L)",
+    "model_source": "round2/round2-tri-arch-658m/pilot_1245"
+  },
+  "ensemble": {
+    "kind": "ensemble",
+    "base_input_size": [
+      704,
+      1280
+    ],
+    "dev_optimized_miou": 0.733301,
+    "members": [
+      {
+        "key": "segformer_b5",
+        "arch": "SegFormer-B5 Native-HD (84.6M)",
+        "path": "checkpoints/studies/segformer-b5-v3/pilot_1245/phase2_704x1280/best",
+        "input_size": [
+          704,
+          1280
+        ],
+        "weight": 0.4
+      },
+      {
+        "key": "dinov2_large",
+        "arch": "DINOv2-Large UPerNet (338.7M)",
+        "path": "checkpoints/studies/round2-tri-arch-658m/dinov2_large/best",
+        "input_size": [
+          700,
+          1260
+        ],
+        "weight": 0.5
+      },
+      {
+        "key": "convnext_large",
+        "arch": "ConvNeXt-Large UPerNet (234.0M)",
+        "path": "checkpoints/studies/round2-tri-arch-658m/convnext_large/best",
+        "input_size": [
+          640,
+          1152
+        ],
+        "weight": 0.1
+      }
+    ]
+  },
+  "scores": {
+    "Baseline (SegFormer-B5 0-shot)": {
+      "miou_19": 0.5615615093264162,
+      "miou_18": 0.5918426613871636,
+      "fw_iou": 0.8501707724402,
+      "pixel_accuracy": 0.9143833785359788,
+      "boundary_f1": 0.5051167957254092,
+      "canonical_798_miou": 0.5666618262905422
+    },
+    "SegFormer-B5 HD (pilot_1245)": {
+      "miou_19": 0.647743793290383,
+      "miou_18": 0.682256681168377,
+      "fw_iou": 0.8888263639026635,
+      "pixel_accuracy": 0.9378300131473518,
+      "boundary_f1": 0.6036216938417125,
+      "canonical_798_miou": 0.652472087335882
+    },
+    "SegFormer-B5 HD (pilot_1245) + Adaptive MS-TTA": {
+      "miou_19": 0.6566158153700263,
+      "miou_18": 0.6898712326616606,
+      "fw_iou": 0.8908202239673844,
+      "pixel_accuracy": 0.9391531352882472,
+      "boundary_f1": 0.6183017201919313,
+      "canonical_798_miou": 0.6602591147153499
+    },
+    "DINOv2-Large UPerNet (338.7M)": {
+      "miou_19": 0.652835638528851,
+      "miou_18": 0.6880666095071459,
+      "fw_iou": 0.8940784188326794,
+      "pixel_accuracy": 0.9409810705148399,
+      "boundary_f1": 0.6059777461789169,
+      "canonical_798_miou": 0.6593471891090121
+    },
+    "DINOv2-Large UPerNet (338.7M) + Adaptive MS-TTA": {
+      "miou_19": 0.6632312517327295,
+      "miou_18": 0.6992227390222279,
+      "fw_iou": 0.8972034576047155,
+      "pixel_accuracy": 0.9429720628350878,
+      "boundary_f1": 0.6225696284876483,
+      "canonical_798_miou": 0.6698189900527896
+    },
+    "ConvNeXt-Large UPerNet (234.0M)": {
+      "miou_19": 0.6449266855129819,
+      "miou_18": 0.6799303592957645,
+      "fw_iou": 0.8917455475797664,
+      "pixel_accuracy": 0.9396594192400525,
+      "boundary_f1": 0.5874877421930629,
+      "canonical_798_miou": 0.6478288451437767
+    },
+    "ConvNeXt-Large UPerNet (234.0M) + Adaptive MS-TTA": {
+      "miou_19": 0.6518649343998093,
+      "miou_18": 0.6867983987726171,
+      "fw_iou": 0.8934902242580306,
+      "pixel_accuracy": 0.9407191480475523,
+      "boundary_f1": 0.6037281483482853,
+      "canonical_798_miou": 0.6562662137775201
+    },
+    "Tri-Arch 658M Ensemble": {
+      "miou_19": 0.66929217543234,
+      "miou_18": 0.7052843678166144,
+      "fw_iou": 0.8979061638768272,
+      "pixel_accuracy": 0.9435027243777473,
+      "boundary_f1": 0.6296999388428628,
+      "canonical_798_miou": 0.6754108069018705
+    },
+    "Tri-Arch 658M Ensemble + Adaptive MS-TTA": {
+      "miou_19": 0.6779341481566948,
+      "miou_18": 0.7115077605756089,
+      "fw_iou": 0.8996269440284836,
+      "pixel_accuracy": 0.9445956685657807,
+      "boundary_f1": 0.6442999045658567,
+      "canonical_798_miou": 0.684196210844738
+    }
+  },
+  "report_md": "D:/VisualCode/m33-bdd100k-v3/reports/studies/round2-tri-arch-658m/study_report.md"
+}
