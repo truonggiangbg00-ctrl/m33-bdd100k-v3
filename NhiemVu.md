@@ -13,9 +13,9 @@
 | :-: | :--- | :---: | :--- | :--- | :-: |
 | 1 | **Nguyễn Trường Giang** | `2A202603073` | **Huấn luyện Mô hình & Kiến trúc** *(Vòng 1 & Vòng 2 Tri-Arch 658,2M)* | `m33/models/README.md`, `ROUND1_EVALUATION_REPORT.md`, `ROUND2_FINAL_REPORT.md`, `study_report.md` | **20%** |
 | 2 | **Nguyễn Ngọc Đồng** | `2A202603291` | **Kỹ thuật Dữ liệu & Kiểm định Nhãn** *(EDA 10K, Mask v6, Zero-Leakage)* | `data/README.md`, `README_DROP_HERE.md`, `eda_report.md`, `student_vs_bdd100k_report.md` | **20%** |
-| 3 | **Hà Khánh** | `2A202603221` | **Đánh giá Định lượng, Biểu đồ & Kiểm thử lõi** *(Metrics, Reporting, 22 Unit Tests)* | `AGENTS.md`, mục Bảng kết quả/Biểu đồ trong `README.md`, bộ `summary.json` & biểu đồ R1/R2 | **20%** |
+| 3 | **Hà Khánh** | `2A202603221` | **Ứng dụng Desktop Studio, Chuyển đổi ONNX & Đóng gói Portable `.exe`** | Mục Cài đặt/Studio/ONNX/`.exe` trong `README.md`, `HUONG_DAN_TEST_DEMO.txt`, báo cáo parity `exports/*.json` | **20%** |
 | 4 | **Lê Tuấn Khôi** | `2A202603024` | **Hệ thống Suy luận, Video EMA, Bộ lọc Ẩn mũi xe & CLI** *(Engine, Video, Ego-Hood)* | Mục CLI `predict.py`, Video EMA & Ẩn mũi xe trong `README.md`, `predict_summary.json` | **20%** |
-| 5 | **Nguyễn Viết Quang** | `2A202603056` | **Ứng dụng Desktop Studio, Chuyển đổi ONNX & Đóng gói Portable `.exe`** | Mục Cài đặt/Studio/ONNX/`.exe` trong `README.md`, `HUONG_DAN_TEST_DEMO.txt`, báo cáo parity `exports/*.json` | **20%** |
+| 5 | **Nguyễn Viết Quang** | `2A202603056` | **Đánh giá Định lượng, Biểu đồ & Kiểm thử lõi** *(Metrics, Reporting, 22 Unit Tests)* | `AGENTS.md`, mục Bảng kết quả/Biểu đồ trong `README.md`, bộ `summary.json` & biểu đồ R1/R2 | **20%** |
 
 ---
 
@@ -60,20 +60,21 @@
 
 ---
 
-### 2.3. Hà Khánh — `2A202603221` *(Đánh giá Định lượng, Biểu đồ & Kiểm thử lõi — 20%)*
+### 2.3. Hà Khánh — `2A202603221` *(Ứng dụng Desktop Studio, Chuyển đổi ONNX & Đóng gói `.exe` — 20%)*
 
 - **Nhiệm vụ kỹ thuật**:
-  1. Cài đặt bộ chỉ số đánh giá chuẩn học thuật: **mIoU 19 lớp**, **mIoU 18 lớp (loại `train`)**, **FW-IoU**, **Pixel Accuracy**, **Boundary F1 (`@4 px`)** và **Ma trận nhầm lẫn `19×19`** xử lý chuẩn nhãn `IGNORE = 255`.
-  2. Xây dựng hệ thống tự động xuất biểu đồ và khung báo cáo (`reporting.py`): biểu đồ so sánh IoU 19 lớp & 5 điều kiện ánh sáng/thời tiết, đường cong hội tụ Loss & Dev mIoU, ma trận nhầm lẫn chuẩn hóa và ảnh đối chiếu đa kiến trúc.
-  3. Xây dựng và chạy toàn bộ bộ **Unit Test lõi (22 tests)** cho các giai đoạn 0–6 (`test_stage0_2.py`, `test_stage3_6.py`, `test_round2.py`) bảo đảm tính tái lập (`seed`, `config`), chống rò rỉ và độ chính xác chỉ số.
-  4. Rà soát tính nhất quán số liệu giữa `summary.json`, biểu đồ và các báo cáo Vòng 1–Vòng 2, đồng thời phân tích lỗi vùng mũi xe/táp-lô (`IGNORE = 255` trên BDD100K GT).
-- **Tệp Report & README trực tiếp viết / quản trị**:
-  - `AGENTS.md` *(quy chuẩn kỹ thuật dự án, hợp đồng dữ liệu/metrics & checklist kiểm định toàn dự án)*
-  - `README.md` *(phần Bảng thành tích chốt cuối trên `998` ảnh Val, biểu đồ `per_class_comparison.png` & lệnh kiểm thử Unit Tests)*
-  - Các bộ kết quả và biểu đồ chuẩn trong `reports/baseline/`, `reports/studies/*/summary.json`, `per_class_comparison.png`, `training_curves.png`, `confusion_matrix_best.png`
-- **Mã nguồn & kiểm thử phụ trách**:
-  - `m33/evaluation/metrics.py`, `m33/evaluation/reporting.py`, `m33/core/config.py`, `m33/core/seed.py`
-  - `tests/test_stage0_2.py`, `tests/test_stage3_6.py`, `tests/test_round2.py`
+  1. Thiết kế & phát triển ứng dụng **M33 v3 SegVision Studio** (CustomTkinter) gồm 4 tab chức năng (*Soi ảnh & Đối chiếu*, *Video & Webcam EMA*, *Báo cáo Vòng 1–2 & EDA*, *Cài đặt & Mô hình*), chế độ Light/Dark, đa luồng an toàn (`thread-safe`) và kiểm chuẩn bố cục toolbar không cắt nút.
+  2. Xây dựng quy trình chuyển đổi mô hình PyTorch sang **ONNX (Opset 17)** và kiểm định độ tương đương trên `onnxruntime` (**100,0% argmax parity**, sai số logit `≤ 5e-5`).
+  3. Phát triển phiên bản **Portable ONNX App** (`portable_app/`) loại bỏ hoàn toàn phụ thuộc PyTorch/CUDA để chạy độc lập trên mọi máy Windows, tích hợp sẵn 2 mô hình ONNX, 20 ảnh mẫu Val kèm GT, video mẫu và bộ lọc Ẩn mũi xe.
+  4. Viết kịch bản đóng gói **PyInstaller** (`build_portable_app.py`), chạy kiểm thử tự động trực tiếp trên `.exe` (`--smoke-test`) và đóng gói bản gửi test `M33_SegVision_v3_Demo_Portable.zip`.
+- **Tệp Report & README trực tiếp viết**:
+  - `README.md` *(mục Cấu trúc thư mục, cài đặt môi trường `requirements.txt`, lệnh mở GUI `launch_demo.py`, xuất ONNX & đóng gói Portable `.exe`)*
+  - `HUONG_DAN_TEST_DEMO.txt` *(tệp hướng dẫn người dùng cuối test đủ 4 tab ứng dụng `.exe`, được đóng gói kèm trong `M33_SegVision_v3_Demo_Portable.zip`)*
+  - Báo cáo kiểm định tương đương ONNX vs PyTorch (`exports/segformer_b5_pilot1245_512x896.json`, `exports/baseline_segformer_b5_512x896.json`)
+- **Mã nguồn phụ trách**:
+  - `m33/ui/app.py`, `m33/ui/inspect_page.py`, `m33/ui/video_page.py`, `m33/ui/analytics_page.py`, `m33/ui/settings_page.py`, `m33/ui/theme.py`
+  - `m33/inference/onnx_export.py`, `scripts/export_onnx.py`, `scripts/launch_demo.py`
+  - `portable_app/onnx_runtime_core.py`, `portable_app/demo_lite_main.py`, `portable_app/build_portable_app.py`
 
 ---
 
@@ -95,21 +96,20 @@
 
 ---
 
-### 2.5. Nguyễn Viết Quang — `2A202603056` *(Ứng dụng Desktop Studio, Chuyển đổi ONNX & Đóng gói `.exe` — 20%)*
+### 2.5. Nguyễn Viết Quang — `2A202603056` *(Đánh giá Định lượng, Biểu đồ & Kiểm thử lõi — 20%)*
 
 - **Nhiệm vụ kỹ thuật**:
-  1. Thiết kế & phát triển ứng dụng **M33 v3 SegVision Studio** (CustomTkinter) gồm 4 tab chức năng (*Soi ảnh & Đối chiếu*, *Video & Webcam EMA*, *Báo cáo Vòng 1–2 & EDA*, *Cài đặt & Mô hình*), chế độ Light/Dark, đa luồng an toàn (`thread-safe`) và kiểm chuẩn bố cục toolbar không cắt nút.
-  2. Xây dựng quy trình chuyển đổi mô hình PyTorch sang **ONNX (Opset 17)** và kiểm định độ tương đương trên `onnxruntime` (**100,0% argmax parity**, sai số logit `≤ 5e-5`).
-  3. Phát triển phiên bản **Portable ONNX App** (`portable_app/`) loại bỏ hoàn toàn phụ thuộc PyTorch/CUDA để chạy độc lập trên mọi máy Windows, tích hợp sẵn 2 mô hình ONNX, 20 ảnh mẫu Val kèm GT, video mẫu và bộ lọc Ẩn mũi xe.
-  4. Viết kịch bản đóng gói **PyInstaller** (`build_portable_app.py`), chạy kiểm thử tự động trực tiếp trên `.exe` (`--smoke-test`) và đóng gói bản gửi test `M33_SegVision_v3_Demo_Portable.zip`.
-- **Tệp Report & README trực tiếp viết**:
-  - `README.md` *(mục Cấu trúc thư mục, cài đặt môi trường `requirements.txt`, lệnh mở GUI `launch_demo.py`, xuất ONNX & đóng gói Portable `.exe`)*
-  - `HUONG_DAN_TEST_DEMO.txt` *(tệp hướng dẫn người dùng cuối test đủ 4 tab ứng dụng `.exe`, được đóng gói kèm trong `M33_SegVision_v3_Demo_Portable.zip`)*
-  - Báo cáo kiểm định tương đương ONNX vs PyTorch (`exports/segformer_b5_pilot1245_512x896.json`, `exports/baseline_segformer_b5_512x896.json`)
-- **Mã nguồn phụ trách**:
-  - `m33/ui/app.py`, `m33/ui/inspect_page.py`, `m33/ui/video_page.py`, `m33/ui/analytics_page.py`, `m33/ui/settings_page.py`, `m33/ui/theme.py`
-  - `m33/inference/onnx_export.py`, `scripts/export_onnx.py`, `scripts/launch_demo.py`
-  - `portable_app/onnx_runtime_core.py`, `portable_app/demo_lite_main.py`, `portable_app/build_portable_app.py`
+  1. Cài đặt bộ chỉ số đánh giá chuẩn học thuật: **mIoU 19 lớp**, **mIoU 18 lớp (loại `train`)**, **FW-IoU**, **Pixel Accuracy**, **Boundary F1 (`@4 px`)** và **Ma trận nhầm lẫn `19×19`** xử lý chuẩn nhãn `IGNORE = 255`.
+  2. Xây dựng hệ thống tự động xuất biểu đồ và khung báo cáo (`reporting.py`): biểu đồ so sánh IoU 19 lớp & 5 điều kiện ánh sáng/thời tiết, đường cong hội tụ Loss & Dev mIoU, ma trận nhầm lẫn chuẩn hóa và ảnh đối chiếu đa kiến trúc.
+  3. Xây dựng và chạy toàn bộ bộ **Unit Test lõi (22 tests)** cho các giai đoạn 0–6 (`test_stage0_2.py`, `test_stage3_6.py`, `test_round2.py`) bảo đảm tính tái lập (`seed`, `config`), chống rò rỉ và độ chính xác chỉ số.
+  4. Rà soát tính nhất quán số liệu giữa `summary.json`, biểu đồ và các báo cáo Vòng 1–Vòng 2, đồng thời phân tích lỗi vùng mũi xe/táp-lô (`IGNORE = 255` trên BDD100K GT).
+- **Tệp Report & README trực tiếp viết / quản trị**:
+  - `AGENTS.md` *(quy chuẩn kỹ thuật dự án, hợp đồng dữ liệu/metrics & checklist kiểm định toàn dự án)*
+  - `README.md` *(phần Bảng thành tích chốt cuối trên `998` ảnh Val, biểu đồ `per_class_comparison.png` & lệnh kiểm thử Unit Tests)*
+  - Các bộ kết quả và biểu đồ chuẩn trong `reports/baseline/`, `reports/studies/*/summary.json`, `per_class_comparison.png`, `training_curves.png`, `confusion_matrix_best.png`
+- **Mã nguồn & kiểm thử phụ trách**:
+  - `m33/evaluation/metrics.py`, `m33/evaluation/reporting.py`, `m33/core/config.py`, `m33/core/seed.py`
+  - `tests/test_stage0_2.py`, `tests/test_stage3_6.py`, `tests/test_round2.py`
 
 ---
 
@@ -124,12 +124,12 @@
 | `m33/models/README.md` | Phân tích lựa chọn kiến trúc, kỳ vọng & lộ trình huấn luyện Vòng 1–2 | **Nguyễn Trường Giang** |
 | `reports/studies/segformer-b5-v3/ROUND1_EVALUATION_REPORT.md` (+ `study_report.md`) | Báo cáo kết quả huấn luyện 4 nhánh Vòng 1 & chốt nhánh thắng `Pilot-1245` | **Nguyễn Trường Giang** |
 | `reports/studies/round2-tri-arch-658m/ROUND2_FINAL_REPORT.md` (+ `study_report.md`) | Báo cáo huấn luyện đa kiến trúc Vòng 2 & tổng kết `Tri-Arch 658,2M` (`67,79%` mIoU) | **Nguyễn Trường Giang** |
-| `AGENTS.md` | Quy chuẩn kỹ thuật, hợp đồng dữ liệu/metrics & checklist kiểm định dự án | **Hà Khánh** |
-| `README.md` *(Bảng thành tích & Test)* | Bảng tổng hợp kết quả 998 Val, biểu đồ tổng quan & lệnh chạy Unit Tests | **Hà Khánh** |
+| `AGENTS.md` | Quy chuẩn kỹ thuật, hợp đồng dữ liệu/metrics & checklist kiểm định dự án | **Nguyễn Viết Quang** |
+| `README.md` *(Bảng thành tích & Test)* | Bảng tổng hợp kết quả 998 Val, biểu đồ tổng quan & lệnh chạy Unit Tests | **Nguyễn Viết Quang** |
 | `README.md` *(Mục CLI & Video/Ego-Hood)* | Hướng dẫn suy luận `scripts/predict.py`, Temporal EMA & bộ lọc Ẩn mũi xe | **Lê Tuấn Khôi** |
-| `README.md` *(Mục GUI, ONNX & Đóng gói)* | Cấu trúc thư mục, cài đặt, khởi chạy Studio GUI, xuất ONNX & build Portable `.exe` | **Nguyễn Viết Quang** |
-| `HUONG_DAN_TEST_DEMO.txt` *(trong bản `.exe`/`.zip`)* | Hướng dẫn test nhanh 4 chức năng cho người dùng cuối chạy bản Portable `.exe` | **Nguyễn Viết Quang** |
-| `exports/*_512x896.json` | Biên bản kiểm định tương đương ONNX vs PyTorch (`100,0%` argmax parity) | **Nguyễn Viết Quang** |
+| `README.md` *(Mục GUI, ONNX & Đóng gói)* | Cấu trúc thư mục, cài đặt, khởi chạy Studio GUI, xuất ONNX & build Portable `.exe` | **Hà Khánh** |
+| `HUONG_DAN_TEST_DEMO.txt` *(trong bản `.exe`/`.zip`)* | Hướng dẫn test nhanh 4 chức năng cho người dùng cuối chạy bản Portable `.exe` | **Hà Khánh** |
+| `exports/*_512x896.json` | Biên bản kiểm định tương đương ONNX vs PyTorch (`100,0%` argmax parity) | **Hà Khánh** |
 
 ---
 
@@ -138,13 +138,13 @@
 ```mermaid
 flowchart LR
     D["Nguyễn Ngọc Đồng - Data + data/README & EDA Reports"] --> G["Nguyễn Trường Giang - Train R1-R2 + models/README & R1/R2 Reports"]
-    G --> K["Hà Khánh - Metrics, Charts, Core Tests + AGENTS.md"]
+    G --> Q["Nguyễn Viết Quang - Metrics, Charts, Core Tests + AGENTS.md"]
     G --> Kh["Lê Tuấn Khôi - Engine, Video EMA, Ego-Hood + README CLI"]
-    K --> Q["Nguyễn Viết Quang - Studio UI, ONNX, .exe + README & Demo Guide"]
-    Kh --> Q
+    Q --> K["Hà Khánh - Studio UI, ONNX, .exe + README & Demo Guide"]
+    Kh --> K
 ```
 
-| Giai đoạn triển khai | Nguyễn Ngọc Đồng | Nguyễn Trường Giang | Hà Khánh | Lê Tuấn Khôi | Nguyễn Viết Quang |
+| Giai đoạn triển khai | Nguyễn Ngọc Đồng | Nguyễn Trường Giang | Nguyễn Viết Quang | Lê Tuấn Khôi | Hà Khánh |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Giai đoạn 0–2**: Data, EDA, Mask v6, Zero-Leakage + `data/README`, `eda_report` | **R / A** | C | C *(Test)* | I | I |
 | **Giai đoạn 3–6**: Train R1 & R2 658,2M + `models/README`, `ROUND1/ROUND2` Reports | C | **R / A** | C *(Metrics)* | I | I |
