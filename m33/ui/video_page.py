@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 
 from m33.core.config import read_json, resolve_path
+from m33.core.ego_filter import EgoHoodTemporalTracker
 from m33.inference.engine import InferenceEngine, mask_class_coverage
 from m33.inference.video import TemporalEMASmoother, compose_video_frame, open_video_writer, process_video_file
 from m33.ui.theme import COLORS, fit_ctk_image
@@ -19,6 +20,11 @@ LAYOUT_MAP = {
     "Overlay": "overlay",
     "Song song": "side_by_side",
     "Mask màu": "mask_only",
+}
+EGO_MODE_MAP = {
+    "Tắt": "off",
+    "Tự động": "auto",
+    "Cắt đáy": "manual",
 }
 
 
@@ -80,6 +86,8 @@ class VideoPage(ctk.CTkFrame):
         self._live_alpha: float = 0.35
         self._live_opacity: float = 0.48
         self._live_layout: str = "overlay"
+        self._live_ego_mode: str = "auto"
+        self._live_ego_pct: float = 14.0
 
         self._build_ui(default_vid)
 
@@ -108,7 +116,7 @@ class VideoPage(ctk.CTkFrame):
 
         # Row 2: EMA Controls (left) + Action Buttons (right)
         r2 = ctk.CTkFrame(ctrl, fg_color="transparent")
-        r2.pack(fill="x", padx=10, pady=(4, 8))
+        r2.pack(fill="x", padx=10, pady=(4, 4))
 
         self.ema_enabled = ctk.BooleanVar(value=True)
         ctk.CTkSwitch(
@@ -144,6 +152,29 @@ class VideoPage(ctk.CTkFrame):
         self.stop_btn = ctk.CTkButton(r2, text="■ Dừng", width=70, fg_color=COLORS["danger"], state="disabled", command=self.stop_active)
         self.stop_btn.pack(side="right", padx=(4, 0))
 
+        # Row 3: Temporal Ego-Vehicle Hood Suppression Controls
+        r3 = ctk.CTkFrame(ctrl, fg_color="transparent")
+        r3.pack(fill="x", padx=10, pady=(2, 8))
+        ctk.CTkLabel(r3, text="Ẩn mũi xe:", font=ctk.CTkFont(size=12, weight="bold")).pack(side="left", padx=(0, 6))
+        self.ego_mode_var = ctk.StringVar(value="Tự động")
+        ctk.CTkSegmentedButton(
+            r3, values=["Tắt", "Tự động", "Cắt đáy"], variable=self.ego_mode_var, width=210, command=self._on_ego_mode_change
+        ).pack(side="left", padx=(0, 10))
+        ctk.CTkLabel(r3, text="Đáy:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
+        self.ego_pct_var = ctk.DoubleVar(value=14.0)
+        self.ego_pct_lbl = ctk.CTkLabel(r3, text="14%", width=34, font=ctk.CTkFont(size=11, weight="bold"))
+        self.ego_pct_lbl.pack(side="left")
+        ctk.CTkSlider(
+            r3, from_=4.0, to=28.0, number_of_steps=24, variable=self.ego_pct_var, width=100, command=self._on_ego_pct_change
+        ).pack(side="left", padx=(2, 12))
+        ctk.CTkLabel(
+            r3,
+            text="Tự động ổn định vùng mũi xe theo thời gian (EMA) & tự reset khi chuyển cảnh",
+            font=ctk.CTkFont(size=11),
+            text_color=COLORS["muted"],
+            anchor="w",
+        ).pack(side="left", fill="x", expand=True)
+
         # Preview card
         prev_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=12, border_width=1, border_color=COLORS["border"])
         prev_card.pack(fill="both", expand=True, padx=12, pady=(0, 10))
@@ -175,6 +206,16 @@ class VideoPage(ctk.CTkFrame):
 
     def _on_layout_change(self, val):
         self._live_layout = LAYOUT_MAP.get(val, "overlay")
+
+    def _on_ego_mode_change(self, val):
+        self._live_ego_mode = EGO_MODE_MAP.get(val, "auto")
+
+    def _on_ego_pct_change(self, val):
+        self._live_ego_pct = float(val)
+        self.ego_pct_lbl.configure(text=f"{int(round(self._live_ego_pct))}%")
+        if self.ego_mode_var.get() != "Cắt đáy":
+            self.ego_mode_var.set("Cắt đáy")
+            self._live_ego_mode = "manual"
 
     def _resolve_size_override(self):
         v = self.res_var.get()
@@ -275,6 +316,7 @@ class VideoPage(ctk.CTkFrame):
                 return
             total = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
             smoother = TemporalEMASmoother(alpha=self._live_alpha if self._live_ema else 0.0)
+            ego_tracker = EgoHoodTemporalTracker()
             idx = 0
             try:
                 while not self._stop_event.is_set():
@@ -288,10 +330,20 @@ class VideoPage(ctk.CTkFrame):
                     res = self.engine.predict_image(
                         Image.fromarray(rgb), m_key, tta_mode="single", input_size_override=sz_ov, return_probs=True
                     )
+                    prev_cuts = smoother.scene_cuts_detected
                     mask = smoother.update(res.probs, frame_rgb=rgb)
+                    ego_mode = self._live_ego_mode
+                    mask, hidden_pct = ego_tracker.apply(
+                        mask,
+                        rgb,
+                        mode=ego_mode,
+                        manual_bottom_pct=self._live_ego_pct,
+                        scene_cut=(smoother.scene_cuts_detected > prev_cuts),
+                    )
                     top3 = ", ".join(f"{r['name']} {r['pct']:.0f}%" for r in mask_class_coverage(mask, top_k=3))
+                    hood_hud = f" | Hood -{hidden_pct:.0f}%" if hidden_pct > 0 else (f" | Hood:{ego_mode}" if ego_mode != "off" else "")
                     hud = (
-                        f"LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={eff_alpha:.2f} | Cut:{smoother.scene_cuts_detected}",
+                        f"LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={eff_alpha:.2f} | Cut:{smoother.scene_cuts_detected}{hood_hud}",
                         f"Top: {top3}",
                     )
                     out_bgr = compose_video_frame(
@@ -299,7 +351,7 @@ class VideoPage(ctk.CTkFrame):
                     )
                     txt = (
                         f"Phát Live [{idx}/{total}] · {m_key} · {res.fps:.1f} FPS · "
-                        f"EMA α={eff_alpha:.2f} (reset cảnh: {smoother.scene_cuts_detected}) · VRAM {res.vram_gb:.2f} GB"
+                        f"EMA α={eff_alpha:.2f} (cảnh: {smoother.scene_cuts_detected}) · Ẩn mũi xe: {hidden_pct:.1f}% · VRAM {res.vram_gb:.2f} GB"
                     )
                     self._schedule_preview(out_bgr, txt, idx / total)
                 done_msg = f"Đã phát xong {idx}/{total} khung ({vid_p.name}) · Chuyển cảnh tự reset EMA: {smoother.scene_cuts_detected}."
@@ -331,19 +383,21 @@ class VideoPage(ctk.CTkFrame):
         alpha = self._live_alpha if self._live_ema else 0.0
         layout = self._live_layout
         opacity = self._live_opacity
+        ego_mode = self._live_ego_mode
+        ego_pct = self._live_ego_pct
         sz_ov = self._resolve_size_override()
         vid_p = self.video_path
 
         self._stop_event.clear()
         self._preview_pending = False
         self._set_running(True)
-        self.status_cb(f"Đang xử lý & xuất MP4 bằng {m_key} (EMA α={alpha:.2f})…")
+        self.status_cb(f"Đang xử lý & xuất MP4 bằng {m_key} (EMA α={alpha:.2f}, Hood={ego_mode})…")
 
         def _worker():
             try:
                 def _on_prog(done, total, bgr, fps):
                     if done == 1 or done % 2 == 0 or done == total:
-                        txt = f"Đang xuất MP4 [{done}/{total}] | {fps:.1f} FPS | {m_key} | EMA α={alpha:.2f}"
+                        txt = f"Đang xuất MP4 [{done}/{total}] | {fps:.1f} FPS | {m_key} | EMA α={alpha:.2f} | Hood={ego_mode}"
                         self._schedule_preview(bgr, txt, done / max(1, total))
 
                 summary = process_video_file(
@@ -355,6 +409,8 @@ class VideoPage(ctk.CTkFrame):
                     temporal_alpha=alpha,
                     layout=layout,
                     opacity=opacity,
+                    ego_hood_mode=ego_mode,
+                    ego_bottom_pct=ego_pct,
                     input_size_override=sz_ov,
                     progress_cb=_on_prog,
                     stop_event=self._stop_event,
@@ -398,6 +454,7 @@ class VideoPage(ctk.CTkFrame):
                 return
 
             smoother = TemporalEMASmoother(alpha=self._live_alpha if self._live_ema else 0.0)
+            ego_tracker = EgoHoodTemporalTracker()
             try:
                 while not self._stop_event.is_set():
                     ok, frame_bgr = cap.read()
@@ -410,13 +467,23 @@ class VideoPage(ctk.CTkFrame):
                     res = self.engine.predict_image(
                         Image.fromarray(rgb), m_key, tta_mode="single", input_size_override=sz_ov, return_probs=True
                     )
+                    prev_cuts = smoother.scene_cuts_detected
                     mask = smoother.update(res.probs, frame_rgb=rgb)
+                    ego_mode = self._live_ego_mode
+                    mask, hidden_pct = ego_tracker.apply(
+                        mask,
+                        rgb,
+                        mode=ego_mode,
+                        manual_bottom_pct=self._live_ego_pct,
+                        scene_cut=(smoother.scene_cuts_detected > prev_cuts),
+                    )
                     top3 = ", ".join(f"{r['name']} {r['pct']:.0f}%" for r in mask_class_coverage(mask, top_k=3))
-                    hud = (f"WEBCAM LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={eff_alpha:.2f}", f"Top: {top3}")
+                    hood_hud = f" | Hood -{hidden_pct:.0f}%" if hidden_pct > 0 else (f" | Hood:{ego_mode}" if ego_mode != "off" else "")
+                    hud = (f"WEBCAM LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={eff_alpha:.2f}{hood_hud}", f"Top: {top3}")
                     out_bgr = compose_video_frame(
                         rgb, mask, layout=self._live_layout, opacity=self._live_opacity, hud_lines=hud
                     )
-                    txt = f"Webcam Live · {m_key} · {res.fps:.1f} FPS · EMA α={eff_alpha:.2f} · VRAM {res.vram_gb:.2f} GB"
+                    txt = f"Webcam Live · {m_key} · {res.fps:.1f} FPS · EMA α={eff_alpha:.2f} · Ẩn mũi xe: {hidden_pct:.1f}% · VRAM {res.vram_gb:.2f} GB"
                     self._schedule_preview(out_bgr, txt, None)
                 self.after(0, lambda: self._on_finished("Đã dừng Webcam Live.", None))
             except Exception as exc:

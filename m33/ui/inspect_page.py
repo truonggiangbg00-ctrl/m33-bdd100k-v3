@@ -10,18 +10,26 @@ import numpy as np
 from PIL import Image
 
 from m33.core.config import read_json, resolve_path
+from m33.core.ego_filter import apply_ego_hood_filter
 from m33.data.dataset import open_image, read_mask
 from m33.data.tags import load_condition_tags
 from m33.inference.engine import (
     InferenceEngine,
     compose_comparison_panel,
     evaluate_prediction_vs_gt,
+    mask_class_coverage,
     render_color_mask,
     render_diff_map,
     render_error_map,
     render_overlay,
 )
 from m33.ui.theme import COLORS, build_palette_legend, fit_ctk_image, fmt_pct_ui, rgb_to_hex
+
+EGO_MODE_MAP = {
+    "Tắt": "off",
+    "Tự động": "auto",
+    "Cắt đáy": "manual",
+}
 
 
 class InspectPage(ctk.CTkFrame):
@@ -38,10 +46,12 @@ class InspectPage(ctk.CTkFrame):
         self.cur_idx = 0
 
         self.current_image: Image.Image | None = None
+        self._current_rgb: np.ndarray | None = None
         self.current_gt: np.ndarray | None = None
         self.current_label: str = ""
         self.res_primary = None
         self.res_compare = None
+        self._last_ego_hidden_pct: float = 0.0
         self._busy = False
         self._img_refs = []
 
@@ -102,7 +112,7 @@ class InspectPage(ctk.CTkFrame):
 
         # Row 2: Image source + Val navigation + Auto-run + View mode + Opacity
         row2 = ctk.CTkFrame(top, fg_color="transparent")
-        row2.pack(fill="x", padx=10, pady=(4, 8))
+        row2.pack(fill="x", padx=10, pady=(4, 4))
 
         ctk.CTkButton(row2, text="Mở ảnh…", width=80, command=self._open_local_image).pack(side="left", padx=(0, 6))
 
@@ -134,6 +144,37 @@ class InspectPage(ctk.CTkFrame):
         ctk.CTkLabel(row2, text="Độ phủ:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
         self.opacity_var = ctk.DoubleVar(value=0.50)
         ctk.CTkSlider(row2, from_=0.0, to=1.0, variable=self.opacity_var, width=85, command=lambda _: self._refresh_canvases()).pack(side="left")
+
+        # Row 3: Smart Ego-Vehicle Hood / Dashboard Suppression Filter
+        row3 = ctk.CTkFrame(top, fg_color="transparent")
+        row3.pack(fill="x", padx=10, pady=(2, 8))
+
+        ctk.CTkLabel(row3, text="Ẩn mũi xe:", font=ctk.CTkFont(size=12, weight="bold")).pack(side="left", padx=(0, 6))
+        self.ego_mode_var = ctk.StringVar(value="Tự động")
+        ctk.CTkSegmentedButton(
+            row3,
+            values=["Tắt", "Tự động", "Cắt đáy"],
+            variable=self.ego_mode_var,
+            width=210,
+            command=self._on_ego_mode_change,
+        ).pack(side="left", padx=(0, 10))
+
+        ctk.CTkLabel(row3, text="Đáy:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
+        self.ego_pct_var = ctk.DoubleVar(value=14.0)
+        self.ego_pct_lbl = ctk.CTkLabel(row3, text="14%", width=34, font=ctk.CTkFont(size=11, weight="bold"))
+        self.ego_pct_lbl.pack(side="left")
+        ctk.CTkSlider(
+            row3, from_=4.0, to=28.0, number_of_steps=24, variable=self.ego_pct_var, width=100, command=self._on_ego_pct_change
+        ).pack(side="left", padx=(2, 12))
+
+        self.ego_info_lbl = ctk.CTkLabel(
+            row3,
+            text="Tự động nhận diện & ẩn vùng mũi xe/táp-lô (không làm thay đổi chỉ số mIoU GT)",
+            font=ctk.CTkFont(size=11),
+            text_color=COLORS["muted"],
+            anchor="w",
+        )
+        self.ego_info_lbl.pack(side="left", fill="x", expand=True)
 
         # Main visual split (Left: Scrollable 2x2 Image Grid, Right: Metrics & Class Coverage)
         body = ctk.CTkFrame(self, fg_color="transparent")
@@ -210,6 +251,7 @@ class InspectPage(ctk.CTkFrame):
         gt = read_mask(resolve_path(row["mask"]), img.size)
         tag = self.tags_map.get(row["id"], {})
         self.current_image = img
+        self._current_rgb = np.asarray(img, dtype=np.uint8)
         self.current_gt = gt
         self.current_label = (
             f"BDD100K Val [{idx + 1}/{len(self.filtered_rows)}]: {row['id']} "
@@ -230,6 +272,7 @@ class InspectPage(ctk.CTkFrame):
         if not path:
             return
         self.current_image = open_image(Path(path))
+        self._current_rgb = np.asarray(self.current_image, dtype=np.uint8)
         self.current_gt = None
         self.current_label = f"Ảnh ngoài: {Path(path).name} ({self.current_image.width}×{self.current_image.height})"
         self.res_primary = None
@@ -281,19 +324,63 @@ class InspectPage(ctk.CTkFrame):
         self._refresh_canvases()
         self._refresh_metrics()
 
+    def _on_ego_mode_change(self, _val=None):
+        self._refresh_canvases()
+        self._refresh_metrics()
+
+    def _on_ego_pct_change(self, val):
+        self.ego_pct_lbl.configure(text=f"{int(round(float(val)))}%")
+        if self.ego_mode_var.get() != "Cắt đáy":
+            self.ego_mode_var.set("Cắt đáy")
+        self._refresh_canvases()
+        self._refresh_metrics()
+
+    def _apply_ego(self, mask: np.ndarray) -> tuple[np.ndarray, float]:
+        if self._current_rgb is None:
+            return mask, 0.0
+        mode_key = EGO_MODE_MAP.get(self.ego_mode_var.get(), "auto")
+        return apply_ego_hood_filter(
+            mask,
+            self._current_rgb,
+            mode=mode_key,
+            manual_bottom_pct=float(self.ego_pct_var.get()),
+        )
+
     def _build_panels(self) -> list[tuple[str, Image.Image]]:
         if self.current_image is None:
             return []
         op = float(self.opacity_var.get())
         mode = self.view_var.get()
+        ego_label = self.ego_mode_var.get()
+
+        disp_p, hid_p = self._apply_ego(self.res_primary.mask) if self.res_primary is not None else (None, 0.0)
+        disp_c, _ = self._apply_ego(self.res_compare.mask) if self.res_compare is not None else (None, 0.0)
+        self._last_ego_hidden_pct = hid_p
+        if self.res_primary is None:
+            self.ego_info_lbl.configure(
+                text="Tự động nhận diện & ẩn vùng mũi xe/táp-lô (không làm thay đổi chỉ số mIoU GT)",
+                text_color=COLORS["muted"],
+            )
+        elif ego_label == "Tắt":
+            self.ego_info_lbl.configure(text="Bộ lọc mũi xe đang Tắt (hiển thị toàn bộ dự đoán 19 lớp)", text_color=COLORS["muted"])
+        elif hid_p > 0.0:
+            self.ego_info_lbl.configure(
+                text=f"✓ Đã ẩn {hid_p:.1f}% vùng mũi xe ({ego_label}) · mIoU GT vẫn tính trên mask gốc",
+                text_color=COLORS["emerald"],
+            )
+        else:
+            self.ego_info_lbl.configure(
+                text="✓ Không phát hiện mũi xe trong khung hình này (0,0% ẩn · giữ nguyên 100% mặt đường)",
+                text_color=COLORS["muted"],
+            )
 
         # In "Khác biệt A→B" mode with both models available, show a crisp 2x2 grid (no 5-panel overflow!)
         if mode == "Khác biệt A→B" and self.res_primary is not None and self.res_compare is not None:
             return [
                 ("Ảnh gốc", self.current_image),
-                (f"Đối chiếu (A): {self.res_compare.model_key}", render_overlay(self.current_image, self.res_compare.mask, op)),
-                (f"Chính (B): {self.res_primary.model_key}", render_overlay(self.current_image, self.res_primary.mask, op)),
-                ("Vùng thay đổi (A → B)", render_diff_map(self.current_image, self.res_compare.mask, self.res_primary.mask)),
+                (f"Đối chiếu (A): {self.res_compare.model_key}", render_overlay(self.current_image, disp_c, op)),
+                (f"Chính (B): {self.res_primary.model_key}", render_overlay(self.current_image, disp_p, op)),
+                ("Vùng thay đổi (A → B)", render_diff_map(self.current_image, disp_c, disp_p)),
             ]
 
         panels = [("Ảnh gốc", self.current_image)]
@@ -301,17 +388,17 @@ class InspectPage(ctk.CTkFrame):
             gt_img = render_color_mask(self.current_gt) if mode == "Mask màu" else render_overlay(self.current_image, self.current_gt, op)
             panels.append(("Nhãn thật BDD100K (GT)", gt_img))
 
-        def _render_res(res, title_prefix):
+        def _render_res(raw_mask, filtered_mask, title_prefix):
             if mode == "Mask màu":
-                return (title_prefix, render_color_mask(res.mask))
+                return (title_prefix, render_color_mask(filtered_mask))
             if mode == "Lỗi GT" and self.current_gt is not None:
-                return (f"Lỗi GT (Đỏ=Sai, Xanh=Đúng) · {title_prefix}", render_error_map(self.current_image, self.current_gt, res.mask))
-            return (title_prefix, render_overlay(self.current_image, res.mask, op))
+                return (f"Lỗi GT (Đỏ=Sai, Xanh=Đúng) · {title_prefix}", render_error_map(self.current_image, self.current_gt, raw_mask))
+            return (title_prefix, render_overlay(self.current_image, filtered_mask, op))
 
         if self.res_compare is not None:
-            panels.append(_render_res(self.res_compare, f"Đối chiếu: {self.res_compare.model_key}"))
+            panels.append(_render_res(self.res_compare.mask, disp_c, f"Đối chiếu: {self.res_compare.model_key}"))
         if self.res_primary is not None:
-            panels.append(_render_res(self.res_primary, f"Chính: {self.res_primary.model_key}"))
+            panels.append(_render_res(self.res_primary.mask, disp_p, f"Chính: {self.res_primary.model_key}"))
         return panels
 
     def _refresh_canvases(self):
@@ -353,10 +440,14 @@ class InspectPage(ctk.CTkFrame):
         if self.res_primary is None:
             return
         rp = self.res_primary
+        disp_p, hid_p = self._apply_ego(rp.mask)
+        ego_label = self.ego_mode_var.get()
+        ego_line = f"• Ẩn mũi xe ({ego_label}): {hid_p:.1f}% khung hình" if ego_label != "Tắt" else "• Ẩn mũi xe: Tắt"
         lines = [
             f"Chính: {rp.model_key}",
             f"TTA: {rp.tta_mode} | Size: {rp.input_size[0]}×{rp.input_size[1]}",
             f"Tốc độ: {rp.latency_ms:.0f} ms ({rp.fps:.2f} FPS) | VRAM: {rp.vram_gb:.2f} GB",
+            ego_line,
         ]
         if self.current_gt is not None:
             ev_p = evaluate_prediction_vs_gt(self.current_gt, rp.mask)
@@ -368,13 +459,15 @@ class InspectPage(ctk.CTkFrame):
                 diff_pp = 100.0 * ((ev_p["miou"] or 0.0) - (ev_c["miou"] or 0.0))
                 lines.append(f"• Đối chiếu ({self.res_compare.model_key}): {fmt_pct_ui(ev_c['miou'])} (Δ {diff_pp:+.2f} đpt)")
         elif self.res_compare is not None:
-            chg_pct = 100.0 * float((rp.mask != self.res_compare.mask).mean())
+            disp_c, _ = self._apply_ego(self.res_compare.mask)
+            chg_pct = 100.0 * float((disp_p != disp_c).mean())
             lines.append("")
             lines.append(f"• Khác biệt vs {self.res_compare.model_key}: {chg_pct:.2f}% pixel")
 
         self.metrics_lbl.configure(text="\n".join(lines), text_color=COLORS["text"])
 
-        for item in rp.coverage[:12]:
+        cov = mask_class_coverage(disp_p) if hid_p > 0.0 else rp.coverage
+        for item in cov[:12]:
             row = ctk.CTkFrame(self.cov_scroll, fg_color="transparent")
             row.pack(fill="x", pady=2)
             ctk.CTkLabel(row, text="  ", width=12, height=12, corner_radius=3, fg_color=rgb_to_hex(item["color"])).pack(side="left", padx=(0, 6))

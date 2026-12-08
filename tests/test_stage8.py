@@ -9,6 +9,15 @@ import numpy as np
 import torch
 from PIL import Image
 
+from m33.core.config import resolve_path
+from m33.core.ego_filter import (
+    EgoHoodTemporalTracker,
+    apply_ego_hood_filter,
+    build_manual_bottom_mask,
+    detect_ego_hood_mask,
+)
+from m33.core.labels import IGNORE
+from m33.data.dataset import open_image
 from m33.inference.engine import (
     compose_comparison_panel,
     discover_models,
@@ -97,6 +106,55 @@ class TestStage8InferenceAndVideo(unittest.TestCase):
             writer.release()
             self.assertTrue(out_mp4.is_file())
             self.assertGreater(out_mp4.stat().st_size, 0)
+
+    def test_ego_hood_filter_modes_and_temporal_tracker(self):
+        # Synthetic dashcam image with clear dark hood at bottom 15%
+        h, w = 180, 320
+        rgb_hood = np.full((h, w, 3), 165, dtype=np.uint8)
+        rgb_hood[int(h * 0.85) :, :, :] = 22
+        pred = np.zeros((h, w), dtype=np.uint8)  # all road (0)
+
+        # Off mode leaves mask untouched
+        m_off, p_off = apply_ego_hood_filter(pred, rgb_hood, mode="off")
+        self.assertEqual(p_off, 0.0)
+        self.assertTrue((m_off == 0).all())
+
+        # Manual bottom crop masks ~14% gently arched
+        m_man, p_man = apply_ego_hood_filter(pred, rgb_hood, mode="manual", manual_bottom_pct=14.0)
+        self.assertGreater(p_man, 11.0)
+        self.assertLess(p_man, 17.5)
+        self.assertTrue((m_man[-1, :] == IGNORE).all())
+        self.assertTrue((pred == 0).all())  # never mutates caller's array
+
+        # Auto detects synthetic hood accurately & leaves flat no-hood scene 0% masked
+        hood_det = detect_ego_hood_mask(rgb_hood)
+        self.assertGreater(float(hood_det.mean()), 0.10)
+        self.assertTrue(hood_det[-1, w // 2])
+        rgb_flat = np.full((h, w, 3), 120, dtype=np.uint8)
+        self.assertEqual(int(detect_ego_hood_mask(rgb_flat).sum()), 0)
+
+        # Temporal tracker stabilizes across frames & resets cleanly on scene cut
+        tracker = EgoHoodTemporalTracker(ema_alpha=0.75)
+        _, p1 = tracker.apply(pred, rgb_hood, mode="auto")
+        self.assertGreater(p1, 10.0)
+        # Single noisy miss without scene cut keeps hood stabilized via EMA
+        _, p2 = tracker.apply(pred, rgb_flat, mode="auto", scene_cut=False)
+        self.assertGreater(p2, 10.0)
+        # On scene cut to no-hood frame, tracker resets immediately to 0%
+        _, p3 = tracker.apply(pred, rgb_flat, mode="auto", scene_cut=True)
+        self.assertEqual(p3, 0.0)
+
+        # Real BDD100K Val checks if dataset is present
+        hood_img_p = resolve_path("data/bdd100k/images/10k/val/7d22891c-224788c0.jpg")
+        nohood_img_p = resolve_path("data/bdd100k/images/10k/val/7e23ea75-d0830001.jpg")
+        if hood_img_p.is_file() and nohood_img_p.is_file():
+            hood_real = detect_ego_hood_mask(np.asarray(open_image(hood_img_p), dtype=np.uint8))
+            nohood_real = detect_ego_hood_mask(np.asarray(open_image(nohood_img_p), dtype=np.uint8))
+            self.assertGreater(float(hood_real.mean()), 0.05)
+            self.assertEqual(float(nohood_real.mean()), 0.0)
+
+        # build_manual_bottom_mask edge case 0%
+        self.assertEqual(int(build_manual_bottom_mask((64, 96), bottom_pct=0.0).sum()), 0)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from PIL import Image
 
+from m33.core.ego_filter import EgoHoodTemporalTracker
 from m33.core.labels import IGNORE, PALETTE
 from m33.inference.engine import InferenceEngine, mask_class_coverage
 
@@ -120,13 +121,15 @@ def process_video_file(
     temporal_alpha: float = 0.35,
     layout: str = "overlay",
     opacity: float = 0.48,
+    ego_hood_mode: str = "auto",
+    ego_bottom_pct: float = 14.0,
     max_frames: int | None = None,
     stride: int = 1,
     input_size_override: tuple[int, int] | None = None,
     progress_cb=None,
     stop_event=None,
 ) -> dict:
-    """Run segmentation + Temporal EMA smoothing over a video file and export annotated MP4."""
+    """Run segmentation + Temporal EMA smoothing + Ego-Hood suppression over a video file and export annotated MP4."""
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         raise FileNotFoundError(f"Không mở được tệp video: {video_path}")
@@ -142,6 +145,7 @@ def process_video_file(
 
     writer, codec_used = open_video_writer(Path(out_path), out_w, out_h, out_fps)
     smoother = TemporalEMASmoother(alpha=temporal_alpha)
+    ego_tracker = EgoHoodTemporalTracker()
 
     processed = 0
     raw_idx = 0
@@ -166,10 +170,19 @@ def process_video_file(
                 input_size_override=input_size_override,
                 return_probs=True,
             )
+            prev_cuts = smoother.scene_cuts_detected
             smooth_mask = smoother.update(res.probs, frame_rgb=frame_rgb)
+            smooth_mask, hidden_pct = ego_tracker.apply(
+                smooth_mask,
+                frame_rgb,
+                mode=ego_hood_mode,
+                manual_bottom_pct=ego_bottom_pct,
+                scene_cut=(smoother.scene_cuts_detected > prev_cuts),
+            )
             top3 = ", ".join(f"{r['name']} {r['pct']:.0f}%" for r in mask_class_coverage(smooth_mask, top_k=3))
+            hood_tag = f" | Hood -{hidden_pct:.0f}%" if hidden_pct > 0 else (f" | Hood:{ego_hood_mode}" if ego_hood_mode != "off" else "")
             hud = (
-                f"M33 v3 | {model_key} ({tta_mode}) | {res.fps:.1f} FPS | EMA a={temporal_alpha:.2f}",
+                f"M33 v3 | {model_key} ({tta_mode}) | {res.fps:.1f} FPS | EMA a={temporal_alpha:.2f}{hood_tag}",
                 f"Top: {top3}",
             )
             out_bgr = compose_video_frame(frame_rgb, smooth_mask, layout=layout, opacity=opacity, hud_lines=hud)
@@ -195,6 +208,8 @@ def process_video_file(
         "avg_fps": round(processed / elapsed, 2),
         "elapsed_seconds": round(elapsed, 2),
         "temporal_alpha": temporal_alpha,
+        "ego_hood_mode": ego_hood_mode,
+        "ego_bottom_pct": ego_bottom_pct,
         "scene_cuts_reset": smoother.scene_cuts_detected,
         "resolution": [out_w, out_h],
     }

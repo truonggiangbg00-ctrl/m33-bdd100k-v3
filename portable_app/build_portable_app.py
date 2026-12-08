@@ -135,11 +135,14 @@ def write_user_guide(app_dir: Path):
    - Bấm nút xanh "▶ Chạy suy luận" ở góc trên phải để xem đối chiếu trực tiếp:
      SegFormer-B5 HD (Pilot-1245 · Mask HV v6) vs Baseline 0-shot.
    - Chuyển chế độ xem: Overlay | Mask màu | Lỗi GT | Khác biệt A→B.
+   - Bộ lọc "Ẩn mũi xe" (Tắt | Tự động | Cắt đáy %): tự nhận diện & ẩn vùng
+     mũi xe/táp-lô camera hành trình mà không làm thay đổi chỉ số mIoU GT.
    - Có thể bấm "Mở ảnh…" để thử phân vùng trên bất kỳ ảnh đường phố nào của bạn!
 
    [Tab 2 · Video & Webcam EMA]
    - Bấm "🎞 Video mẫu Val" (hoặc "Chọn MP4…" -> "▶ Phát Live") để xem phân
-     vùng video thực tế với bộ lọc chống nhấp nháy Temporal EMA Smoothing.
+     vùng video thực tế với bộ lọc chống nhấp nháy Temporal EMA Smoothing và
+     lọc ẩn mũi xe (Auto Ego-Hood) ổn định theo thời gian.
    - Kéo thanh trượt α (0.00 -> 0.65) và đổi bố cục "Overlay / Song song / Mask màu"
      trực tiếp ngay trong lúc đang phát, hoặc bấm "💾 Xuất MP4" để lưu video.
    - Nếu máy có cắm Webcam, bấm "📷 Webcam" để thử thời gian thực.

@@ -22,6 +22,7 @@ if not getattr(sys, "frozen", False):
     if str(_REPO) not in sys.path:
         sys.path.insert(0, str(_REPO))
 
+from m33.core.ego_filter import EgoHoodTemporalTracker, apply_ego_hood_filter
 from m33.core.labels import CLASSES, CLASSES_VI, PALETTE
 from portable_app.onnx_runtime_core import (
     OnnxInferenceEngine,
@@ -52,6 +53,7 @@ COLORS = {
 }
 
 LAYOUT_MAP = {"Overlay": "overlay", "Song song": "side_by_side", "Mask màu": "mask_only"}
+EGO_MODE_MAP = {"Tắt": "off", "Tự động": "auto", "Cắt đáy": "manual"}
 
 
 def resolve_bundle_dir() -> Path:
@@ -110,6 +112,7 @@ class PortableInspectPage(ctk.CTkFrame):
         self.cur_idx = 0
 
         self.current_image: Image.Image | None = None
+        self._current_rgb: np.ndarray | None = None
         self.current_gt: np.ndarray | None = None
         self.current_label = ""
         self.res_primary = None
@@ -162,7 +165,7 @@ class PortableInspectPage(ctk.CTkFrame):
         ctk.CTkButton(row1, text="💾 Lưu PNG", width=92, fg_color=COLORS["accent"], command=self._export_panel).pack(side="right", padx=(4, 0))
 
         row2 = ctk.CTkFrame(top, fg_color="transparent")
-        row2.pack(fill="x", padx=10, pady=(4, 8))
+        row2.pack(fill="x", padx=10, pady=(4, 4))
 
         ctk.CTkButton(row2, text="Mở ảnh…", width=80, command=self._open_local_image).pack(side="left", padx=(0, 6))
         self.filter_var = ctk.StringVar(value=f"Tất cả ({len(self.val_rows)} mẫu)")
@@ -189,6 +192,29 @@ class PortableInspectPage(ctk.CTkFrame):
         ctk.CTkLabel(row2, text="Độ phủ:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
         self.opacity_var = ctk.DoubleVar(value=0.50)
         ctk.CTkSlider(row2, from_=0.0, to=1.0, variable=self.opacity_var, width=85, command=lambda _: self._refresh_canvases()).pack(side="left")
+
+        row3 = ctk.CTkFrame(top, fg_color="transparent")
+        row3.pack(fill="x", padx=10, pady=(2, 8))
+        ctk.CTkLabel(row3, text="Ẩn mũi xe:", font=ctk.CTkFont(size=12, weight="bold")).pack(side="left", padx=(0, 6))
+        self.ego_mode_var = ctk.StringVar(value="Tự động")
+        ctk.CTkSegmentedButton(
+            row3, values=["Tắt", "Tự động", "Cắt đáy"], variable=self.ego_mode_var, width=210, command=self._on_ego_mode_change
+        ).pack(side="left", padx=(0, 10))
+        ctk.CTkLabel(row3, text="Đáy:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
+        self.ego_pct_var = ctk.DoubleVar(value=14.0)
+        self.ego_pct_lbl = ctk.CTkLabel(row3, text="14%", width=34, font=ctk.CTkFont(size=11, weight="bold"))
+        self.ego_pct_lbl.pack(side="left")
+        ctk.CTkSlider(
+            row3, from_=4.0, to=28.0, number_of_steps=24, variable=self.ego_pct_var, width=100, command=self._on_ego_pct_change
+        ).pack(side="left", padx=(2, 12))
+        self.ego_info_lbl = ctk.CTkLabel(
+            row3,
+            text="Tự động nhận diện & ẩn vùng mũi xe/táp-lô (không làm thay đổi chỉ số mIoU GT)",
+            font=ctk.CTkFont(size=11),
+            text_color=COLORS["muted"],
+            anchor="w",
+        )
+        self.ego_info_lbl.pack(side="left", fill="x", expand=True)
 
         body = ctk.CTkFrame(self, fg_color="transparent")
         body.pack(fill="both", expand=True, padx=12, pady=(0, 6))
@@ -253,6 +279,7 @@ class PortableInspectPage(ctk.CTkFrame):
         img = open_rgb_image(vdir / row["image"])
         gt = read_gt_mask(vdir / row["mask"], img.size)
         self.current_image = img
+        self._current_rgb = np.asarray(img, dtype=np.uint8)
         self.current_gt = gt
         self.current_label = f"BDD100K Val [{idx + 1}/{len(self.filtered_rows)}]: {row['id']} ({row['timeofday']} / {row['weather']} / {row['surface']})"
         self.res_primary = None
@@ -267,6 +294,7 @@ class PortableInspectPage(ctk.CTkFrame):
         if not p:
             return
         self.current_image = open_rgb_image(Path(p))
+        self._current_rgb = np.asarray(self.current_image, dtype=np.uint8)
         self.current_gt = None
         self.current_label = f"Ảnh ngoài: {Path(p).name} ({self.current_image.width}×{self.current_image.height})"
         self.res_primary = None
@@ -315,34 +343,64 @@ class PortableInspectPage(ctk.CTkFrame):
         self._refresh_canvases()
         self._refresh_metrics()
 
+    def _on_ego_mode_change(self, _v=None):
+        self._refresh_canvases()
+        self._refresh_metrics()
+
+    def _on_ego_pct_change(self, val):
+        self.ego_pct_lbl.configure(text=f"{int(round(float(val)))}%")
+        if self.ego_mode_var.get() != "Cắt đáy":
+            self.ego_mode_var.set("Cắt đáy")
+        self._refresh_canvases()
+        self._refresh_metrics()
+
+    def _apply_ego(self, mask: np.ndarray) -> tuple[np.ndarray, float]:
+        if self._current_rgb is None:
+            return mask, 0.0
+        mode_key = EGO_MODE_MAP.get(self.ego_mode_var.get(), "auto")
+        return apply_ego_hood_filter(mask, self._current_rgb, mode=mode_key, manual_bottom_pct=float(self.ego_pct_var.get()))
+
     def _build_panels(self):
         if self.current_image is None:
             return []
         op = float(self.opacity_var.get())
         mode = self.view_var.get()
+        ego_lbl = self.ego_mode_var.get()
+        disp_p, hid_p = self._apply_ego(self.res_primary.mask) if self.res_primary is not None else (None, 0.0)
+        disp_c, _ = self._apply_ego(self.res_compare.mask) if self.res_compare is not None else (None, 0.0)
+
+        if self.res_primary is None:
+            self.ego_info_lbl.configure(text="Tự động nhận diện & ẩn vùng mũi xe/táp-lô (không làm thay đổi chỉ số mIoU GT)", text_color=COLORS["muted"])
+        elif ego_lbl == "Tắt":
+            self.ego_info_lbl.configure(text="Bộ lọc mũi xe đang Tắt (hiển thị toàn bộ dự đoán 19 lớp)", text_color=COLORS["muted"])
+        elif hid_p > 0.0:
+            self.ego_info_lbl.configure(text=f"✓ Đã ẩn {hid_p:.1f}% vùng mũi xe ({ego_lbl}) · mIoU GT vẫn tính trên mask gốc", text_color=COLORS["emerald"])
+        else:
+            self.ego_info_lbl.configure(text="✓ Không phát hiện mũi xe trong khung hình này (0,0% ẩn · giữ nguyên 100% mặt đường)", text_color=COLORS["muted"])
+
         if mode == "Khác biệt A→B" and self.res_primary is not None and self.res_compare is not None:
             return [
                 ("Ảnh gốc", self.current_image),
-                (f"Đối chiếu (A): {self.res_compare.model_key}", render_overlay(self.current_image, self.res_compare.mask, op)),
-                (f"Chính (B): {self.res_primary.model_key}", render_overlay(self.current_image, self.res_primary.mask, op)),
-                ("Vùng thay đổi (A → B)", render_diff_map(self.current_image, self.res_compare.mask, self.res_primary.mask)),
+                (f"Đối chiếu (A): {self.res_compare.model_key}", render_overlay(self.current_image, disp_c, op)),
+                (f"Chính (B): {self.res_primary.model_key}", render_overlay(self.current_image, disp_p, op)),
+                ("Vùng thay đổi (A → B)", render_diff_map(self.current_image, disp_c, disp_p)),
             ]
         panels = [("Ảnh gốc", self.current_image)]
         if self.current_gt is not None:
             gt_img = render_color_mask(self.current_gt) if mode == "Mask màu" else render_overlay(self.current_image, self.current_gt, op)
             panels.append(("Nhãn thật BDD100K (GT)", gt_img))
 
-        def _rr(res, title):
+        def _rr(raw_mask, filt_mask, title):
             if mode == "Mask màu":
-                return (title, render_color_mask(res.mask))
+                return (title, render_color_mask(filt_mask))
             if mode == "Lỗi GT" and self.current_gt is not None:
-                return (f"Lỗi GT (Đỏ=Sai, Xanh=Đúng) · {title}", render_error_map(self.current_image, self.current_gt, res.mask))
-            return (title, render_overlay(self.current_image, res.mask, op))
+                return (f"Lỗi GT (Đỏ=Sai, Xanh=Đúng) · {title}", render_error_map(self.current_image, self.current_gt, raw_mask))
+            return (title, render_overlay(self.current_image, filt_mask, op))
 
         if self.res_compare is not None:
-            panels.append(_rr(self.res_compare, f"Đối chiếu: {self.res_compare.model_key}"))
+            panels.append(_rr(self.res_compare.mask, disp_c, f"Đối chiếu: {self.res_compare.model_key}"))
         if self.res_primary is not None:
-            panels.append(_rr(self.res_primary, f"Chính: {self.res_primary.model_key}"))
+            panels.append(_rr(self.res_primary.mask, disp_p, f"Chính: {self.res_primary.model_key}"))
         return panels
 
     def _refresh_canvases(self):
@@ -374,10 +432,14 @@ class PortableInspectPage(ctk.CTkFrame):
         if self.res_primary is None:
             return
         rp = self.res_primary
+        disp_p, hid_p = self._apply_ego(rp.mask)
+        ego_lbl = self.ego_mode_var.get()
+        ego_line = f"• Ẩn mũi xe ({ego_lbl}): {hid_p:.1f}% khung hình" if ego_lbl != "Tắt" else "• Ẩn mũi xe: Tắt"
         lines = [
             f"Chính: {rp.model_key}",
             f"Runtime: {rp.provider} ({rp.tta_mode})",
             f"Tốc độ: {rp.latency_ms:.0f} ms ({rp.fps:.2f} FPS)",
+            ego_line,
         ]
         if self.current_gt is not None:
             ev_p = evaluate_vs_gt(self.current_gt, rp.mask)
@@ -387,9 +449,11 @@ class PortableInspectPage(ctk.CTkFrame):
                 diff = 100.0 * ((ev_p["miou"] or 0.0) - (ev_c["miou"] or 0.0))
                 lines.append(f"• Đối chiếu: {fmt_pct(ev_c['miou'])} (Δ {diff:+.2f} đpt)")
         elif self.res_compare is not None:
-            lines.append(f"• Khác biệt A→B: {100.0 * float((rp.mask != self.res_compare.mask).mean()):.2f}% pixel")
+            disp_c, _ = self._apply_ego(self.res_compare.mask)
+            lines.append(f"• Khác biệt A→B: {100.0 * float((disp_p != disp_c).mean()):.2f}% pixel")
         self.metrics_lbl.configure(text="\n".join(lines), text_color=COLORS["text"])
-        for item in rp.coverage[:12]:
+        cov = mask_class_coverage(disp_p) if hid_p > 0.0 else rp.coverage
+        for item in cov[:12]:
             row = ctk.CTkFrame(self.cov_scroll, fg_color="transparent")
             row.pack(fill="x", pady=2)
             ctk.CTkLabel(row, text="  ", width=12, height=12, corner_radius=3, fg_color=rgb_to_hex(item["color"])).pack(side="left", padx=(0, 6))
@@ -431,6 +495,8 @@ class PortableVideoPage(ctk.CTkFrame):
         self._live_alpha = 0.35
         self._live_opacity = 0.48
         self._live_layout = "overlay"
+        self._live_ego_mode = "auto"
+        self._live_ego_pct = 14.0
 
         self._build_ui()
         if self.video_path is not None:
@@ -451,7 +517,7 @@ class PortableVideoPage(ctk.CTkFrame):
         ctk.CTkSegmentedButton(r1, values=["Overlay", "Song song", "Mask màu"], variable=self.layout_var, command=self._on_layout_change).pack(side="left")
 
         r2 = ctk.CTkFrame(ctrl, fg_color="transparent")
-        r2.pack(fill="x", padx=10, pady=(4, 8))
+        r2.pack(fill="x", padx=10, pady=(4, 4))
         self.ema_var = ctk.BooleanVar(value=True)
         ctk.CTkSwitch(r2, text="EMA", width=72, variable=self.ema_var, font=ctk.CTkFont(size=12, weight="bold"), command=self._on_ema_toggle).pack(side="left", padx=(0, 4))
         self.alpha_var = ctk.DoubleVar(value=0.35)
@@ -476,6 +542,28 @@ class PortableVideoPage(ctk.CTkFrame):
         self.stop_btn = ctk.CTkButton(r2, text="■ Dừng", width=70, fg_color=COLORS["danger"], state="disabled", command=self.stop_active)
         self.stop_btn.pack(side="right", padx=(4, 0))
 
+        r3 = ctk.CTkFrame(ctrl, fg_color="transparent")
+        r3.pack(fill="x", padx=10, pady=(2, 8))
+        ctk.CTkLabel(r3, text="Ẩn mũi xe:", font=ctk.CTkFont(size=12, weight="bold")).pack(side="left", padx=(0, 6))
+        self.ego_mode_var = ctk.StringVar(value="Tự động")
+        ctk.CTkSegmentedButton(
+            r3, values=["Tắt", "Tự động", "Cắt đáy"], variable=self.ego_mode_var, width=210, command=self._on_ego_mode_change
+        ).pack(side="left", padx=(0, 10))
+        ctk.CTkLabel(r3, text="Đáy:", font=ctk.CTkFont(size=11)).pack(side="left", padx=(0, 4))
+        self.ego_pct_var = ctk.DoubleVar(value=14.0)
+        self.ego_pct_lbl = ctk.CTkLabel(r3, text="14%", width=34, font=ctk.CTkFont(size=11, weight="bold"))
+        self.ego_pct_lbl.pack(side="left")
+        ctk.CTkSlider(
+            r3, from_=4.0, to=28.0, number_of_steps=24, variable=self.ego_pct_var, width=100, command=self._on_ego_pct_change
+        ).pack(side="left", padx=(2, 12))
+        ctk.CTkLabel(
+            r3,
+            text="Tự động ổn định vùng mũi xe theo thời gian (EMA) & tự reset khi chuyển cảnh",
+            font=ctk.CTkFont(size=11),
+            text_color=COLORS["muted"],
+            anchor="w",
+        ).pack(side="left", fill="x", expand=True)
+
         prev_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=12, border_width=1, border_color=COLORS["border"])
         prev_card.pack(fill="both", expand=True, padx=12, pady=(0, 10))
         self.info_lbl = ctk.CTkLabel(prev_card, text="Nhấn 🎞 Video mẫu Val hoặc Chọn MP4… để trải nghiệm Temporal EMA Smoothing.", font=ctk.CTkFont(size=12), text_color=COLORS["muted"])
@@ -498,6 +586,16 @@ class PortableVideoPage(ctk.CTkFrame):
 
     def _on_layout_change(self, v):
         self._live_layout = LAYOUT_MAP.get(v, "overlay")
+
+    def _on_ego_mode_change(self, v):
+        self._live_ego_mode = EGO_MODE_MAP.get(v, "auto")
+
+    def _on_ego_pct_change(self, v):
+        self._live_ego_pct = float(v)
+        self.ego_pct_lbl.configure(text=f"{int(round(self._live_ego_pct))}%")
+        if self.ego_mode_var.get() != "Cắt đáy":
+            self.ego_mode_var.set("Cắt đáy")
+            self._live_ego_mode = "manual"
 
     def _set_running(self, running: bool):
         st = "disabled" if running else "normal"
@@ -569,6 +667,7 @@ class PortableVideoPage(ctk.CTkFrame):
                 return
             tot = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
             sm = OnnxTemporalEMASmoother(alpha=self._live_alpha if self._live_ema else 0.0)
+            ego_tr = EgoHoodTemporalTracker()
             i = 0
             try:
                 while not self._stop_event.is_set():
@@ -580,11 +679,17 @@ class PortableVideoPage(ctk.CTkFrame):
                     sm.alpha = ea
                     rgb = cv2.cvtColor(fbgr, cv2.COLOR_BGR2RGB)
                     res = self.engine.predict_image(Image.fromarray(rgb), m_key, tta_mode="single", return_probs=True)
+                    prev_cuts = sm.scene_cuts_detected
                     msk = sm.update(res.probs, frame_rgb=rgb)
+                    ego_mode = self._live_ego_mode
+                    msk, hid_pct = ego_tr.apply(
+                        msk, rgb, mode=ego_mode, manual_bottom_pct=self._live_ego_pct, scene_cut=(sm.scene_cuts_detected > prev_cuts)
+                    )
                     top3 = ", ".join(f"{r['name']} {r['pct']:.0f}%" for r in mask_class_coverage(msk, top_k=3))
-                    hud = (f"ONNX LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={ea:.2f} | Cut:{sm.scene_cuts_detected}", f"Top: {top3}")
+                    hood_hud = f" | Hood -{hid_pct:.0f}%" if hid_pct > 0 else (f" | Hood:{ego_mode}" if ego_mode != "off" else "")
+                    hud = (f"ONNX LIVE | {m_key} | {res.fps:.1f} FPS | EMA a={ea:.2f} | Cut:{sm.scene_cuts_detected}{hood_hud}", f"Top: {top3}")
                     out_bgr = compose_video_frame_np(rgb, msk, layout=self._live_layout, opacity=self._live_opacity, hud_lines=hud)
-                    self._schedule_preview(out_bgr, f"Phát Live [{i}/{tot}] · {res.fps:.2f} FPS ({res.provider}) · EMA α={ea:.2f}", i / tot)
+                    self._schedule_preview(out_bgr, f"Phát Live [{i}/{tot}] · {res.fps:.2f} FPS ({res.provider}) · EMA α={ea:.2f} · Ẩn mũi xe: {hid_pct:.1f}%", i / tot)
                 self.after(0, lambda n=i, t=tot, sc=sm.scene_cuts_detected: self._on_done(f"Đã phát xong {n}/{t} khung (tự reset EMA {sc} lần chuyển cảnh).", None))
             except Exception as exc:
                 err_msg = str(exc)
@@ -607,6 +712,7 @@ class PortableVideoPage(ctk.CTkFrame):
         vp = self.video_path
         alpha = self._live_alpha if self._live_ema else 0.0
         layout, opacity = self._live_layout, self._live_opacity
+        ego_mode, ego_pct = self._live_ego_mode, self._live_ego_pct
         self._stop_event.clear()
         self._preview_pending = False
         self._set_running(True)
@@ -622,6 +728,7 @@ class PortableVideoPage(ctk.CTkFrame):
             ow = sw * 2 if layout == "side_by_side" else sw
             writer, codec = open_mp4_writer(Path(out), ow, sh, fps)
             sm = OnnxTemporalEMASmoother(alpha=alpha)
+            ego_tr = EgoHoodTemporalTracker()
             i = 0
             try:
                 while not self._stop_event.is_set():
@@ -631,12 +738,17 @@ class PortableVideoPage(ctk.CTkFrame):
                     i += 1
                     rgb = cv2.cvtColor(fbgr, cv2.COLOR_BGR2RGB)
                     res = self.engine.predict_image(Image.fromarray(rgb), m_key, tta_mode="single", return_probs=True)
+                    prev_cuts = sm.scene_cuts_detected
                     msk = sm.update(res.probs, frame_rgb=rgb)
+                    msk, hid_pct = ego_tr.apply(
+                        msk, rgb, mode=ego_mode, manual_bottom_pct=ego_pct, scene_cut=(sm.scene_cuts_detected > prev_cuts)
+                    )
                     top3 = ", ".join(f"{r['name']} {r['pct']:.0f}%" for r in mask_class_coverage(msk, top_k=3))
-                    hud = (f"M33 v3 ONNX | {m_key} | EMA a={alpha:.2f}", f"Top: {top3}")
+                    hood_hud = f" | Hood -{hid_pct:.0f}%" if hid_pct > 0 else (f" | Hood:{ego_mode}" if ego_mode != "off" else "")
+                    hud = (f"M33 v3 ONNX | {m_key} | EMA a={alpha:.2f}{hood_hud}", f"Top: {top3}")
                     obgr = compose_video_frame_np(rgb, msk, layout=layout, opacity=opacity, hud_lines=hud)
                     writer.write(obgr)
-                    self._schedule_preview(obgr, f"Đang xuất MP4 [{i}/{tot}] ({codec}) · {res.fps:.2f} FPS", i / tot)
+                    self._schedule_preview(obgr, f"Đang xuất MP4 [{i}/{tot}] ({codec}) · {res.fps:.2f} FPS · Ẩn mũi xe: {hid_pct:.1f}%", i / tot)
                 self.after(0, lambda n=i, c=codec, o=out: self._on_done(f"Đã xuất xong {n} khung ({c}) tại: {o}", None))
             except Exception as exc:
                 err_msg = str(exc)
@@ -669,6 +781,7 @@ class PortableVideoPage(ctk.CTkFrame):
                 self.after(0, lambda e=err: self._on_done(None, e))
                 return
             sm = OnnxTemporalEMASmoother(alpha=self._live_alpha if self._live_ema else 0.0)
+            ego_tr = EgoHoodTemporalTracker()
             try:
                 while not self._stop_event.is_set():
                     ok, fbgr = cap.read()
@@ -679,9 +792,15 @@ class PortableVideoPage(ctk.CTkFrame):
                     sm.alpha = ea
                     rgb = cv2.cvtColor(fbgr, cv2.COLOR_BGR2RGB)
                     res = self.engine.predict_image(Image.fromarray(rgb), m_key, tta_mode="single", return_probs=True)
+                    prev_cuts = sm.scene_cuts_detected
                     msk = sm.update(res.probs, frame_rgb=rgb)
-                    obgr = compose_video_frame_np(rgb, msk, layout=self._live_layout, opacity=self._live_opacity, hud_lines=(f"WEBCAM | {res.fps:.1f} FPS | EMA a={ea:.2f}",))
-                    self._schedule_preview(obgr, f"Webcam Live · {res.fps:.2f} FPS · EMA α={ea:.2f}", None)
+                    ego_mode = self._live_ego_mode
+                    msk, hid_pct = ego_tr.apply(
+                        msk, rgb, mode=ego_mode, manual_bottom_pct=self._live_ego_pct, scene_cut=(sm.scene_cuts_detected > prev_cuts)
+                    )
+                    hood_hud = f" | Hood -{hid_pct:.0f}%" if hid_pct > 0 else (f" | Hood:{ego_mode}" if ego_mode != "off" else "")
+                    obgr = compose_video_frame_np(rgb, msk, layout=self._live_layout, opacity=self._live_opacity, hud_lines=(f"WEBCAM | {res.fps:.1f} FPS | EMA a={ea:.2f}{hood_hud}",))
+                    self._schedule_preview(obgr, f"Webcam Live · {res.fps:.2f} FPS · EMA α={ea:.2f} · Ẩn mũi xe: {hid_pct:.1f}%", None)
                 self.after(0, lambda: self._on_done("Đã dừng Webcam Live.", None))
             except Exception as exc:
                 err_msg = str(exc)
@@ -970,7 +1089,11 @@ def main():
             ev_p = evaluate_vs_gt(ip.current_gt, r_pilot.mask)
             ev_b = evaluate_vs_gt(ip.current_gt, r_base.mask)
             sm = OnnxTemporalEMASmoother(0.35)
-            _ = sm.update(r_pilot.probs, np.asarray(ip.current_image))
+            img_rgb = np.asarray(ip.current_image, dtype=np.uint8)
+            sm_mask = sm.update(r_pilot.probs, img_rgb)
+            filt_auto, hid_auto = apply_ego_hood_filter(r_pilot.mask, img_rgb, mode="auto")
+            filt_man, hid_man = EgoHoodTemporalTracker().apply(sm_mask, img_rgb, mode="manual", manual_bottom_pct=14.0)
+            assert filt_auto.shape == r_pilot.mask.shape and hid_man > 10.0, "Bộ lọc Ego-Hood gặp lỗi!"
             payload = {
                 "status": "PASS",
                 "frozen": bool(getattr(sys, "frozen", False)),
@@ -980,6 +1103,8 @@ def main():
                 "pilot_miou_pct": round(100.0 * (ev_p["miou"] or 0.0), 2),
                 "baseline_miou_pct": round(100.0 * (ev_b["miou"] or 0.0), 2),
                 "pilot_latency_ms": r_pilot.latency_ms,
+                "ego_hood_auto_hidden_pct": hid_auto,
+                "ego_hood_manual_hidden_pct": hid_man,
                 "provider": r_pilot.provider,
             }
             if args.smoke_out is not None:
